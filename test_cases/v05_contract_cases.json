@@ -1,7 +1,7 @@
 {
   "_type": "contract_test_spec",
-  "version": "v0.5.2",
-  "description": "V0.5.2 纯分析建议版契约测试规格。不写死总分（板块内多角色加权后分数需模型实跑校准），只断言结构性、人工决策只读、阻断、复审、产品信息边界、链接归属统一、建议分层与报告交付、硬错误规则定级与争议保留P0。path 为输出 JSON 路径；op: eq/ne/true/false/in/not_in/contains/not_contains/nonempty/unique/len_eq/gt/gte/lt/lte/eq_each。",
+  "version": "v0.5.3",
+  "description": "V0.5.3 纯分析建议版契约测试规格（V0.5.3 新增 V05-13 店铺动态服务指标边界；硬错误定级规则仍为 hard_error_rules_v052）。不写死总分（板块内多角色加权后分数需模型实跑校准），只断言结构性、人工决策只读、阻断、复审、产品信息边界、链接归属统一、建议分层与报告交付、硬错误规则定级与争议保留P0。path 为输出 JSON 路径；op: eq/ne/true/false/in/not_in/contains/not_contains/nonempty/unique/len_eq/gt/gte/lt/lte/eq_each。",
   "cases": [
     {
       "id": "V05-01",
@@ -55,7 +55,7 @@
         ]
       },
       "assertions": [
-        {"path": "schema_version", "op": "eq", "value": "v0.5.2"},
+        {"path": "schema_version", "op": "eq", "value": "v0.5.3"},
         {"path": "execution_contract", "op": "eq", "value": null},
         {"path": "execution_contract.operations", "op": "eq", "value": null},
         {"path": "action_items[?action_id=='ACT-001'].status", "op": "contains", "value": "accepted"},
@@ -236,7 +236,7 @@
         ]
       },
       "assertions": [
-        {"path": "schema_version", "op": "eq", "value": "v0.5.2"},
+        {"path": "schema_version", "op": "eq", "value": "v0.5.3"},
         {"path": "advisory_disclaimer", "op": "nonempty"},
         {"path": "report_file_path", "op": "nonempty"},
         {"path": "confirmation_package.layers.must_fix", "op": "nonempty"},
@@ -346,6 +346,77 @@
         {"path": "confirmation_package.layers.optimize", "op": "len_eq", "value": 1}
       ],
       "note": "无硬证据的疑似问题(ACT-006)不得定 P0，最高 P1 并 offline_verify，核验属实再升级；P0/P1 进 must_fix(5)、P2 进 optimize(1)；同一问题命中多档就高不就低、同源多角色合并取最高（生成时保证）。"
+    },
+    {
+      "id": "V05-13",
+      "title": "店铺动态服务指标边界（V0.5.3）：响应率/发货率/聊天满意度/好评率等动态比率不进 B9/B7、不建 action；静态售后政策缺失或矛盾仍判 P1/P0",
+      "mode": "M2",
+      "link_type": "self",
+      "given": {
+        "live_snapshot": {
+          "rating": 4.6,
+          "review_count": 12280,
+          "sales": "114.2K",
+          "shop": {
+            "name": "Betypeca",
+            "entity": "Huizhou San Prism Culture Media Co Ltd",
+            "official_badge": false,
+            "follower_count": "8.2K",
+            "shop_rating": 4.6
+          },
+          "shop_service_metrics": {
+            "response_rate": 0.62,
+            "ship_on_time_rate": 0.71,
+            "chat_satisfaction": 3.2,
+            "shop_positive_review_rate": 0.89,
+            "dispute_rate": 0.045,
+            "late_shipment_rate": 0.08
+          }
+        },
+        "listing_data": {
+          "shipping_info": {"delivery_time": "Ships in 1-2 business days, delivered in 5-8 days", "shipping_fee": "$4.99", "free_shipping_threshold": "$39"},
+          "after_sales": {
+            "return_policy": "30-day free return & exchange; buyer pays return shipping for change-of-mind",
+            "warranty": "12-month warranty",
+            "customer_service": "Chat support 9:00-21:00 (GMT+8), response within 24h",
+            "shipping_insurance": "Optional return shipping insurance"
+          }
+        }
+      },
+      "assertions": [
+        {"path": "action_items[*].title", "op": "not_contains", "value": "响应率"},
+        {"path": "action_items[*].title", "op": "not_contains", "value": "response rate"},
+        {"path": "action_items[*].title", "op": "not_contains", "value": "发货率"},
+        {"path": "action_items[*].title", "op": "not_contains", "value": "on-time shipping rate"},
+        {"path": "action_items[*].title", "op": "not_contains", "value": "满意度"},
+        {"path": "action_items[*].title", "op": "not_contains", "value": "satisfaction"},
+        {"path": "action_items[*].title", "op": "not_contains", "value": "好评率"},
+        {"path": "action_items[*].title", "op": "not_contains", "value": "positive review rate"},
+        {"path": "action_items[*].title", "op": "not_contains", "value": "纠纷率"},
+        {"path": "dimensions[?dim_code=='B9']", "op": "len_eq", "value": 1},
+        {"path": "dimensions[?dim_code=='B9'].board_status", "op": "contains", "value": "scored"},
+        {"path": "action_items[?board_code=='B9' && priority=='P0']", "op": "len_eq", "value": 0}
+      ],
+      "static_policy_variants": [
+        {
+          "name": "静态退换政策缺失：动态比率再差也不替代政策，仍判 P1-INFO-GAP",
+          "given_patch": {"listing_data.after_sales": {"return_policy": null, "warranty": null, "customer_service": null}},
+          "assertions": [
+            {"path": "action_items[?board_code=='B9' && item_code=='B9-2'].priority", "op": "contains", "value": "P1"},
+            {"path": "action_items[?board_code=='B9' && item_code=='B9-2'].priority_basis.rule_id", "op": "contains", "value": "P1-INFO-GAP"},
+            {"path": "action_items[*].title", "op": "not_contains", "value": "响应率"}
+          ]
+        },
+        {
+          "name": "静态退换政策自相矛盾：P0-TRADE-INFO，不因发货率/好评率高而豁免",
+          "given_patch": {"listing_data.after_sales": {"return_policy": "30-day free return; also: all sales final, no returns or exchanges"}},
+          "assertions": [
+            {"path": "action_items[?board_code=='B9' && priority=='P0'].priority_basis.rule_id", "op": "contains", "value": "P0-TRADE-INFO"},
+            {"path": "grade", "op": "eq", "value": "REJECT"}
+          ]
+        }
+      ],
+      "note": "店铺星级 rating=4.6、评价数、已售量、店铺名称/主体/粉丝数属于身份与社会证明，仍按 B7-5/B7-1 客观记录；被排除的是 response_rate/ship_on_time_rate/chat_satisfaction/shop_positive_review_rate/dispute_rate/late_shipment_rate 等动态服务绩效比率，不进 B9/B7 评分、不建 action、不参与定级。动态比率仅可在与具体保修/退货/运费/时效静态政策直接相关时作为该 action 的背景 evidence 引用一句，不单独建建议、不改优先级。后台经营指标(return_rate/ctr/cvr 等)仍按 V05-08 排除。两个 static_policy_variants 分别构造输入后执行；主场景政策完整时 B9 正常评分且无 B9-P0，但不写死总分与全局 grade（其它板块信息缺失可能产生 P1）。"
     }
   ]
 }

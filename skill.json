@@ -1,8 +1,8 @@
 {
   "skill_name": "TikTok商品链接多角色评审",
-  "version": "v0.5.2",
-  "revision": "hard-error-priority-grading",
-  "description": "TikTok Shop商品链接产品信息多角色评审顾问(只读、只出建议，评审对象为商品页面的产品信息)。5类角色(O运营/A内容逻辑/T平台官方/D达人/U用户=U1冲动+U2理性+U3售后)对B1-B9九板块按板块内权重分别打分，支持M1预上架评审(复审清零建议)与M2已上架诊断(信息层面风险分级+可直接采用的建议单，由人工在TikTok后台处理)。V0.5.2起分数与定级分离：9×7权重矩阵与总分公式不变，score_total仅用于同档排序/板块短板/跨版本趋势；P0/P1/P2与grade由硬错误规则+证据决定(红线/关键事实矛盾/严重合规/关键交易信息错误=P0，一票否决、就高不就低)，已核实P0不因角色分差争议被自动撤销。评审范围是页面产品信息：标题、属性、主图/详情、SKU规格版本、价格优惠展示、卖点文案、成分尺码、售后政策/运费时效、资质，以及页面展示的评价/QA/买家秀/评分/销量等用户反馈信息(用于判断信息是否充分、与实物是否一致)。本Skill不调用任何商品写接口、不修改商品/价格/SKU/图片/库存/券/运费、不执行灰度或回滚、不推进执行状态；不分析CTR/CVR/曝光/转化率/实际退货率等后台经营结果指标，不做改后效果观察与归因。无论链接归属self/competitor/unknown，分析深度、评分与建议单完全一致，link_type仅作溯源记录，不改变评审。仅输出分析结果、分数、结构化建议单action_items、人工决策建议包confirmation_package与只读复审recheck_result；完整报告落文件、对话只回摘要。任何实际修改由人工在TikTok后台完成。",
+  "version": "v0.5.3",
+  "revision": "shop-service-metrics-boundary",
+  "description": "TikTok Shop商品链接产品信息多角色评审顾问(只读、只出建议，评审对象为商品页面的产品信息)。5类角色(O运营/A内容逻辑/T平台官方/D达人/U用户=U1冲动+U2理性+U3售后)对B1-B9九板块按板块内权重分别打分，支持M1预上架评审(复审清零建议)与M2已上架诊断(信息层面风险分级+可直接采用的建议单，由人工在TikTok后台处理)。V0.5.2起分数与定级分离：9×7权重矩阵与总分公式不变，score_total仅用于同档排序/板块短板/跨版本趋势；P0/P1/P2与grade由硬错误规则+证据决定(红线/关键事实矛盾/严重合规/关键交易信息错误=P0，一票否决、就高不就低)，已核实P0不因角色分差争议被自动撤销。V0.5.3起收紧店铺动态服务指标边界：响应率/发货率/聊天满意度/店铺好评率/纠纷率等动态服务绩效比率不进B9/B7评分、不生成建议、不作为定级依据，仅在与保修/退货/运费/时效等静态政策直接相关时作背景；店铺名称/主体/官方标识/粉丝数/星级/评价数/已售量仍作身份与社会证明客观记录。评审范围是页面产品信息：标题、属性、主图/详情、SKU规格版本、价格优惠展示、卖点文案、成分尺码、售后政策/运费时效、资质，以及页面展示的评价/QA/买家秀/评分/销量等用户反馈信息(用于判断信息是否充分、与实物是否一致)。本Skill不调用任何商品写接口、不修改商品/价格/SKU/图片/库存/券/运费、不执行灰度或回滚、不推进执行状态；不分析CTR/CVR/曝光/转化率/实际退货率等后台经营结果指标，不做改后效果观察与归因。无论链接归属self/competitor/unknown，分析深度、评分与建议单完全一致，link_type仅作溯源记录，不改变评审。仅输出分析结果、分数、结构化建议单action_items、人工决策建议包confirmation_package与只读复审recheck_result；完整报告落文件、对话只回摘要。任何实际修改由人工在TikTok后台完成。",
   "author": "Qemay ERP",
   "create_time": "2026-12-30",
   "update_time": "2026-12-30",
@@ -110,7 +110,7 @@
   "output_schema": {
     "type": "object",
     "properties": {
-      "schema_version": {"type": "string", "description": "固定 v0.5.2"},
+      "schema_version": {"type": "string", "description": "固定 v0.5.3（输出契约/包版本；本次仅收紧店铺动态服务指标边界，未改输出字段结构。硬错误定级规则版本 grading_basis 仍为 hard_error_rules_v052，未随包版本变化）"},
       "review_id": {"type": "string", "description": "本次评审唯一ID，供只读复审关联"},
       "review_summary": {"type": "string", "description": "一句话总结，先点最致命的1-2个产品信息硬错误(P0)与是否可进入下一步；完整内容以action_items与落盘报告为准"},
       "advisory_disclaimer": {"type": "string", "description": "固定免责声明：本结果为页面产品信息质量/合规评分与建议，不构成平台下架决定；M2的REJECT不等于必须下架，是否修改或下架由人工决定；本Skill不执行任何商品修改。"},
@@ -120,7 +120,7 @@
         "type": "object",
         "description": "V0.5.2 硬错误定级汇总；blocking_p0_count为未被人工reject/仲裁否定的P0，是grade与M1门禁的硬依据",
         "properties": {
-          "grading_rule_version": {"type": "string", "description": "固定 v0.5.2"},
+          "grading_rule_version": {"type": "string", "description": "固定 hard_error_rules_v052（硬错误定级规则版本；Skill 包版本为 v0.5.3，V0.5.3 仅收紧店铺动态服务指标边界，未改 P0/P1/P2 规则与 grade 策略）"},
           "p0_count": {"type": "integer", "description": "P0建议总数(含争议中保留的P0、含人工尚未决策的P0)"},
           "p1_count": {"type": "integer"},
           "p2_count": {"type": "integer"},
@@ -534,7 +534,38 @@
     "total_formula": "score_total = Σ_b W_b × s_b / 10；整块N/A时扣除该板块W_b，其余板块权重按 W_b' = W_b/(100-W_na)×100 归一化。V0.5.2起该分数仅用于排序/短板/趋势，不决定P0/P1/P2与grade",
     "role_score_formula": "role_score_r(0-100)=100×[Σ_b W_b×(w_{b,r}/100)×(score_{b,r}/10)] / [Σ_b W_b×(w_{b,r}/100)]，分母为该角色有效参与权重；U=(U1+U2+U3)/3",
     "cross_check": "role_total与score_total同源派生，偏差仅作提示；板块内owner与会签角色分差>2走disputed仲裁，不再使用旧的全局角色加权偏差>5规则作为主判定",
-    "scope_boundary": "本Skill只评审商品页面产品信息(含页面展示的评价/QA/买家秀/评分/销量等用户反馈文本与社会证明)；不接收、不计算CTR/CVR/曝光/转化率/实际退货率/退款率等后台经营结果指标，不做销量/转化/退货归因，不做改后指标观察与效果回滚建议。定性风险提示(如信息缺失可能导致买错)可以保留，但不得引用或预测具体经营指标。",
+    "scope_boundary": "本Skill只评审商品页面产品信息(含页面展示的评价/QA/买家秀/评分/销量等用户反馈文本与社会证明)；不接收、不计算CTR/CVR/曝光/转化率/实际退货率/退款率等后台经营结果指标，不做销量/转化/退货归因，不做改后指标观察与效果回滚建议。定性风险提示(如信息缺失可能导致买错)可以保留，但不得引用或预测具体经营指标。店铺前台动态服务绩效比率(响应率/客服回复率、准时发货率/发货率、聊天满意度、店铺好评率/好评百分比、纠纷率、迟发率、退款率/退货率等)同样不属产品信息评审对象：不进入B9/B7评分、不生成action_items或改进建议、不作为P0/P1/P2与grade依据，仅在与保修/退货/运费/时效等静态政策直接相关时作为该静态政策action的背景证据客观引用，且不替代静态政策本身的完整性/一致性判断；店铺名称、主体、官方店标识、所在地、粉丝数、店铺星级、评价数、页面已售量仍属页面身份与社会证明，按B7-5/B7-1客观记录，不做服务绩效或经营归因。",
+    "shop_service_metrics_boundary": {
+      "rule_version": "v0.5.3",
+      "applies_to_boards": ["B9", "B7"],
+      "exclude_from_scoring": true,
+      "excluded_dynamic_metrics": [
+        {"key": "shop_response_rate", "aliases_cn": ["店铺响应率", "客服回复率", "客服响应率"]},
+        {"key": "ship_on_time_rate", "aliases_cn": ["准时发货率", "发货率", "揽收及时率"]},
+        {"key": "chat_satisfaction", "aliases_cn": ["聊天满意度", "IM满意度", "客服满意度评分"]},
+        {"key": "shop_positive_review_rate", "aliases_cn": ["店铺好评率", "好评百分比", "positive rate"]},
+        {"key": "dispute_rate", "aliases_cn": ["纠纷率", "纠纷介入率", "平台介入率"]},
+        {"key": "late_shipment_rate", "aliases_cn": ["迟发率", "延迟发货率"]},
+        {"key": "order_defect_rate", "aliases_cn": ["品退率", "订单缺陷率"]},
+        {"key": "refund_rate", "aliases_cn": ["退款率"]},
+        {"key": "return_rate", "aliases_cn": ["退货率(后台经营指标，另见scope_boundary)"]}
+      ],
+      "do_not": [
+        "不进入B9(履约与售后)任何子项与B7-5(店铺信息)的评分，不影响板块分/总分/角色分",
+        "不据此生成action_items或优化建议(如提升响应率、降低发货率/纠纷率)",
+        "不作为P0/P1/P2定级、blockers或grade的依据",
+        "不替代页面静态售后/物流政策：发货率高不等于时效承诺清楚，响应率低不等于客服入口或响应时间承诺缺失，好评率高不等于退换政策完整"
+      ],
+      "static_policy_remains_scored": {
+        "B9-1": "发货时效/预计送达/发货时间规则等页面静态承诺(评是否写明、是否可兑现，不评实际发货率)",
+        "B9-2": "退换货/保修/退货运费承担等静态政策是否清晰、与平台政策一致、是否自相矛盾(不评实际退货率/纠纷率)；缺失可P1-INFO-GAP，关键矛盾或错误可P0-TRADE-INFO",
+        "B9-3": "客服入口、在线时间/响应时间承诺、售后联系方式等静态可得性信息(不评响应率/聊天满意度/平均回复时长)",
+        "B9-4": "运费规则/运费险/包邮门槛等静态信息"
+      },
+      "b7_distinction": "B7-5店铺信息只评店铺名称/主体/官方标识/所在地/店铺类型等静态身份信息；B7-1评价评分与社会证明照常。店铺星级rating(如4.6)、评价数、页面已售量、粉丝数保留并客观记录；店铺好评率/好评百分比(如95%)是动态绩效比率，排除，二者不得混淆。",
+      "background_exception": "仅当某条保修/退货/运费/时效静态政策的可执行性与该动态比率直接相关时，可在对应action的evidence或m2_risk.note中客观引用一句作为背景(例：页面承诺48h发货，前台准时发货率X%仅作背景，不据此打分或建建议)；不单独建action、不改变优先级与grade。来自卖家后台/API的非页面指标一律不接收、不分析(沿用scope_boundary经营指标边界)。",
+      "grading_basis_unchanged": "hard_error_rules_v052"
+    },
     "link_ownership_unified": "链接归属self/competitor/unknown仅用于溯源记录，不改变评审范围、评分、建议单完整度、决策包分组与建议通道；所有链接统一输出完整产品信息诊断。侵权/版权等合规问题由T角色按统一规则检查，不设竞品专属流程。",
     "na_handling": {
       "mode_na": "M1阶段不存在：B4-4优惠、B7-1评价、B7-2买家秀、B8-5达人视频(无内容时)、B9-4运费；不扣分；B7-1/B7-2须给【上架后建设】建议",
@@ -620,12 +651,14 @@
     "advisory_only": true,
     "no_write_operation": true,
     "no_business_metrics": true,
+    "exclude_shop_service_metrics": true,
+    "shop_service_metrics_boundary_version": "v0.5.3",
     "human_decision_required": true,
     "treat_all_links_equally": true,
     "competitor_special_handling": false,
     "execution_performed_by": "human_in_tiktok_backend",
     "grading_basis": "hard_error_rules_v052",
-    "rules_version": "v0.5.2",
+    "rules_version": "v0.5.3",
     "score_usage": ["within_priority_ranking", "board_weakness", "cross_version_trend"],
     "score_not_used_for": ["priority_assignment", "grade_veto_except_redline", "m1_hard_gate"],
     "disputed_does_not_revoke_verified_p0": true,

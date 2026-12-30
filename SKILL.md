@@ -1,13 +1,13 @@
 ---
 name: tiktok-product-review
-version: v0.5.2
-description: "TikTok Shop商品链接产品信息多角色评审（只读建议版）。当用户提交商品链接、上架表单、主图详情图素材，或要求评审链接产品信息、判断能否上架、找问题、出修改建议单时使用。5类角色(O运营/A内容逻辑/T平台官方/D达人/U用户=U1冲动+U2理性+U3售后)按9板块B1-B9板块内权重分别打分，支持M1预上架复审清零建议与M2已上架信息诊断。V0.5.2起分数与定级分离：9×7评分矩阵不变、总分仅用于排序/短板/趋势，P0/P1/P2与grade按硬错误规则+证据判定(红线/关键事实矛盾/无依据宣称/关键交易错误/严重合规=P0，一票否决、就高、证据门)，已核实P0不因角色分差争议被撤销。只输出分析、分数、action_items建议单、confirmation_package人工决策包、recheck_result只读复审；不调用写接口、不修改商品、不执行灰度回滚，也不分析CTR/CVR/退货率等经营指标。链接归属不影响评审，所有链接统一完整诊断；完整报告落文件、对话只回摘要。"
+version: v0.5.3
+description: "TikTok Shop商品链接产品信息多角色评审（只读建议版）。当用户提交商品链接、上架表单、主图详情图素材，或要求评审链接产品信息、判断能否上架、找问题、出修改建议单时使用。5类角色(O运营/A内容逻辑/T平台官方/D达人/U用户=U1冲动+U2理性+U3售后)按9板块B1-B9板块内权重分别打分，支持M1预上架复审清零建议与M2已上架信息诊断。V0.5.2起分数与定级分离：9×7评分矩阵不变、总分仅用于排序/短板/趋势，P0/P1/P2与grade按硬错误规则+证据判定(红线/关键事实矛盾/无依据宣称/关键交易错误/严重合规=P0，一票否决、就高、证据门)，已核实P0不因角色分差争议被撤销。只输出分析、分数、action_items建议单、confirmation_package人工决策包、recheck_result只读复审；不调用写接口、不修改商品、不执行灰度回滚，也不分析CTR/CVR/退货率等经营指标；V0.5.3起店铺响应率/发货率/聊天满意度/店铺好评率等动态服务绩效比率不进B9/B7评分、不建建议（时效/退换保修/客服入口/运费等静态政策照常评），店铺名称/主体/官方标识/粉丝/星级/评价数/已售量仍作身份与社会证明记录。链接归属不影响评审，所有链接统一完整诊断；完整报告落文件、对话只回摘要。"
 metadata:
   tags: ["tiktok", "tiktok-shop", "product-review", "multi-role", "action-items", "advisory-only", "read-only", "product-info", "hard-error-grading"]
   requires: {}
 ---
 
-# TikTok商品链接多角色评审 V0.5.2（产品信息 · 只读建议版）
+# TikTok商品链接多角色评审 V0.5.3（产品信息 · 只读建议版）
 
 对 TikTok Shop 商品页面的**产品信息**做多角色、多板块评审，产出**可派单、可人工决策、可只读复审**的结构化结果。
 
@@ -15,6 +15,8 @@ metadata:
 > 本文件是入口与速查，不另立规则。
 >
 > **能力边界**：本 Skill 是只读评审顾问，**只给分析、分数和建议，不修改商品**；不调用任何写接口、不执行灰度/回滚、不推进执行状态；不分析 CTR/CVR/曝光/转化率/实际退货率等后台经营指标。评价/QA/买家秀/评分/销量作为页面反馈信息保留，用于判断产品信息是否充分、与实物是否一致。
+>
+> **V0.5.3 服务指标边界**：店铺响应率/发货率/聊天满意度/店铺好评率/纠纷率等**动态服务绩效比率不进 B9/B7、不建 action、不定级**；B9 只评时效承诺、退换/保修政策、客服入口与响应时间承诺、运费等**静态政策**（缺失/矛盾照常 P1/P0），动态比率仅在与保修/退货/运费直接相关时作背景。店铺名称/主体/官方标识/粉丝数/店铺星级/评价数/已售量仍作身份与社会证明记录。
 >
 > **V0.5.2 定级口径**：评分矩阵与总分公式不变；**P0/P1/P2 与 grade 由硬错误规则+证据决定，总分仅用于排序/短板/趋势**；角色分差争议不撤销已核实 P0。
 
@@ -107,17 +109,18 @@ U1/U2/U3 在全部 9 板块都评分，差异在权重与检查锚点（见 `pro
 - **grade 硬错误优先（V0.5.2）**：存在 blocking P0→**REJECT**；无 P0 有 P1→**WARN**；P0/P1 均为 0→**PASS**。分数带 ≥80/60–79/<60 仅作 `score_band_reference`；与规则档不一致置 `grade_score_band_mismatch=true`，以规则为准。M2 的 REJECT 不等于必须下架（见 `advisory_disclaimer`）。
 - N/A 四级：`mode_na`（M1 优惠/评价/买家秀/运费/无达人内容）、`missing_data`（该有却缺，M2 不得放过）、`not_applicable`、`unsupported_channel`；整块 N/A 才做板块权重归一化。M1 评价/买家秀给【上架后建设】建议。
 - 每板块输出 `user_coverage`（U1/U2/U3 信息是否覆盖）。
+- **店铺动态服务指标边界（V0.5.3）**：响应率/发货率/聊天满意度/店铺好评率/纠纷率等动态比率不进 B9/B7 评分、不建 action、不参与定级；B9 只评时效/退换保修/客服入口与响应承诺/运费等静态政策，缺失仍 P1、关键矛盾/错误仍 P0；动态比率仅在与保修/退货/运费/时效直接相关时作背景引用。店铺名称/主体/官方标识/粉丝/星级/评价数/已售量按 B7-5/B7-1 客观记录。
 
 ## 输出字段
 
-`schema_version`(v0.5.2) · `review_id` · `review_summary` · `advisory_disclaimer` · `report_file_path` · `grading_basis` · `hard_error_summary` · `grade` · `conclusion` · `score_total` · `mode` · `link_type` · `data_quality` · `role_scores`(8) · `dimensions`(9，含 role_board_reviews/user_coverage) · `blockers` · `disputed_boards`(含 retained_p0_action_ids) · `issues`(带 action_id) · `action_items`(含 priority_basis/dispute_status) · `confirmation_package`(含 layers/blocking_p0_count) · `recheck_result` · `score_breakdown` · `optimization_suggest_top` · `forbidden_check_result` · `na_items` · `na_item_details` · `missing_fields`
+`schema_version`(v0.5.3) · `review_id` · `review_summary` · `advisory_disclaimer` · `report_file_path` · `grading_basis` · `hard_error_summary` · `grade` · `conclusion` · `score_total` · `mode` · `link_type` · `data_quality` · `role_scores`(8) · `dimensions`(9，含 role_board_reviews/user_coverage) · `blockers` · `disputed_boards`(含 retained_p0_action_ids) · `issues`(带 action_id) · `action_items`(含 priority_basis/dispute_status) · `confirmation_package`(含 layers/blocking_p0_count) · `recheck_result` · `score_breakdown` · `optimization_suggest_top` · `forbidden_check_result` · `na_items` · `na_item_details` · `missing_fields`
 
 > v0.5 起**不再输出** `execution_contract`；`action.status` 仅 5 个人工决策态。
 
 ## 边界
 
 1. 不调用平台接口、不抓取（抓取由 Agent/采集能力完成）；不做任何商品写操作，不执行灰度/回滚/派单；不校验利润、库存周转、物流时效真实达成。
-2. 不分析 CTR/CVR/曝光/转化率/实际退货率等后台经营指标，不做改后效果归因；评价/QA/买家秀/评分/销量仅作页面产品信息与用户反馈证据。
+2. 不分析 CTR/CVR/曝光/转化率/实际退货率等后台经营指标，不做改后效果归因；评价/QA/买家秀/评分/销量仅作页面产品信息与用户反馈证据。店铺响应率/发货率/聊天满意度/店铺好评率等动态服务绩效比率同样不评分、不建建议（B9 静态售后政策除外）。
 3. 违禁词以 `category_info.forbidden_words` 与站点规则包为准，不自行加码；T/U 为规则比对/模拟视角，不伪造官方判定或真实评价。
 4. 不代替人工确认与执行；最终审批权在人工。人工可拒绝 P0 但须留痕，Skill 不自动撤销已核实 P0。
 5. 链接归属不影响评审；版权/商标等合规问题由 T 统一检查，不设竞品专属流程，也不提供侵权素材复制方案。
@@ -131,4 +134,4 @@ U1/U2/U3 在全部 9 板块都评分，差异在权重与检查锚点（见 `pro
 | `templates/` | action_item / confirmation_package JSON 模板（含 priority_basis、blocking_p0_count） |
 | `rules/sites/us.json` | 美区通用规则（非法律意见，以平台最新规则为准）；GB/VN/PH/MY/SG/TH/ID 暂走通用规则 |
 | `examples/case_04_m2_yeoreo.md` | M2 真实链接样例（美区 YEOREO，统一产品信息诊断口径） |
-| `test_cases/` | v0.3 三档历史基线 + v05 契约用例（12 组，含硬错误定级/争议保留/高分不抵硬伤） |
+| `test_cases/` | v0.3 三档历史基线 + v05 契约用例（13 组，含硬错误定级/争议保留/高分不抵硬伤/店铺动态服务指标边界） |

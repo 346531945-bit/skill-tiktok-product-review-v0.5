@@ -1,4 +1,4 @@
-# TikTok商品链接多角色评审 Skill V0.5.2（产品信息评审 · 只读建议版）
+# TikTok商品链接多角色评审 Skill V0.5.3（产品信息评审 · 只读建议版）
 
 面向 TikTok Shop 美区/东南亚站点的多角色结构化**产品信息评审**：多角色按板块打分 → 硬错误规则定级 → 结构化建议单 → 人工决策建议包 → 只读复审。
 
@@ -11,8 +11,17 @@
 - **评审范围 = 商品页面的产品信息**：标题、属性、主图/详情、SKU 规格版本、价格优惠展示、卖点文案、成分尺码、售后政策/运费时效、资质。
 - **页面反馈信息保留**：评价、QA、买家秀、评分、页面展示销量等，作为判断"产品信息是否充分、与实物是否一致"的证据（如差评集中反馈透色/尺码/胸垫）；只做定性归纳，不做转化归因。
 - **不做经营结果分析**：不接收、不计算 CTR、CVR、曝光、转化率、实际退货率/退款率等后台经营指标，不做改后指标观察、效果对比或 keep/rollback 建议。
+- **店铺动态服务指标不评（V0.5.3）**：响应率/发货率/聊天满意度/店铺好评率/纠纷率等动态服务绩效比率不进 B9/B7 评分、不生成建议、不定级；B9 只评时效/退换保修/客服入口与响应承诺/运费等静态政策，缺失或矛盾照常 P1/P0；仅在与保修/退货/运费直接相关时作背景。店铺名称/主体/官方标识/粉丝/星级/评价数/已售量仍作身份与社会证明记录。
 - **不执行修改**：无写接口、无执行契约、无灰度/回滚、无执行状态机；`action.status` 仅记录人工决策（采纳/改后采纳/拒绝/暂缓），不代表商品已改。
 - **链接归属不影响评审（V0.5.1）**：`self/competitor/unknown` 仅作溯源记录，所有链接统一输出完整诊断、建议单与 `standard` 决策包；不再有"竞品只出避坑"的特殊分支。版权/侵权由 T 角色统一合规检查。
+
+## V0.5.3 要点：店铺动态服务指标边界（评分与定级规则不变）
+
+- **不评动态服务绩效比率**：店铺响应率/客服回复率、准时发货率/发货率、聊天满意度、店铺好评率（好评百分比）、纠纷率、迟发率、退款/退货率等，不进 B9/B7 评分、不生成 `action_items`、不作为 P0/P1/P2 与 grade 依据；不能因发货率高就判时效信息完整，也不能因响应率低就建议"提升响应率"。
+- **静态售后/物流政策照常评**：B9-1 时效承诺、B9-2 退换/保修政策、B9-3 客服入口与响应时间承诺、B9-4 运费规则，评"有没有写、是否清晰一致、能否兑现"；缺失可 `P1-INFO-GAP`，关键矛盾/错误可 `P0-TRADE-INFO`。
+- **例外仅作背景**：动态比率只在与某条保修/退货/运费/时效政策直接相关时，作为该 action 的背景证据引用一句，不单独建建议、不改优先级。
+- **身份与社会证明保留**：店铺名称、主体、官方蓝标、所在地、店铺类型、粉丝数，以及店铺星级、评价数、页面已售量，仍按 B7-5/B7-1 客观记录；"店铺星级 4.6"保留，"店铺好评率 95%"排除。
+- **不变项**：9×7 权重与总分/角色分公式、P0/P1/P2 硬错误规则与 grade 策略（`grading_basis=hard_error_rules_v052`）、输出字段结构均不变；`schema_version` 随包升至 v0.5.3 仅作契约版本标识。契约用例由 12 组增至 **13 组**（新增 V05-13）。
 
 ## V0.5.2 要点：分数与定级分离 + 争议不撤 P0
 
@@ -58,7 +67,7 @@ tiktok-product-review/
 ├── templates/        action_item / confirmation_package 模板（含 priority_basis、blocking_p0_count；执行契约模板已移除）
 ├── rules/sites/      us.json 站点规则包（其余站点暂走通用规则）
 ├── examples/         case_01~03 三档样例 + case_04 M2 美区 YEOREO 真实样例
-└── test_cases/       v0.3 三档用例（历史基线）+ v05_contract_cases.json（12 组契约测试）
+└── test_cases/       v0.3 三档用例（历史基线）+ v05_contract_cases.json（13 组契约测试，含 V05-13 店铺服务指标边界）
 ```
 
 ## 入参（关键字段）
@@ -80,7 +89,7 @@ tiktok-product-review/
 
 ## 出参（关键字段）
 
-`schema_version`(v0.5.2) · `review_id` · `review_summary` · `advisory_disclaimer` · `report_file_path` · `grading_basis` · `hard_error_summary` · `grade` · `conclusion` · `score_total` · `mode` · `link_type` · `data_quality` ·
+`schema_version`(v0.5.3) · `review_id` · `review_summary` · `advisory_disclaimer` · `report_file_path` · `grading_basis` · `hard_error_summary` · `grade` · `conclusion` · `score_total` · `mode` · `link_type` · `data_quality` ·
 `role_scores`(8 条) · `dimensions`(9 条，含 `role_board_reviews`/`user_coverage`) ·
 `blockers`(含 retained_in_dispute) · `disputed_boards`(含 retained_p0_action_ids/arbitration_result) · `issues`(带 `action_id`) ·
 `action_items`(含 `priority_basis`/`dispute_status`) · `confirmation_package`(含 `layers`/`blocking_p0_count`) · `recheck_result` ·
@@ -159,11 +168,11 @@ Skill **不调用平台写接口、不代替人工确认、不执行灰度或回
 - 保留 `issues`、`optimization_suggest_top`、`na_items`、`dimensions[].items`、`role_scores` 等旧字段，旧前端可忽略新增字段。
 - V0.3 三档用例的 `score_total` 是旧"两套权重"口径，**仅作历史基线**；需按新矩阵实跑校准并回填，不得为凑旧分改权重。
 - 旧 `review_role=采购核验` 自动映射为"运营初审（线下核验协调）"；`素材评审` 映射为"运营初审（素材协调）"。
-- 备份：V0.5.1 整包在项目目录 `skill_backup/tiktok-product-review-v0.5.1-before-v0.5.2`；更早 V0.5.0/V0.4.0/V0.3 备份同目录。
+- 备份：V0.5.2 整包在项目目录 `skill_backup/tiktok-product-review-v0.5.2-before-v0.5.3`；V0.5.1 整包在 `skill_backup/tiktok-product-review-v0.5.1-before-v0.5.2`；更早 V0.5.0/V0.4.0/V0.3 备份同目录。
 
 ## 限制
 
-- 只评审页面产品信息；不分析 CTR/CVR/退货率等经营结果，不做销量/转化/退货归因与改后效果预测；不校验库存周转、财务利润、物流时效真实达成，不做真实下单/资金/履约。
+- 只评审页面产品信息；不分析 CTR/CVR/退货率等经营结果，不做销量/转化/退货归因与改后效果预测；不校验库存周转、财务利润、物流时效真实达成，不做真实下单/资金/履约。店铺响应率/发货率/聊天满意度/店铺好评率等动态服务绩效比率不评分、不建建议（B9 静态售后/物流政策除外，仅可作背景）。
 - 违禁词以 `category_info.forbidden_words` 与站点规则包为准，不自行加码；T/U 为规则比对与模拟视角，不伪造平台判定或真实评价。
 - 链接归属不影响评审；版权/商标等合规问题由 T 统一检查，不提供侵权素材复制方案。
 - 站点规则包当前仅 US 落地；GB 与东南亚 6 站暂按通用规则执行，后续按需补包。

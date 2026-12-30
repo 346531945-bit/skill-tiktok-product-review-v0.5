@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.5.3（2026-12-30，shop-service-metrics-boundary）
+
+### 店铺动态服务指标边界（用户在 4 链接跨品类盲测后拍板：仅采纳候选第 5 项）
+- **排除动态服务绩效比率**：店铺响应率/客服回复率、准时发货率/发货率、聊天满意度、店铺好评率（好评百分比）、纠纷率、迟发率、品退率、退款率/退货率等，**不进 B9/B7 评分、不生成 `action_items`、不作为 P0/P1/P2 与 grade 依据**；不能因发货率高判定时效信息完整，也不能因响应率低扣分或建议"提升响应率"。
+- **静态售后/物流政策照常评**：B9-1 时效承诺、B9-2 退换/保修政策、B9-3 客服入口与响应时间承诺、B9-4 运费规则，评"是否写明、是否清晰一致、能否兑现"，不评实际履约绩效；静态政策缺失仍 `P1-INFO-GAP`，关键矛盾/错误仍 `P0-TRADE-INFO`。
+- **例外仅作背景**：动态比率只在与某条保修/退货/运费/时效静态政策直接相关时，作为该 action 的 `evidence`/`m2_risk.note` 背景客观引用一句，不单独建建议、不改优先级；后台/API 非页面指标仍不接收。
+- **身份与社会证明保留**：店铺名称、主体、官方店/蓝标、所在地、店铺类型、粉丝数，以及店铺星级、评价数、页面已售量，仍按 B7-5/B7-1 客观记录（不做服务绩效或经营归因）。明确区分"店铺星级 4.6"（保留）与"店铺好评率 95%"（排除）。
+- 落点：`skill.json` 新增 `scoring_config.shop_service_metrics_boundary` 结构化配置、`runtime_config.exclude_shop_service_metrics=true` 与 `shop_service_metrics_boundary_version`，扩充 `scope_boundary`；`prompt.md` 增 V0.5.3 变更说明、第四节"静态政策 vs 动态服务比率"、B9 子项静态口径、输出强制第 16 条、边界第 3 条与 2 个典型案例；`SKILL.md`/`README.md`/`rules/sites/us.json` 同步。
+
+### 测试
+- 契约用例由 **12 组增至 13 组**：新增 `V05-13`（动态比率差但静态政策完整→不评分/不建 action/B9 仍 scored/无 B9-P0；变体：退换政策缺失仍 P1-INFO-GAP、政策自相矛盾仍 P0-TRADE-INFO→REJECT；星级/销量/店铺身份保留）；`V05-02`/`V05-09` 的 `schema_version` 断言与测试清单同步为 v0.5.3，`test_cases/README.md` 补 V05-13 行与核对项。
+
+### 不变项与版本说明
+- **9×7 权重矩阵、板块/总分/角色分公式、N/A 归一化、P0/P1/P2 硬错误规则、grade 策略、证据门、争议保留 P0、输出字段结构均不变**；`grading_basis` 与 `hard_error_summary.grading_rule_version` 仍为 `hard_error_rules_v052`（硬错误规则版本未变）。`schema_version` 随包升至 `v0.5.3` 仅作输出契约/包版本标识。
+- 模板结构、历史 `examples/` 与 `reviews/` 报告不改动（模板内 `default_selection_policy.rules_version` 示例值仍为 v0.5.2，属历史示例，下次结构变更统一刷新）。
+- 盲测其余 6 项候选（第三方品牌词按位置分级、待核 P1 的 WARN 子标签、电器类目 checklist、透明激励评价降权、低分无 P0 的 mismatch 文案/强制复审、WARN 档区分度）本次**不纳入**，留待后续拍板。
+- 升级前 V0.5.2 整包备份：`skill_backup/tiktok-product-review-v0.5.2-before-v0.5.3`（18 文件，可整包回滚）。
+
 ## v0.5.2（2026-12-30，hard-error-priority-grading）
 
 ### 分数与定级分离（9×7 评分矩阵与总分公式不变）
