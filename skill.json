@@ -1,0 +1,96 @@
+{
+  "skill_name": "TikTok商品链接多角色评审",
+  "version": "v0.3",
+  "description": "面向TikTok Shop东南亚站点商品上架前多角色评审，核验商品信息一致性、素材、类目、合规风险，M1阶段不评估优惠相关内容",
+  "author": "Qemay ERP",
+  "create_time": "2026-12-30",
+  "tags": ["tiktok", "tiktok-shop", "product-review", "erp", "content-audit"],
+  "input_schema": {
+    "type": "object",
+    "required": ["site_code", "product_spu_info", "listing_data", "media_list", "category_info"],
+    "properties": {
+      "site_code": {
+        "type": "string",
+        "description": "站点编码：VN/PH/MY/SG/TH/ID等"
+      },
+      "product_spu_info": {
+        "type": "object",
+        "description": "ERP素材产品库SPU基准信息"
+      },
+      "listing_data": {
+        "type": "object",
+        "description": "TikTok Shop商品上架表单信息（标题、卖点、属性、规格、重量等）"
+      },
+      "media_list": {
+        "type": "array",
+        "description": "主图、附图、短视频素材，包含OCR文字标注内容"
+      },
+      "category_info": {
+        "type": "object",
+        "description": "所选类目、类目规范、违禁词清单"
+      },
+      "review_role": {
+        "type": "string",
+        "enum": ["运营初审", "素材评审", "合规评审", "采购核验", "终审"],
+        "default": "运营初审",
+        "description": "当前评审角色，不同角色评审侧重点不同"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "review_summary": {
+        "type": "string",
+        "description": "评审一句话总结"
+      },
+      "grade": {
+        "type": "string",
+        "enum": ["PASS", "WARN", "REJECT"],
+        "description": "评审结果：PASS通过，WARN警告修改后重审，REJECT驳回"
+      },
+      "score_total": {
+        "type": "number",
+        "description": "总分0-100"
+      },
+      "dimensions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "dim_code": {"type": "string"},
+            "dim_name": {"type": "string"},
+            "dim_score": {"type": "number"},
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "item_code": {"type": "string"},
+                  "item_name": {"type": "string"},
+                  "status": {"type": "string", "enum": ["ok", "warning", "error"]},
+                  "desc": {"type": "string"},
+                  "suggest": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      },
+      "optimization_suggest_top": {
+        "type": "array",
+        "description": "优先整改建议，用于优化板块展示"
+      },
+      "forbidden_check_result": {
+        "type": "object",
+        "description": "违禁词、平台红线校验结果"
+      }
+    }
+  },
+  "runtime_config": {
+    "temperature": 0.1,
+    "max_tokens": 3000,
+    "enable_m1_discount_check": false,
+    "b_section_title": "商品信息一致性"
+  }
+}
