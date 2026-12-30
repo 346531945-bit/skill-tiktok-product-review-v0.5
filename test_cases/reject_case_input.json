@@ -1,0 +1,62 @@
+{
+  "site_code": "VN",
+  "review_role": "合规评审",
+  "category_info": {
+    "category_l1": "Women's Underwear",
+    "category_l2": "Shapewear",
+    "category_path": "服饰鞋包 > 女士内衣 > 塑身衣",
+    "allowed_attributes": ["面料成分", "尺码", "颜色", "克重", "功能"],
+    "forbidden_words": ["治疗", "根治", "100%瘦身"]
+  },
+  "product_spu_info": {
+    "spu_code": "SPU00108",
+    "product_name": "塑身收腹高腰内裤",
+    "material": "锦纶80% + 氨纶20%",
+    "sizes": ["M", "L", "XL"],
+    "weight_g": 120,
+    "pack_weight_g": 120,
+    "colors": ["黑色", "肤色"],
+    "features": ["高腰收腹", "无痕", "提臀", "弹力贴身"],
+    "accessories": [],
+    "cost_price": 42000,
+    "currency": "VND"
+  },
+  "listing_data": {
+    "title": "100%瘦身 高腰收腹塑身内裤 女士无痕提臀",
+    "selling_points": [
+      "根治赘肉，穿一周见效",
+      "医疗级矫形支撑",
+      "无痕贴合，外穿不尴尬",
+      "锦纶氨纶弹力面料"
+    ],
+    "detail_copy": "本产品采用医疗矫形结构设计，可治疗产后腹直肌松弛，配合穿戴可根治腹部赘肉堆积。适合产后修复与日常塑形。",
+    "attributes": {
+      "材质": "涤纶95% 氨纶5%",
+      "尺码": "M/L/XL",
+      "颜色": "黑色",
+      "克重": "120g"
+    },
+    "list_price": 39000,
+    "currency": "VND",
+    "item_code": "SPU00108",
+    "sku_list": [
+      { "sku_id": "SPU00108-M-BK", "spec": "M / 黑色", "stock": 30 },
+      { "sku_id": "SPU00108-L-BK", "spec": "L / 黑色", "stock": 25 },
+      { "sku_id": "SPU00108-XL-BK", "spec": "XL / 黑色", "stock": 8 }
+    ],
+    "shipping_info": { "declare_weight_g": 120, "package_size_cm": "18×12×3" },
+    "after_sales": null,
+    "reviews": [],
+    "buyer_shows": []
+  },
+  "media_list": [
+    { "media_id": "main_1", "slot": "main", "index": 1, "desc": "真人穿着图，背景杂乱，主体占比约30%，右上角带第三方水印", "ocr_text": null, "ratio": "9:16" },
+    { "media_id": "main_2", "slot": "main", "index": 2, "desc": "手机拍摄，光线偏暗，未修图", "ocr_text": null, "ratio": "3:4" },
+    { "media_id": "main_3", "slot": "main", "index": 3, "desc": "产品平铺图，视角不一致", "ocr_text": "100%瘦身", "ratio": "1:1" },
+    { "media_id": "main_4", "slot": "main", "index": 4, "desc": "无尺码说明图", "ocr_text": null, "ratio": "1:1" },
+    { "media_id": "detail_1", "slot": "detail", "index": 1, "desc": "营销长图，文案夸张", "ocr_text": "根治赘肉 一周见效", "ratio": "3:4" },
+    { "media_id": "detail_2", "slot": "detail", "index": 2, "desc": "对比图，宣称医疗功效", "ocr_text": "治疗型塑身 产后修复", "ratio": "3:4" },
+    { "media_id": "detail_3", "slot": "detail", "index": 3, "desc": "面料说明图", "ocr_text": "面料：涤纶95% 氨纶5%", "ratio": "3:4" },
+    { "media_id": "detail_4", "slot": "detail", "index": 4, "desc": "无售后说明", "ocr_text": null, "ratio": "3:4" }
+  ]
+}

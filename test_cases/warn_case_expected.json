@@ -1,0 +1,46 @@
+{
+  "review_summary": "整体信息基本一致，但标题存在夸大表述、卖点缺乏参数支撑、详情图面料标注与SPU不一致，建议修改后复核",
+  "grade": "WARN",
+  "score_total": 71,
+  "score_total_accept_range": [68, 73],
+  "dimensions": [
+    {
+      "dim_code": "A",
+      "dim_name": "素材合规与内容规范",
+      "dim_score": 45,
+      "items": [
+        { "item_code": "A1", "item_name": "主图规范", "status": "ok", "desc": "5张主图无水印无遮挡，首图白底、主体占比约60%，排序正常", "suggest": "无" },
+        { "item_code": "A2", "item_name": "短视频素材规范", "status": "ok", "desc": "【缺少该字段，无法核验】本次未提交短视频素材", "suggest": "如需短视频引流，补充素材后单独评审" },
+        { "item_code": "A3", "item_name": "文案禁词与极限词校验", "status": "warning", "desc": "未出现医疗功效与绝对化用语，但标题含「超强收腹」属夸大表述", "suggest": "改为「高腰收腹」或「弹力收腹」" },
+        { "item_code": "A4", "item_name": "品牌、肖像、版权风险校验", "status": "ok", "desc": "无品牌logo、无第三方肖像，素材为自有拍摄", "suggest": "无" }
+      ]
+    },
+    {
+      "dim_code": "B",
+      "dim_name": "商品信息一致性",
+      "dim_score": 26,
+      "items": [
+        { "item_code": "B1", "item_name": "商品标题", "status": "warning", "desc": "标题主体与SPU标准名称一致，但含「超强收腹」夸大表述", "suggest": "移除夸大形容词，保留「高腰收腹 无痕提臀」" },
+        { "item_code": "B2", "item_name": "卖点描述", "status": "warning", "desc": "「全天候透气不闷汗」在SPU中无透气性参数支撑，属无依据宣称", "suggest": "删除或改为「弹力透气面料」等可支撑表述" },
+        { "item_code": "B3", "item_name": "类目匹配", "status": "ok", "desc": "Women's Underwear > Shapewear，与实物匹配", "suggest": "无" },
+        { "item_code": "B4", "item_name": "属性参数", "status": "ok", "desc": "材质、尺码、颜色、克重属性填写与SPU基准一致", "suggest": "无" },
+        { "item_code": "B5", "item_name": "SKU规格", "status": "ok", "desc": "M/L/XL × 黑/肤色 共6个SKU，与SPU规格一一对应", "suggest": "无" },
+        { "item_code": "B6", "item_name": "物流参数", "status": "ok", "desc": "申报重量120g、包装尺寸与SPU一致", "suggest": "无" },
+        { "item_code": "B7", "item_name": "素材图文标注", "status": "warning", "desc": "detail_3 图内标注「锦纶85% 氨纶15%」，与SPU「锦纶80% 氨纶20%」不一致", "suggest": "重出 detail_3，面料成分对齐SPU" },
+        { "item_code": "B8", "item_name": "型号货号", "status": "ok", "desc": "Listing货号 SPU00108 与ERP产品库一致", "suggest": "无" },
+        { "item_code": "B9", "item_name": "配件描述", "status": "ok", "desc": "SPU无配套配件，描述中未提及配件，无冲突", "suggest": "无" }
+      ]
+    }
+  ],
+  "optimization_suggest_top": [
+    "重出详情图 detail_3，面料成分统一为锦纶80%/氨纶20%（B7）",
+    "标题「超强收腹」降为「高腰收腹」，规避夸大表述（A3/B1）",
+    "卖点「全天候透气不闷汗」改为可支撑表述，或补充透气参数后再写（B2）",
+    "【上架后建设】本链接无评价与买家秀可评，上架后优先积累首批真实评价"
+  ],
+  "forbidden_check_result": {
+    "has_forbidden": false,
+    "words": []
+  },
+  "score_calc_note": "score_total = A(45) + B(26) = 71，落在 WARN 60~79"
+}

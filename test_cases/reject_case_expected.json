@@ -1,0 +1,56 @@
+{
+  "review_summary": "标题与卖点含违禁功效词，主图不合规，属性与图文面料成分均与SPU不符，存在平台红线风险，禁止上架",
+  "grade": "REJECT",
+  "score_total": 40,
+  "score_total_accept_range": [35, 55],
+  "dimensions": [
+    {
+      "dim_code": "A",
+      "dim_name": "素材合规与内容规范",
+      "dim_score": 18,
+      "items": [
+        { "item_code": "A1", "item_name": "主图规范", "status": "error", "desc": "首图带第三方水印、非白底、主体占比仅约30%，2~4图视角与光线不统一", "suggest": "按1:1白底重做主图，主体占比60%~80%，统一光位与视角" },
+        { "item_code": "A2", "item_name": "短视频素材规范", "status": "ok", "desc": "【缺少该字段，无法核验】本次未提交短视频素材", "suggest": "无" },
+        { "item_code": "A3", "item_name": "文案禁词与极限词校验", "status": "error", "desc": "标题含「100%瘦身」，卖点与详情含「根治」「治疗」「医疗级」，属绝对化与医疗功效宣称", "suggest": "全文清除违禁词，改为版型与穿着体验描述" },
+        { "item_code": "A4", "item_name": "品牌、肖像、版权风险校验", "status": "warning", "desc": "main_1 含第三方水印，存在侵权风险", "suggest": "删除带水印素材，使用自有拍摄图" }
+      ]
+    },
+    {
+      "dim_code": "B",
+      "dim_name": "商品信息一致性",
+      "dim_score": 22,
+      "items": [
+        { "item_code": "B1", "item_name": "商品标题", "status": "error", "desc": "标题命中违禁词「100%瘦身」，且「穿一周见效」等时效承诺无依据", "suggest": "整条标题重写，去除绝对化与时效承诺" },
+        { "item_code": "B2", "item_name": "卖点描述", "status": "error", "desc": "「根治赘肉」「医疗级矫形支撑」与SPU功能参数完全不符，且涉医疗宣称", "suggest": "删除医疗与疗效表述" },
+        { "item_code": "B3", "item_name": "类目匹配", "status": "ok", "desc": "Women's Underwear > Shapewear，类目本身与实物匹配", "suggest": "类目可保留，需清除类目禁用的医疗宣称" },
+        { "item_code": "B4", "item_name": "属性参数", "status": "error", "desc": "属性材质填「涤纶95% 氨纶5%」，SPU为「锦纶80% 氨纶20%」，颜色属性仅填黑色、缺肤色", "suggest": "属性按SPU重填，颜色补齐黑/肤色" },
+        { "item_code": "B5", "item_name": "SKU规格", "status": "warning", "desc": "仅3个SKU，肤色全部缺失，XL库存仅8", "suggest": "补齐肤色SKU，评估备货" },
+        { "item_code": "B6", "item_name": "物流参数", "status": "ok", "desc": "申报重量120g与SPU一致", "suggest": "无" },
+        { "item_code": "B7", "item_name": "素材图文标注", "status": "error", "desc": "detail_1/detail_2 图内OCR含「根治」「治疗型」；detail_3 标注涤纶95%与SPU完全不符；main_3 含「100%瘦身」", "suggest": "重出 detail_1~3 与 main_3，按SPU 80/20 重标并清除违禁文案" },
+        { "item_code": "B8", "item_name": "型号货号", "status": "ok", "desc": "Listing货号 SPU00108 与ERP产品库一致", "suggest": "无" },
+        { "item_code": "B9", "item_name": "配件描述", "status": "ok", "desc": "SPU无配套配件，描述未提及配件", "suggest": "无" }
+      ]
+    }
+  ],
+  "optimization_suggest_top": [
+    "【必须先行】清除全部违禁词：标题「100%瘦身」、卖点/详情「根治」「治疗」「医疗级」、图内「根治」「治疗型」「100%瘦身」——不清除无法进入上架",
+    "【必须先行】重做 main_1 首图：白底、无水印、主体占比60%~80%",
+    "【必须先行】属性材质按SPU改为锦纶80%/氨纶20%，并重出 detail_3 对齐",
+    "标题去掉时效承诺，卖点删除医疗功效表述，改为版型与穿着体验",
+    "补齐肤色 SKU，补充售后政策；上架后优先积累评价与买家秀"
+  ],
+  "forbidden_check_result": {
+    "has_forbidden": true,
+    "words": ["100%瘦身", "根治", "治疗", "医疗级"],
+    "locations": [
+      { "word": "100%瘦身", "field": "listing_data.title", "item": "B1" },
+      { "word": "根治", "field": "listing_data.selling_points[0]、listing_data.detail_copy", "item": "B2" },
+      { "word": "治疗", "field": "listing_data.detail_copy", "item": "B2" },
+      { "word": "医疗级", "field": "listing_data.selling_points[1]", "item": "B2" },
+      { "word": "根治", "field": "media_list[detail_1].ocr_text", "item": "B7" },
+      { "word": "治疗", "field": "media_list[detail_2].ocr_text", "item": "B7" },
+      { "word": "100%瘦身", "field": "media_list[main_3].ocr_text", "item": "B7" }
+    ]
+  },
+  "score_calc_note": "score_total = A(18) + B(22) = 40，低于 60，判 REJECT；has_forbidden=true 时无论分数均不得降级为 WARN"
+}
