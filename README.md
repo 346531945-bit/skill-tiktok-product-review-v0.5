@@ -1,6 +1,12 @@
 # TikTok商品链接多角色评审 Skill V0.3（定稿·双权重版）
 
-Qemay ERP 内置 Skill，面向 TikTok Shop 东南亚站点商品链接的多角色结构化评审。
+面向 TikTok Shop 东南亚站点商品链接的多角色结构化评审。
+
+**同一套规则，两处可用**：
+- **Qemay ERP / AI Studio**：读 `skill.json`（Schema + 权重 + 运行参数）与 `prompt.md`（规则正文）
+- **豆包工作 / Claude 等 Agent Skills 平台**：读 `SKILL.md` 入口，按需加载 `prompt.md`
+
+规则只有 `prompt.md` 一份，`SKILL.md` 是入口速查、不含独立规则，避免两处改动不一致。
 
 ## V0.3 定稿要点
 
@@ -15,8 +21,9 @@ Qemay ERP 内置 Skill，面向 TikTok Shop 东南亚站点商品链接的多角
 
 ```
 skill-tiktok-product-review-v0.3/
-├── skill.json       Skill 元信息、入参出参 Schema、权重配置、运行配置
-├── prompt.md        完整评审规则：角色、板块、打分、M1 N/A 口径、四档结论
+├── SKILL.md         入口：frontmatter（name/description/version）+ 权重速查 + 执行步骤
+├── skill.json       Skill 元信息、入参出参 Schema、权重配置、运行配置（ERP 读取）
+├── prompt.md        完整评审规则：角色、板块、打分、M1 N/A 口径、四档结论（唯一真相源）
 ├── README.md        本文件
 ├── examples/        三档评审样例
 │   ├── case_01_pass.md
@@ -27,6 +34,22 @@ skill-tiktok-product-review-v0.3/
     ├── warn_case_input.json / warn_case_expected.json
     └── reject_case_input.json / reject_case_expected.json
 ```
+
+## 双平台加载方式
+
+| 平台 | 读取文件 | 说明 |
+|---|---|---|
+| Qemay ERP / AI Studio | `skill.json` → `prompt.md` | `skill.json` 做入参校验与结构化输出约束，`prompt.md` 注入为系统提示词 |
+| 豆包工作 / Claude Skills | `SKILL.md` → 按需 `prompt.md` | frontmatter 的 `description` 决定何时自动触发 |
+
+**加载器回退建议**（自研 ERP 可直接照此实现）：
+
+```
+if 存在 skill.json   → 走 schema 校验流程（强约束）
+else if 存在 SKILL.md → 解析 frontmatter，正文作为提示词
+```
+
+这样从外部拿到的标准 Agent Skill 包可直接导入，无需手工转换。
 
 ## 入参
 
