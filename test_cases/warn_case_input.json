@@ -1,22 +1,46 @@
 {
   "site_code": "VN",
   "review_role": "运营初审",
+  "review_mode": "M1",
   "category_info": {
     "category_l1": "Women's Underwear",
     "category_l2": "Shapewear",
     "category_path": "服饰鞋包 > 女士内衣 > 塑身衣",
-    "allowed_attributes": ["面料成分", "尺码", "颜色", "克重", "功能"],
-    "forbidden_words": ["治疗", "根治", "100%瘦身"]
+    "allowed_attributes": [
+      "面料成分",
+      "尺码",
+      "颜色",
+      "克重",
+      "功能"
+    ],
+    "forbidden_words": [
+      "治疗",
+      "根治",
+      "100%瘦身",
+      "医疗级"
+    ]
   },
   "product_spu_info": {
     "spu_code": "SPU00108",
     "product_name": "塑身收腹高腰内裤",
     "material": "锦纶80% + 氨纶20%",
-    "sizes": ["M", "L", "XL"],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
     "weight_g": 120,
     "pack_weight_g": 120,
-    "colors": ["黑色", "肤色"],
-    "features": ["高腰收腹", "无痕", "提臀", "弹力贴身"],
+    "colors": [
+      "黑色",
+      "肤色"
+    ],
+    "features": [
+      "高腰收腹",
+      "无痕",
+      "提臀",
+      "弹力贴身"
+    ],
     "accessories": [],
     "cost_price": 42000,
     "currency": "VND"
@@ -38,30 +62,128 @@
     },
     "list_price": 129000,
     "currency": "VND",
+    "discount": null,
     "item_code": "SPU00108",
     "sku_list": [
-      { "sku_id": "SPU00108-M-BK", "spec": "M / 黑色", "stock": 120 },
-      { "sku_id": "SPU00108-M-SK", "spec": "M / 肤色", "stock": 110 },
-      { "sku_id": "SPU00108-L-BK", "spec": "L / 黑色", "stock": 98 },
-      { "sku_id": "SPU00108-L-SK", "spec": "L / 肤色", "stock": 96 },
-      { "sku_id": "SPU00108-XL-BK", "spec": "XL / 黑色", "stock": 60 },
-      { "sku_id": "SPU00108-XL-SK", "spec": "XL / 肤色", "stock": 58 }
+      {
+        "sku_id": "SPU00108-M-BK",
+        "spec": "M / 黑色",
+        "stock": 120
+      },
+      {
+        "sku_id": "SPU00108-M-SK",
+        "spec": "M / 肤色",
+        "stock": 110
+      },
+      {
+        "sku_id": "SPU00108-L-BK",
+        "spec": "L / 黑色",
+        "stock": 98
+      },
+      {
+        "sku_id": "SPU00108-L-SK",
+        "spec": "L / 肤色",
+        "stock": 96
+      },
+      {
+        "sku_id": "SPU00108-XL-BK",
+        "spec": "XL / 黑色",
+        "stock": 60
+      },
+      {
+        "sku_id": "SPU00108-XL-SK",
+        "spec": "XL / 肤色",
+        "stock": 58
+      }
     ],
-    "shipping_info": { "declare_weight_g": 120, "package_size_cm": "18×12×3" },
+    "shipping_info": {
+      "declare_weight_g": 120,
+      "package_size_cm": "18×12×3"
+    },
     "after_sales": "7天无理由退换，质量问题包运费",
     "reviews": [],
     "buyer_shows": []
   },
   "media_list": [
-    { "media_id": "main_1", "slot": "main", "index": 1, "desc": "白底主图，产品居中，主体占比约60%，无水印无文字", "ocr_text": null, "ratio": "1:1" },
-    { "media_id": "main_2", "slot": "main", "index": 2, "desc": "模特穿着正面，展示高腰包裹", "ocr_text": null, "ratio": "1:1" },
-    { "media_id": "main_3", "slot": "main", "index": 3, "desc": "模特侧后视角，展示提臀线条", "ocr_text": null, "ratio": "1:1" },
-    { "media_id": "main_4", "slot": "main", "index": 4, "desc": "尺码对照图，标注 M/L/XL 对应腰围", "ocr_text": "M 60-68cm / L 68-76cm / XL 76-84cm", "ratio": "1:1" },
-    { "media_id": "main_5", "slot": "main", "index": 5, "desc": "面料拉伸特写", "ocr_text": null, "ratio": "1:1" },
-    { "media_id": "detail_1", "slot": "detail", "index": 1, "desc": "产品卖点长图首屏", "ocr_text": "高腰收腹 无痕提臀", "ratio": "3:4" },
-    { "media_id": "detail_2", "slot": "detail", "index": 2, "desc": "穿着场景图组", "ocr_text": "日常通勤 约会穿搭", "ratio": "3:4" },
-    { "media_id": "detail_3", "slot": "detail", "index": 3, "desc": "面料成分说明图", "ocr_text": "面料：锦纶85% 氨纶15%", "ratio": "3:4" },
-    { "media_id": "detail_4", "slot": "detail", "index": 4, "desc": "洗涤与保养说明", "ocr_text": "手洗 阴干 勿漂白", "ratio": "3:4" },
-    { "media_id": "detail_5", "slot": "detail", "index": 5, "desc": "售后说明", "ocr_text": "7天无理由退换", "ratio": "3:4" }
+    {
+      "media_id": "main_1",
+      "slot": "main",
+      "index": 1,
+      "desc": "白底主图，产品居中，主体占比约60%，无水印无文字",
+      "ocr_text": null,
+      "ratio": "1:1"
+    },
+    {
+      "media_id": "main_2",
+      "slot": "main",
+      "index": 2,
+      "desc": "模特穿着正面，展示高腰包裹",
+      "ocr_text": null,
+      "ratio": "1:1"
+    },
+    {
+      "media_id": "main_3",
+      "slot": "main",
+      "index": 3,
+      "desc": "模特侧后视角，展示提臀线条",
+      "ocr_text": null,
+      "ratio": "1:1"
+    },
+    {
+      "media_id": "main_4",
+      "slot": "main",
+      "index": 4,
+      "desc": "尺码对照图",
+      "ocr_text": "M 60-68cm / L 68-76cm / XL 76-84cm",
+      "ratio": "1:1"
+    },
+    {
+      "media_id": "main_5",
+      "slot": "main",
+      "index": 5,
+      "desc": "面料拉伸特写",
+      "ocr_text": null,
+      "ratio": "1:1"
+    },
+    {
+      "media_id": "detail_1",
+      "slot": "detail",
+      "index": 1,
+      "desc": "产品卖点长图首屏",
+      "ocr_text": "高腰收腹 无痕提臀",
+      "ratio": "3:4"
+    },
+    {
+      "media_id": "detail_2",
+      "slot": "detail",
+      "index": 2,
+      "desc": "穿着场景图组",
+      "ocr_text": "日常通勤 约会穿搭",
+      "ratio": "3:4"
+    },
+    {
+      "media_id": "detail_3",
+      "slot": "detail",
+      "index": 3,
+      "desc": "面料成分说明图",
+      "ocr_text": "面料：锦纶85% 氨纶15%",
+      "ratio": "3:4"
+    },
+    {
+      "media_id": "detail_4",
+      "slot": "detail",
+      "index": 4,
+      "desc": "洗涤与保养说明",
+      "ocr_text": "手洗 阴干 勿漂白",
+      "ratio": "3:4"
+    },
+    {
+      "media_id": "detail_5",
+      "slot": "detail",
+      "index": 5,
+      "desc": "售后说明",
+      "ocr_text": "7天无理由退换",
+      "ratio": "3:4"
+    }
   ]
 }

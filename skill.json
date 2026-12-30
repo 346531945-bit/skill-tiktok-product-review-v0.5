@@ -1,66 +1,104 @@
 {
   "skill_name": "TikTok商品链接多角色评审",
   "version": "v0.3",
-  "description": "面向TikTok Shop东南亚站点商品上架前多角色评审，核验商品信息一致性、素材、类目、合规风险，M1阶段不评估优惠相关内容",
+  "revision": "final-dual-weight",
+  "description": "面向TikTok Shop东南亚站点商品链接的多角色评审，按5组7视角与B1-B9九板块双权重体系打分，区分M1上架前预评审与M2已上架诊断，M1阶段不评估优惠内容",
   "author": "Qemay ERP",
   "create_time": "2026-12-30",
-  "tags": ["tiktok", "tiktok-shop", "product-review", "erp", "content-audit"],
+  "update_time": "2026-12-30",
+  "tags": ["tiktok", "tiktok-shop", "product-review", "erp", "content-audit", "multi-role"],
+
   "input_schema": {
     "type": "object",
-    "required": ["site_code", "product_spu_info", "listing_data", "media_list", "category_info"],
+    "required": ["site_code", "review_mode", "product_spu_info", "listing_data", "media_list", "category_info"],
     "properties": {
       "site_code": {
         "type": "string",
-        "description": "站点编码：VN/PH/MY/SG/TH/ID等"
+        "description": "站点编码：VN/PH/MY/SG/TH/ID"
+      },
+      "review_mode": {
+        "type": "string",
+        "enum": ["M1", "M2"],
+        "default": "M1",
+        "description": "M1=上架前预评审（目标是减少上架后修改）；M2=已上架诊断（谨慎优化，不鼓励无必要频繁调整）"
       },
       "product_spu_info": {
         "type": "object",
-        "description": "ERP素材产品库SPU基准信息"
+        "description": "ERP素材产品库SPU基准信息：spu_code/product_name/material/sizes/weight_g/colors/features/cost_price 等"
       },
       "listing_data": {
         "type": "object",
-        "description": "TikTok Shop商品上架表单信息（标题、卖点、属性、规格、重量等）"
+        "description": "TikTok Shop商品上架表单信息：title/selling_points/detail_copy/attributes/price/discount/sku_list/shipping_info/after_sales/reviews 等"
       },
       "media_list": {
         "type": "array",
-        "description": "主图、附图、短视频素材，包含OCR文字标注内容"
+        "description": "主图、详情图、短视频素材，含 slot/index/desc/ocr_text 字段"
       },
       "category_info": {
         "type": "object",
-        "description": "所选类目、类目规范、违禁词清单"
+        "description": "类目路径、允许属性、违禁词清单 forbidden_words"
       },
       "review_role": {
         "type": "string",
         "enum": ["运营初审", "素材评审", "合规评审", "采购核验", "终审"],
         "default": "运营初审",
-        "description": "当前评审角色，不同角色评审侧重点不同"
+        "description": "本次评审的发起角色，影响问题排序与措辞侧重，不改变权重体系"
       }
     }
   },
+
   "output_schema": {
     "type": "object",
     "properties": {
       "review_summary": {
         "type": "string",
-        "description": "评审一句话总结"
+        "description": "一句话评审总结，需点出最致命的1-2个问题"
       },
       "grade": {
         "type": "string",
         "enum": ["PASS", "WARN", "REJECT"],
-        "description": "评审结果：PASS通过，WARN警告修改后重审，REJECT驳回"
+        "description": "PASS≥80 / WARN 60-79 / REJECT<60；命中违禁词时无条件REJECT"
+      },
+      "conclusion": {
+        "type": "string",
+        "enum": ["可进入上架准备", "继续优化后再评", "存在风险需处理", "资料不足"],
+        "description": "业务结论四档，与grade互补：grade是三档判定，conclusion是可执行动作"
       },
       "score_total": {
         "type": "number",
-        "description": "总分0-100"
+        "description": "总分0-100，按B1-B9板块加权求和"
       },
-      "dimensions": {
+      "mode": {
+        "type": "string",
+        "enum": ["M1", "M2"],
+        "description": "本次评审模式"
+      },
+      "role_scores": {
         "type": "array",
+        "description": "5组7视角各自给出的总分（0-100），U为用户组，U=(U1+U2+U3)/3",
         "items": {
           "type": "object",
           "properties": {
-            "dim_code": {"type": "string"},
+            "role_code": {"type": "string", "enum": ["O", "A", "T", "D", "U1", "U2", "U3", "U"]},
+            "role_name": {"type": "string"},
+            "weight": {"type": "number", "description": "U1/U2/U3不单独占权重，由U汇总"},
+            "score": {"type": "number"},
+            "focus_comment": {"type": "string", "description": "该角色视角下的核心判断依据"}
+          }
+        }
+      },
+      "dimensions": {
+        "type": "array",
+        "description": "B1-B9九板块明细，dim_score为0-10分制",
+        "items": {
+          "type": "object",
+          "properties": {
+            "dim_code": {"type": "string", "enum": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9"]},
             "dim_name": {"type": "string"},
-            "dim_score": {"type": "number"},
+            "weight": {"type": "number", "description": "板块权重百分比"},
+            "dim_score": {"type": "number", "description": "0-10分"},
+            "weighted_score": {"type": "number", "description": "weight × dim_score / 10"},
+            "board_status": {"type": "string", "enum": ["scored", "partial", "na"], "description": "na表示整块N/A已按归一化处理"},
             "items": {
               "type": "array",
               "items": {
@@ -68,7 +106,7 @@
                 "properties": {
                   "item_code": {"type": "string"},
                   "item_name": {"type": "string"},
-                  "status": {"type": "string", "enum": ["ok", "warning", "error"]},
+                  "status": {"type": "string", "enum": ["ok", "warning", "error", "na"]},
                   "desc": {"type": "string"},
                   "suggest": {"type": "string"}
                 }
@@ -77,20 +115,72 @@
           }
         }
       },
+      "issues": {
+        "type": "array",
+        "description": "缺陷清单，按严重度降序",
+        "items": {
+          "type": "object",
+          "properties": {
+            "board_code": {"type": "string"},
+            "sub_item": {"type": "string"},
+            "severity": {"type": "string", "enum": ["高", "中", "低"]},
+            "problem": {"type": "string"},
+            "fix": {"type": "string"}
+          }
+        }
+      },
       "optimization_suggest_top": {
         "type": "array",
-        "description": "优先整改建议，用于优化板块展示"
+        "description": "优先整改建议，前端优化板块直接读取；M1必须把「上架后优先建设」类建议并入本数组，不单独成栏"
       },
       "forbidden_check_result": {
         "type": "object",
-        "description": "违禁词、平台红线校验结果"
+        "properties": {
+          "has_forbidden": {"type": "boolean"},
+          "words": {"type": "array", "items": {"type": "string"}},
+          "locations": {"type": "array", "description": "每条命中词的具体位置"}
+        }
+      },
+      "na_items": {
+        "type": "array",
+        "description": "本次判定为N/A的子项，M1常见为优惠、评价/买家秀、运费、达人视频匹配",
+        "items": {"type": "string"}
       }
     }
   },
+
+  "scoring_config": {
+    "score_scale": { "item": "0-10", "board": "0-10", "role": "0-100", "total": "0-100" },
+    "grade_threshold": { "PASS": 80, "WARN": 60, "REJECT": 0 },
+    "hard_block": "forbidden_check_result.has_forbidden=true 时无条件 REJECT，不受分数影响",
+    "role_weights": {
+      "O": { "name": "专业跨境运营", "weight": 25 },
+      "A": { "name": "AI内容与逻辑审查", "weight": 15 },
+      "T": { "name": "TikTok官方视角", "weight": 20 },
+      "D": { "name": "达人视角", "weight": 15 },
+      "U": { "name": "用户组", "weight": 25, "formula": "U=(U1+U2+U3)/3", "sub_roles": { "U1": "冲动型", "U2": "理性比价型", "U3": "售后敏感型" } }
+    },
+    "board_weights": {
+      "B1": { "name": "主图", "weight": 16 },
+      "B2": { "name": "详情图", "weight": 10 },
+      "B3": { "name": "标题", "weight": 14 },
+      "B4": { "name": "价格与优惠", "weight": 10 },
+      "B5": { "name": "卖点/详情文案", "weight": 12 },
+      "B6": { "name": "SKU/规格", "weight": 9 },
+      "B7": { "name": "信任信息", "weight": 11 },
+      "B8": { "name": "商品信息一致性", "weight": 10 },
+      "B9": { "name": "履约与售后", "weight": 8 }
+    },
+    "board_weights_total": 100,
+    "total_formula": "score_total = Σ(weight_i × dim_score_i / 10)",
+    "na_handling": "整块N/A时，从100%中扣除该板块权重，其余板块权重按比例放大后重新加权"
+  },
+
   "runtime_config": {
     "temperature": 0.1,
-    "max_tokens": 3000,
+    "max_tokens": 4000,
     "enable_m1_discount_check": false,
-    "b_section_title": "商品信息一致性"
+    "b_section_title": "商品信息一致性",
+    "default_mode": "M1"
   }
 }
