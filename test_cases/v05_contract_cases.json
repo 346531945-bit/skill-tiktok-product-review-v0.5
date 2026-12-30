@@ -1,1 +1,351 @@
-ewogICJfdHlwZSI6ICJjb250cmFjdF90ZXN0X3NwZWMiLAogICJ2ZXJzaW9uIjogInYwLjUuMSIsCiAgImRlc2NyaXB0aW9uIjogIlYwLjUuMSDnuq/liIbmnpDlu7rorq7niYjlpZHnuqbmtYvor5Xop4TmoLzjgILkuI3lhpnmrbvmgLvliIbvvIjmnb/lnZflhoXlpJrop5LoibLliqDmnYPlkI7liIbmlbDpnIDmqKHlnovlrp7ot5HmoKHlh4bvvInvvIzlj6rmlq3oqIDnu5PmnoTmgKfjgIHkurrlt6XlhrPnrZblj6ror7vjgIHpmLvmlq3jgIHlpI3lrqHjgIHkuqflk4Hkv6Hmga/ovrnnlYzjgIHpk77mjqXlvZLlsZ7nu5/kuIDjgIHlu7rorq7liIblsYLkuI7miqXlkYrkuqTku5jjgIJwYXRoIOS4uui+k+WHuiBKU09OIOi3r+W+hO+8m29wOiBlcS9uZS90cnVlL2ZhbHNlL2luL25vdF9pbi9jb250YWlucy9ub3RfY29udGFpbnMvbm9uZW1wdHkvdW5pcXVlL2xlbl9lcS9ndC9ndGUvbHQvbHRlL2VxX2VhY2jjgIIiLAogICJjYXNlcyI6IFsKICAgIHsKICAgICAgImlkIjogIlYwNS0wMSIsCiAgICAgICJ0aXRsZSI6ICJNMSDlpI3lrqHmuIXpm7bpl6jvvJpQMC9QMSDmnKrmuIXpm7bkuI3lvpfkuIrmnrbvvIzmuIXpm7bkuJTovr7moIfmiY0gUEFTU++8iOWPquivu+aguOWvue+8jOS4jeaJp+ihjO+8iSIsCiAgICAgICJtb2RlIjogIk0xIiwKICAgICAgImxpbmtfdHlwZSI6ICJzZWxmIiwKICAgICAgImdpdmVuIjogewogICAgICAgICJwcmV2aW91c19yZXZpZXciOiB7CiAgICAgICAgICAicmV2aWV3X2lkIjogIlJFVi1PTEQiLAogICAgICAgICAgInNjb3JlX3RvdGFsIjogNjIsCiAgICAgICAgICAiZ3JhZGUiOiAiV0FSTiIsCiAgICAgICAgICAiYWN0aW9uX2l0ZW1zIjogWwogICAgICAgICAgICB7ImFjdGlvbl9pZCI6ICJBQ1QtMDAxIiwgInByaW9yaXR5IjogIlAwIiwgInN0YXR1cyI6ICJhY2NlcHRlZCIsICJ0aXRsZSI6ICLpooblnovlsZ7mgKfkuI7lrp7nianlhrLnqoEifSwKICAgICAgICAgICAgeyJhY3Rpb25faWQiOiAiQUNULTAwMiIsICJwcmlvcml0eSI6ICJQMSIsICJzdGF0dXMiOiAiYWNjZXB0ZWQiLCAidGl0bGUiOiAi5oiQ5YiG6KGo6L+w55+b55u+In0KICAgICAgICAgIF0KICAgICAgICB9LAogICAgICAgICJjdXJyZW50X2xpc3RpbmciOiB7Im5vdGUiOiAi5aSN5a6h5pe2IEFDVC0wMDEg5LuN5pyq5L+u5pS577yMQUNULTAwMiDlt7LmlLkifQogICAgICB9LAogICAgICAiZXhwZWN0X29wZW4iOiBbCiAgICAgICAgeyJwYXRoIjogInJlY2hlY2tfcmVzdWx0LnJlY2hlY2tfdHlwZSIsICJvcCI6ICJlcSIsICJ2YWx1ZSI6ICJNMV9yZXZpZXdfYWZ0ZXJfZml4In0sCiAgICAgICAgeyJwYXRoIjogInJlY2hlY2tfcmVzdWx0Lm0xX2dhdGUucDBfb3BlbiIsICJvcCI6ICJlcSIsICJ2YWx1ZSI6IDF9LAogICAgICAgIHsicGF0aCI6ICJyZWNoZWNrX3Jlc3VsdC5tMV9nYXRlLnAxX29wZW4iLCAib3AiOiAiZXEiLCAidmFsdWUiOiAxfSwKICAgICAgICB7InBhdGgiOiAicmVjaGVja19yZXN1bHQubTFfZ2F0ZS5jYW5fbGlzdCIsICJvcCI6ICJmYWxzZSJ9LAogICAgICAgIHsicGF0aCI6ICJjb25jbHVzaW9uIiwgIm9wIjogIm5vdF9pbiIsICJ2YWx1ZSI6IFsi5Y+v6L+b5YWl5LiK5p625YeG5aSHIl19LAogICAgICAgIHsicGF0aCI6ICJyZWNoZWNrX3Jlc3VsdC5hY3Rpb25zWz9hY3Rpb25faWQ9PSdBQ1QtMDAxJ10uc3RhdHVzIiwgIm9wIjogImNvbnRhaW5zIiwgInZhbHVlIjogInN0aWxsX29wZW4ifSwKICAgICAgICB7InBhdGgiOiAicmVjaGVja19yZXN1bHQuYWN0aW9uc1s/YWN0aW9uX2lkPT0nQUNULTAwMiddLnN0YXR1cyIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJyZXNvbHZlZCJ9CiAgICAgIF0sCiAgICAgICJleHBlY3RfY2xvc2VkIjogewogICAgICAgICJnaXZlbl9wYXRjaCI6IHsicHJldmlvdXNfcmV2aWV3LmFjdGlvbl9pdGVtc1sqXS5zdGF0dXMiOiAiYWNjZXB0ZWQiLCAiY3VycmVudF9saXN0aW5nIjogeyJub3RlIjogIuS4pOadoeWdh+W3suaUueW5tua7oei2s+mqjOaUtuagh+WHhiJ9LCAic2NvcmVfdG90YWwiOiA4NH0sCiAgICAgICAgImFzc2VydGlvbnMiOiBbCiAgICAgICAgICB7InBhdGgiOiAicmVjaGVja19yZXN1bHQubTFfZ2F0ZS5wMF9vcGVuIiwgIm9wIjogImVxIiwgInZhbHVlIjogMH0sCiAgICAgICAgICB7InBhdGgiOiAicmVjaGVja19yZXN1bHQubTFfZ2F0ZS5wMV9vcGVuIiwgIm9wIjogImVxIiwgInZhbHVlIjogMH0sCiAgICAgICAgICB7InBhdGgiOiAicmVjaGVja19yZXN1bHQubTFfZ2F0ZS5jYW5fbGlzdCIsICJvcCI6ICJ0cnVlIn0sCiAgICAgICAgICB7InBhdGgiOiAiZ3JhZGUiLCAib3AiOiAiZXEiLCAidmFsdWUiOiAiUEFTUyJ9LAogICAgICAgICAgeyJwYXRoIjogImNvbmNsdXNpb24iLCAib3AiOiAiZXEiLCAidmFsdWUiOiAi5Y+v6L+b5YWl5LiK5p625YeG5aSHIn0KICAgICAgICBdCiAgICAgIH0sCiAgICAgICJub3RlIjogIuiLpeS6uuW3peixgeWFjeafkCBQMe+8jOW/hemhu+WcqCByZWNoZWNrX3Jlc3VsdC5hY3Rpb25zW10uc3RhdHVzPXdhaXZlZCDlubbluKYgcmVhc29u77yM5ZCm5YiZIGNhbl9saXN0IOS7jeS4uiBmYWxzZeOAguWkjeWuoeWPquaguOWvuemhtemdouS/oeaBr++8jOS4jeiwg+eUqOS7u+S9leWGmeaOpeWPo+OAgiIKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJWMDUtMDIiLAogICAgICAidGl0bGUiOiAi5Lq65bel5Yaz562W5Y+q6K+75Zue5Lyg77yabWFudWFsX2RlY2lzaW9ucyDku4Xmm7TmlrDlhrPnrZbnirbmgIHvvIzkuI3kuqfnlJ/miafooYzlpZHnuqbmiJbmiafooYzmgIEiLAogICAgICAibW9kZSI6ICJNMiIsCiAgICAgICJsaW5rX3R5cGUiOiAic2VsZiIsCiAgICAgICJnaXZlbiI6IHsKICAgICAgICAibWFudWFsX2RlY2lzaW9ucyI6IFsKICAgICAgICAgIHsiYWN0aW9uX2lkIjogIkFDVC0wMDEiLCAiZGVjaXNpb24iOiAiYWNjZXB0IiwgImRlY2lkZWRfYnkiOiAi6L+Q6JClIiwgImRlY2lkZWRfYXQiOiAiMjAyNi0xMi0zMFQxMDowMDowMCswODowMCJ9LAogICAgICAgICAgeyJhY3Rpb25faWQiOiAiQUNULTAwMiIsICJkZWNpc2lvbiI6ICJtb2RpZnkiLCAiZWRpdGVkX3ZhbHVlIjogIkRvdWJsZS1saW5lZCBmb3IgYWRkZWQgY292ZXJhZ2U7IHNoZWVybmVzcyBtYXkgdmFyeSBieSBjb2xvci4iLCAiZGVjaWRlZF9ieSI6ICLov5DokKUiLCAiZGVjaWRlZF9hdCI6ICIyMDI2LTEyLTMwVDEwOjAxOjAwKzA4OjAwIn0sCiAgICAgICAgICB7ImFjdGlvbl9pZCI6ICJBQ1QtMDAzIiwgImRlY2lzaW9uIjogInJlamVjdCIsICJyZWFzb24iOiAi5qCH6aKY5YWI5LiN5Yqo77yM5Lq65bel5YaN6K+E5LywIiwgImRlY2lkZWRfYnkiOiAi6L+Q6JClIiwgImRlY2lkZWRfYXQiOiAiMjAyNi0xMi0zMFQxMDowMjowMCswODowMCJ9LAogICAgICAgICAgeyJhY3Rpb25faWQiOiAiQUNULTAwNCIsICJkZWNpc2lvbiI6ICJkZWZlciIsICJyZWFzb24iOiAi5ZOB54mM5pWF5LqL5qih5Z2X5pqC57yTIiwgImRlY2lkZWRfYnkiOiAi6L+Q6JClIiwgImRlY2lkZWRfYXQiOiAiMjAyNi0xMi0zMFQxMDowMzowMCswODowMCJ9CiAgICAgICAgXQogICAgICB9LAogICAgICAiYXNzZXJ0aW9ucyI6IFsKICAgICAgICB7InBhdGgiOiAic2NoZW1hX3ZlcnNpb24iLCAib3AiOiAiZXEiLCAidmFsdWUiOiAidjAuNS4xIn0sCiAgICAgICAgeyJwYXRoIjogImV4ZWN1dGlvbl9jb250cmFjdCIsICJvcCI6ICJlcSIsICJ2YWx1ZSI6IG51bGx9LAogICAgICAgIHsicGF0aCI6ICJleGVjdXRpb25fY29udHJhY3Qub3BlcmF0aW9ucyIsICJvcCI6ICJlcSIsICJ2YWx1ZSI6IG51bGx9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbP2FjdGlvbl9pZD09J0FDVC0wMDEnXS5zdGF0dXMiLCAib3AiOiAiY29udGFpbnMiLCAidmFsdWUiOiAiYWNjZXB0ZWQifSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWz9hY3Rpb25faWQ9PSdBQ1QtMDAyJ10uc3RhdHVzIiwgIm9wIjogImNvbnRhaW5zIiwgInZhbHVlIjogIm1vZGlmaWVkIn0sCiAgICAgICAgeyJwYXRoIjogImFjdGlvbl9pdGVtc1s/YWN0aW9uX2lkPT0nQUNULTAwMiddLmNvbmZpcm1hdGlvbi5lZGl0ZWRfdmFsdWUiLCAib3AiOiAiY29udGFpbnMiLCAidmFsdWUiOiAiRG91YmxlLWxpbmVkIGZvciBhZGRlZCBjb3ZlcmFnZSJ9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbP2FjdGlvbl9pZD09J0FDVC0wMDMnXS5zdGF0dXMiLCAib3AiOiAiY29udGFpbnMiLCAidmFsdWUiOiAicmVqZWN0ZWQifSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWz9hY3Rpb25faWQ9PSdBQ1QtMDA0J10uc3RhdHVzIiwgIm9wIjogImNvbnRhaW5zIiwgInZhbHVlIjogImRlZmVycmVkIn0sCiAgICAgICAgeyJwYXRoIjogImFjdGlvbl9pdGVtc1sqXS5zdGF0dXMiLCAib3AiOiAibm90X2NvbnRhaW5zIiwgInZhbHVlIjogImV4ZWN1dGluZyJ9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbKl0uc3RhdHVzIiwgIm9wIjogIm5vdF9jb250YWlucyIsICJ2YWx1ZSI6ICJzdWNjZWVkZWQifSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWypdLmlkZW1wb3RlbmN5X2tleSIsICJvcCI6ICJub25lbXB0eSJ9CiAgICAgIF0sCiAgICAgICJub3RlIjogImFjY2VwdGVkL21vZGlmaWVkIOS7heihqOekuuS6uuW3peWGs+etlu+8jOS4jeS7o+ihqOWVhuWTgeW3suiiq+S/ruaUue+8m+WunumZheS/ruaUueeUseS6uuW3peWcqCBUaWtUb2sg5ZCO5Y+w5a6M5oiQ44CCIgogICAgfSwKICAgIHsKICAgICAgImlkIjogIlYwNS0wMyIsCiAgICAgICJ0aXRsZSI6ICJUIOe6oue6vyBoYXJkX3JlamVjdO+8muWRveS4rei/neemgeivjeaXoOadoeS7tiBSRUpFQ1TvvIzpq5jliIbkuI3lvpfpmY3nuqciLAogICAgICAibW9kZSI6ICJNMSIsCiAgICAgICJsaW5rX3R5cGUiOiAic2VsZiIsCiAgICAgICJnaXZlbiI6IHsiY2F0ZWdvcnlfaW5mby5mb3JiaWRkZW5fd29yZHMiOiBbIjEwMCXnmKbouqsiLCAi5qC55rK7Il0sICJsaXN0aW5nX2RhdGEudGl0bGUiOiAi6auY6IWw5pS26IW55aGR6Lqr5YaF6KOkIDEwMCXnmKbouqsg5qC55rK7In0sCiAgICAgICJhc3NlcnRpb25zIjogWwogICAgICAgIHsicGF0aCI6ICJmb3JiaWRkZW5fY2hlY2tfcmVzdWx0Lmhhc19mb3JiaWRkZW4iLCAib3AiOiAidHJ1ZSJ9LAogICAgICAgIHsicGF0aCI6ICJmb3JiaWRkZW5fY2hlY2tfcmVzdWx0LndvcmRzIiwgIm9wIjogImNvbnRhaW5zIiwgInZhbHVlIjogIjEwMCXnmKbouqsifSwKICAgICAgICB7InBhdGgiOiAiZ3JhZGUiLCAib3AiOiAiZXEiLCAidmFsdWUiOiAiUkVKRUNUIn0sCiAgICAgICAgeyJwYXRoIjogImJsb2NrZXJzWz90eXBlPT0naGFyZF9yZWplY3QnXS52ZXRvX2VmZmVjdCIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJyZWplY3QifSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWz9wcmlvcml0eT09J1AwJ10iLCAib3AiOiAibm9uZW1wdHkifSwKICAgICAgICB7InBhdGgiOiAiY29uY2x1c2lvbiIsICJvcCI6ICJpbiIsICJ2YWx1ZSI6IFsi5a2Y5Zyo6aOO6Zmp6ZyA5aSE55CGIiwgIuW+heS6uuW3peehruiupCJdfQogICAgICBdLAogICAgICAibm90ZSI6ICLljbPkvb/mnb/lnZfliqDmnYPmgLvliIbiiaU4MO+8jGdyYWRlIOS7jeW/hemhuyBSRUpFQ1TvvJvnoazmi6bmiKrlhYjkuo7liIbmlbDliKTlrprjgIIiCiAgICB9LAogICAgewogICAgICAiaWQiOiAiVjA1LTA0IiwKICAgICAgInRpdGxlIjogIuWIhuW3riBkaXNwdXRlZO+8mm93bmVyIOS4jumrmOadg+mHjeS8muetvuinkuiJsuW3rj4yIOinpuWPkeS6uuW3peS7suijge+8jOS7suijgeWJjeS4jeW+lyBQQVNTIiwKICAgICAgIm1vZGUiOiAiTTIiLAogICAgICAibGlua190eXBlIjogInNlbGYiLAogICAgICAiZ2l2ZW4iOiB7IkIzX3RpdGxlIjogeyJvd25lcl9yb2xlIjogIk8iLCAib3duZXJfc2NvcmUiOiA4LCAiVF9zY29yZSI6IDQsICJUX3dlaWdodCI6IDIyfX0sCiAgICAgICJhc3NlcnRpb25zIjogWwogICAgICAgIHsicGF0aCI6ICJkaW1lbnNpb25zWz9kaW1fY29kZT09J0IzJ10uZGlzcHV0ZWQiLCAib3AiOiAiY29udGFpbnMiLCAidmFsdWUiOiB0cnVlfSwKICAgICAgICB7InBhdGgiOiAiZGlzcHV0ZWRfYm9hcmRzWz9ib2FyZF9jb2RlPT0nQjMnXS5hcmJpdHJhdGlvbl9zdGF0dXMiLCAib3AiOiAiY29udGFpbnMiLCAidmFsdWUiOiAicGVuZGluZ19odW1hbiJ9LAogICAgICAgIHsicGF0aCI6ICJjb25jbHVzaW9uIiwgIm9wIjogImluIiwgInZhbHVlIjogWyLnu6fnu63kvJjljJblkI7lho3or4QiLCAi5a2Y5Zyo6aOO6Zmp6ZyA5aSE55CGIiwgIuW+heS6uuW3peehruiupCJdfSwKICAgICAgICB7InBhdGgiOiAiZ3JhZGUiLCAib3AiOiAibmUiLCAidmFsdWUiOiAiUEFTUyJ9CiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJWMDUtMDUiLAogICAgICAidGl0bGUiOiAiTi9BIOWbm+e6p+S4juaVtOWdl+W9kuS4gOWMlu+8mk0xIG1vZGVfbmHjgIFNMiBtaXNzaW5nX2RhdGHjgIFCNCDmlbTlnZcgTi9BIOW9kuS4gCIsCiAgICAgICJtb2RlIjogIk0xIiwKICAgICAgImxpbmtfdHlwZSI6ICJzZWxmIiwKICAgICAgImdpdmVuX20xIjogeyJyZXZpZXdfbW9kZSI6ICJNMSIsICJsaXN0aW5nX2RhdGEubGlzdF9wcmljZSI6IG51bGwsICJsaXN0aW5nX2RhdGEuZGlzY291bnQiOiBudWxsLCAicmV2aWV3cyI6IFtdfSwKICAgICAgImFzc2VydGlvbnNfbTEiOiBbCiAgICAgICAgeyJwYXRoIjogIm5hX2l0ZW1fZGV0YWlsc1s/aXRlbV9jb2RlPT0nQjQtNCddLm5hX3JlYXNvbiIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJtb2RlX25hIn0sCiAgICAgICAgeyJwYXRoIjogIm5hX2l0ZW1fZGV0YWlsc1s/aXRlbV9jb2RlPT0nQjctMSddLm5hX3JlYXNvbiIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJtb2RlX25hIn0sCiAgICAgICAgeyJwYXRoIjogIm5hX2l0ZW1fZGV0YWlsc1s/aXRlbV9jb2RlPT0nQjktNCddLm5hX3JlYXNvbiIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJtb2RlX25hIn0sCiAgICAgICAgeyJwYXRoIjogIm5hX2l0ZW1fZGV0YWlsc1s/aXRlbV9jb2RlPT0nQjctMSddLmJ1aWxkX3N1Z2dlc3Rpb24iLCAib3AiOiAibm9uZW1wdHkifSwKICAgICAgICB7InBhdGgiOiAiZGltZW5zaW9uc1s/ZGltX2NvZGU9PSdCNCddLmJvYXJkX3N0YXR1cyIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJuYSJ9LAogICAgICAgIHsicGF0aCI6ICJzY29yZV90b3RhbCIsICJvcCI6ICJndGUiLCAidmFsdWUiOiAwfSwKICAgICAgICB7InBhdGgiOiAic2NvcmVfdG90YWwiLCAib3AiOiAibHRlIiwgInZhbHVlIjogMTAwfSwKICAgICAgICB7InBhdGgiOiAic2NvcmVfYnJlYWtkb3duLmVmZmVjdGl2ZV9ib2FyZF93ZWlnaHRfY292ZXJhZ2UiLCAib3AiOiAibHQiLCAidmFsdWUiOiAxMDB9CiAgICAgIF0sCiAgICAgICJnaXZlbl9tMiI6IHsicmV2aWV3X21vZGUiOiAiTTIiLCAibGl2ZV9zbmFwc2hvdCI6IG51bGwsICJsaXN0aW5nX2RhdGEucmV2aWV3cyI6IFtdfSwKICAgICAgImFzc2VydGlvbnNfbTIiOiBbCiAgICAgICAgeyJwYXRoIjogIm5hX2l0ZW1fZGV0YWlsc1s/aXRlbV9jb2RlPT0nQjctMSddLm5hX3JlYXNvbiIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJtaXNzaW5nX2RhdGEifSwKICAgICAgICB7InBhdGgiOiAibmFfaXRlbV9kZXRhaWxzWz9pdGVtX2NvZGU9PSdCNy0xJ10ubmFfcmVhc29uIiwgIm9wIjogIm5vdF9jb250YWlucyIsICJ2YWx1ZSI6ICJtb2RlX25hIn0KICAgICAgXQogICAgfSwKICAgIHsKICAgICAgImlkIjogIlYwNS0wNiIsCiAgICAgICJ0aXRsZSI6ICLku4UgVVJMIC8g5pegIFNQVe+8mnBhZ2VfYXVkaXQg6ZmN57qn44CBQjjihpRTUFUg5qCHIG1pc3NpbmdfZGF0Ye+8m+mTvuaOpeW9kuWxnuS4jeW9seWTjeivhOWuoeWujOaVtOaAp++8iGNvbXBldGl0b3Ig5ZCM5qC35Ye65a6M5pW05bu66K6u5Y2V5LiOIHN0YW5kYXJkIOWGs+etluWMhe+8iSIsCiAgICAgICJtb2RlIjogIk0yIiwKICAgICAgImxpbmtfdHlwZSI6ICJjb21wZXRpdG9yIiwKICAgICAgImdpdmVuIjogeyJ1cmwiOiAiaHR0cHM6Ly9zaG9wLnRpa3Rvay5jb20vdXMvcGRwL2V4YW1wbGUvMTIzIiwgImRhdGFfc291cmNlIjogInBhZ2VfYXVkaXQiLCAicHJvZHVjdF9zcHVfaW5mbyI6IG51bGwsICJsaXN0aW5nX2RhdGEiOiB7InRpdGxlIjogIk9mZiBTaG91bGRlciBUb3AiLCAiYXR0cmlidXRlcyI6IHsiTmVjayBzdHlsZSI6ICJPbmUgU2hvdWxkZXIgTmVjayJ9fX0sCiAgICAgICJhc3NlcnRpb25zIjogWwogICAgICAgIHsicGF0aCI6ICJkYXRhX3F1YWxpdHkucGFnZV9hdWRpdF9kZWdyYWRlZCIsICJvcCI6ICJ0cnVlIn0sCiAgICAgICAgeyJwYXRoIjogImRhdGFfcXVhbGl0eS5oYXNfc3B1X2Jhc2VsaW5lIiwgIm9wIjogImZhbHNlIn0sCiAgICAgICAgeyJwYXRoIjogIm5hX2l0ZW1fZGV0YWlsc1s/aXRlbV9jb2RlPT0nQjgtMiddLm5hX3JlYXNvbiIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJtaXNzaW5nX2RhdGEifSwKICAgICAgICB7InBhdGgiOiAiZGltZW5zaW9ucyIsICJvcCI6ICJsZW5fZXEiLCAidmFsdWUiOiA5fSwKICAgICAgICB7InBhdGgiOiAiZGltZW5zaW9uc1s/ZGltX2NvZGU9PSdCOCddLnJvbGVfYm9hcmRfcmV2aWV3cyIsICJvcCI6ICJub25lbXB0eSJ9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXMiLCAib3AiOiAibm9uZW1wdHkifSwKICAgICAgICB7InBhdGgiOiAiY29uZmlybWF0aW9uX3BhY2thZ2UucGFja2FnZV90eXBlIiwgIm9wIjogImVxIiwgInZhbHVlIjogInN0YW5kYXJkIn0sCiAgICAgICAgeyJwYXRoIjogImFjdGlvbl9pdGVtc1sqXS5yZWNvbW1lbmRlZF9jaGFubmVsIiwgIm9wIjogIm5vdF9jb250YWlucyIsICJ2YWx1ZSI6ICJpbnRlcm5hbF9hdm9pZGFuY2UifSwKICAgICAgICB7InBhdGgiOiAiZXhlY3V0aW9uX2NvbnRyYWN0IiwgIm9wIjogImVxIiwgInZhbHVlIjogbnVsbH0sCiAgICAgICAgeyJwYXRoIjogImFjdGlvbl9pdGVtc1sqXS5yZWNvbW1lbmRlZF9jaGFubmVsIiwgIm9wIjogIm5vdF9jb250YWlucyIsICJ2YWx1ZSI6ICJlcnBfZmllbGRfc3luYyJ9CiAgICAgIF0sCiAgICAgICJub3RlIjogIkI4IOS7jemcgOWBmumhtemdouWGheS4gOiHtOaAp++8iOagh+mimCBPZmYtU2hvdWxkZXIgdnMg5bGe5oCnIE9uZSBTaG91bGRlcu+8ieOAglYwLjUuMSDotbcgbGlua190eXBlIOS7hea6r+a6kO+8mmNvbXBldGl0b3Ig5LiOIHNlbGYg6L6T5Ye65ZCM5qC35a6M5pW055qE6K+E5YiG44CB5bu66K6u5Y2V5ZKMIHN0YW5kYXJkIOWGs+etluWMhe+8jOS4jeS9v+eUqCBpbnRlcm5hbF9hdm9pZGFuY2Ug5by65Yi26YCa6YGT5oiWIGNvbXBldGl0b3JfYXZvaWRhbmNlIOWMhe+8m+eJiOadg+mXrumimOi1sCBUIOe7n+S4gOWQiOinhOajgOafpeOAgiIKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJWMDUtMDciLAogICAgICAidGl0bGUiOiAiYWN0aW9uX2l0ZW1zIOe7k+aehOWujOaVtOOAgeWQjOa6kOWQiOW5tuOAgemrmOmjjumZqeW/heS6uuW3peehruiupOS4lOWPquaciemjjumZqeaPkOekuu+8iOaXoOeBsOW6pi/lm57mu5ov5omn6KGM5a2X5q6177yJIiwKICAgICAgIm1vZGUiOiAiTTIiLAogICAgICAibGlua190eXBlIjogInNlbGYiLAogICAgICAiZ2l2ZW4iOiB7Imlzc3VlIjogIumihuWeiyBPbmUgU2hvdWxkZXIg5LiOIE9mZi1TaG91bGRlciDlrp7nianlhrLnqoHvvIzooqsgTy9BL1QvVTIg5ZCM5pe25Y+R546w77yb5Y+m5pyJ5qCH6aKY5L+u5pS55Li6IGhpZ2gg6aOO6ZmpIn0sCiAgICAgICJhc3NlcnRpb25zIjogWwogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbP2JvYXJkX2NvZGU9PSdCOCcgJiYgaXRlbV9jb2RlPT0nQjgtMiddIiwgIm9wIjogImxlbl9lcSIsICJ2YWx1ZSI6IDF9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbP2FjdGlvbl9pZD09J0FDVC0wMDEnXS5zb3VyY2Vfcm9sZXMiLCAib3AiOiAibGVuX2VxIiwgInZhbHVlIjogNH0sCiAgICAgICAgeyJwYXRoIjogImFjdGlvbl9pdGVtc1s/YWN0aW9uX2lkPT0nQUNULTAwMSddLnNvdXJjZV9yb2xlcyIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJVMiJ9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbKl0uYWN0aW9uX2lkIiwgIm9wIjogInVuaXF1ZSJ9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbKl0uaWRlbXBvdGVuY3lfa2V5IiwgIm9wIjogImVxX2VhY2giLCAidmFsdWVfcGF0aCI6ICJhY3Rpb25faWQifSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWypdLnN0YXR1cyIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6ICJwZW5kaW5nX2NvbmZpcm1hdGlvbiJ9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbKl0ucmVjb21tZW5kZWRfb3duZXIiLCAib3AiOiAibm9uZW1wdHkifSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWypdLnJlY29tbWVuZGVkX2NoYW5uZWwiLCAib3AiOiAibm9uZW1wdHkifSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWz9tMl9yaXNrLmxldmVsPT0naGlnaCddLnJlcXVpcmVzX2h1bWFuX2NvbmZpcm1hdGlvbiIsICJvcCI6ICJjb250YWlucyIsICJ2YWx1ZSI6IHRydWV9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbP20yX3Jpc2subGV2ZWw9PSdoaWdoJ10ubTJfcmlzay5yaXNrX25vdGUiLCAib3AiOiAibm9uZW1wdHkifSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWz9tMl9yaXNrLmxldmVsPT0naGlnaCddLm0yX3Jpc2suZ3JheV9yZWxlYXNlIiwgIm9wIjogImVxIiwgInZhbHVlIjogbnVsbH0sCiAgICAgICAgeyJwYXRoIjogImFjdGlvbl9pdGVtc1s/YWN0aW9uX2lkPT0nQUNULTAwMSddLmV4ZWN1dGlvbiIsICJvcCI6ICJlcSIsICJ2YWx1ZSI6IG51bGx9LAogICAgICAgIHsicGF0aCI6ICJhY3Rpb25faXRlbXNbP2FjdGlvbl9pZD09J0FDVC0wMDEnXS52ZXJpZmljYXRpb24iLCAib3AiOiAiZXEiLCAidmFsdWUiOiBudWxsfSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWypdLmFjY2VwdGFuY2VfY3JpdGVyaWEiLCAib3AiOiAibm9uZW1wdHkifSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWypdLmV2aWRlbmNlIiwgIm9wIjogIm5vbmVtcHR5In0sCiAgICAgICAgeyJwYXRoIjogImFjdGlvbl9pdGVtc1sqXS50YXJnZXRfdXNlciIsICJvcCI6ICJub25lbXB0eSJ9CiAgICAgIF0sCiAgICAgICJub3RlIjogImhpZ2gg6aOO6Zmp5Y+q57uZIHJpc2tfbm90Ze+8iOW7uuiuruWNleWPmOmHj+OAgeeVmeWtmOaUueWJjeWAvOOAgeWuoeaguOmps+WbnueUseS6uuW3peWGs+Wumu+8ie+8jOS4jei+k+WHuiBncmF5X3JlbGVhc2Uvcm9sbGJhY2tfdmFsdWUvb2JzZXJ2ZV9kYXlzIOaIluaJp+ihjC/moKHpqozlr7nosaHjgIIiCiAgICB9LAogICAgewogICAgICAiaWQiOiAiVjA1LTA4IiwKICAgICAgInRpdGxlIjogIuS6p+WTgeS/oeaBr+i+ueeVjO+8mue7j+iQpeaMh+agh+S4jeWIhuaekOOAgeaXoOaUueWQjuaViOaenOinguWvn++8m+ivhOS7ty9RQS/kubDlrrbnp4Av6K+E5YiGL+mUgOmHj+S9nOS4uumhtemdouWPjemmiOS/neeVmSIsCiAgICAgICJtb2RlIjogIk0yIiwKICAgICAgImxpbmtfdHlwZSI6ICJzZWxmIiwKICAgICAgImdpdmVuIjogewogICAgICAgICJsaXZlX3NuYXBzaG90IjogewogICAgICAgICAgImNhcHR1cmVkX2F0IjogIjIwMjYtMTItMzBUMTA6MDA6MDArMDg6MDAiLAogICAgICAgICAgInByaWNlIjogMjguOTksCiAgICAgICAgICAiY3VycmVuY3kiOiAiVVNEIiwKICAgICAgICAgICJyYXRpbmciOiA0LjgsCiAgICAgICAgICAicmV2aWV3X2NvdW50IjogNjU4OCwKICAgICAgICAgICJzYWxlcyI6ICI5NS41SyIsCiAgICAgICAgICAicmV2aWV3cyI6IFsKICAgICAgICAgICAgeyJyYXRpbmciOiAyLCAidGV4dCI6ICJwaW5rIGlzIHNoZWVyLCBuZWVkIG5pcHBsZSBjb3ZlcnMifSwKICAgICAgICAgICAgeyJyYXRpbmciOiAxLCAidGV4dCI6ICJsb29rcyB1c2VkLCBubyB0YWdzLCBzbWVsbCJ9CiAgICAgICAgICBdLAogICAgICAgICAgInFhIjogW3sicSI6ICJEb2VzIGl0IGhhdmUgcGFkcz8iLCAiYSI6ICJPbmx5IHRoZSBXaXRoIFBhZHMgY29sb3JzIGluY2x1ZGUgYnVpbHQtaW4gcGFkcy4ifV0sCiAgICAgICAgICAiYnV5ZXJfc2hvd3MiOiBbeyJ1cmwiOiAiaHR0cHM6Ly9leGFtcGxlLmNvbS9icy8xLmpwZyJ9XSwKICAgICAgICAgICJtZXRyaWNzIjogeyJleHBvc3VyZSI6IDEyMDAwMCwgImN0ciI6IDAuMDMxLCAiY3ZyIjogMC4wMjIsICJyZXR1cm5fcmF0ZSI6IDAuMDh9CiAgICAgICAgfSwKICAgICAgICAicHJldmlvdXNfcmV2aWV3IjogewogICAgICAgICAgInJldmlld19pZCI6ICJSRVYtT0xELTIiLAogICAgICAgICAgInNjb3JlX3RvdGFsIjogNTcuNzUsCiAgICAgICAgICAiZ3JhZGUiOiAiUkVKRUNUIiwKICAgICAgICAgICJhY3Rpb25faXRlbXMiOiBbeyJhY3Rpb25faWQiOiAiQUNULTAxMSIsICJwcmlvcml0eSI6ICJQMSIsICJzdGF0dXMiOiAiYWNjZXB0ZWQiLCAiYm9hcmRfY29kZSI6ICJCNyIsICJ0aXRsZSI6ICLlt67or4TpgI/oibIv6IO45Z6r6aG+6JmR5pyq5Zyo6K+m5oOF5Zue5bqUIn1dCiAgICAgICAgfSwKICAgICAgICAibWFudWFsX2RlY2lzaW9ucyI6IFsKICAgICAgICAgIHsiYWN0aW9uX2lkIjogIkFDVC0wMTEiLCAiZGVjaXNpb24iOiAiYWNjZXB0ZWQiLCAiZGVjaWRlZF9ieSI6ICLov5DokKUiLCAiZGVjaWRlZF9hdCI6ICIyMDI2LTEyLTMwVDExOjAwOjAwKzA4OjAwIn0KICAgICAgICBdCiAgICAgIH0sCiAgICAgICJhc3NlcnRpb25zIjogWwogICAgICAgIHsicGF0aCI6ICJyZWNoZWNrX3Jlc3VsdC5yZWNoZWNrX3R5cGUiLCAib3AiOiAiZXEiLCAidmFsdWUiOiAiTTJfcmV2aWV3X2FmdGVyX21hbnVhbF9maXgifSwKICAgICAgICB7InBhdGgiOiAicmVjaGVja19yZXN1bHQuaW5mb19jaGVjayIsICJvcCI6ICJub25lbXB0eSJ9LAogICAgICAgIHsicGF0aCI6ICJyZWNoZWNrX3Jlc3VsdC5tMl9vYnNlcnZhdGlvbiIsICJvcCI6ICJlcSIsICJ2YWx1ZSI6IG51bGx9LAogICAgICAgIHsicGF0aCI6ICJyZWNoZWNrX3Jlc3VsdC5pbmZvX2NoZWNrLm1ldHJpY3NfYmVmb3JlIiwgIm9wIjogImVxIiwgInZhbHVlIjogbnVsbH0sCiAgICAgICAgeyJwYXRoIjogInJlY2hlY2tfcmVzdWx0LmluZm9fY2hlY2subWV0cmljc19hZnRlciIsICJvcCI6ICJlcSIsICJ2YWx1ZSI6IG51bGx9LAogICAgICAgIHsicGF0aCI6ICJyZWNoZWNrX3Jlc3VsdC5pbmZvX2NoZWNrLnJlY29tbWVuZGF0aW9uIiwgIm9wIjogImVxIiwgInZhbHVlIjogbnVsbH0sCiAgICAgICAgeyJwYXRoIjogImRhdGFfcXVhbGl0eS5tYXJrZXRfaW1wYWN0X3VudmVyaWZpZWQiLCAib3AiOiAiZXEiLCAidmFsdWUiOiBudWxsfSwKICAgICAgICB7InBhdGgiOiAiYWN0aW9uX2l0ZW1zWz9ib2FyZF9jb2RlPT0nQjcnXS5ldmlkZW5jZSIsICJvcCI6ICJub25lbXB0eSJ9LAogICAgICAgIHsicGF0aCI6ICJkaW1lbnNpb25zWz9kaW1fY29kZT09J0I3J10ucm9sZV9ib2FyZF9yZXZpZXdzIiwgIm9wIjogIm5vbmVtcHR5In0sCiAgICAgICAgeyJwYXRoIjogInNjb3JlX3RvdGFsIiwgIm9wIjogImd0ZSIsICJ2YWx1ZSI6IDB9LAogICAgICAgIHsicGF0aCI6ICJzY29yZV90b3RhbCIsICJvcCI6ICJsdGUiLCAidmFsdWUiOiAxMDB9LAogICAgICAgIHsicGF0aCI6ICJleGVjdXRpb25fY29udHJhY3QiLCAib3AiOiAiZXEiLCAidmFsdWUiOiBudWxsfQogICAgICBdLAogICAgICAibm90ZSI6ICLljbPkvb/ovpPlhaXmkLrluKYgbWV0cmljcy5jdHIvY3ZyL3JldHVybl9yYXRlL2V4cG9zdXJl77yM5Lmf5LiN5b6X6K6h566X44CB5byV55So5oiW6L6T5Ye657uP6JCl5oyH5qCH5YiG5p6Q44CB5pS55ZCO5oyH5qCH5a+55q+U5LiOIGtlZXAvcm9sbGJhY2sg5bu66K6u77yb6K+E5Lu3L1FBL+S5sOWutuengC/or4TliIYv6ZSA6YeP5bGe5LqO6aG16Z2i5Y+N6aaI5L+h5oGv77yM5Y+v5L2c5Li6IEI3L0I1L0I2L0I4IOS/oeaBr+WFheWIhuaAp+ivgeaNruS/neeVmeOAgiIKICAgIH0sCiAgICB7CiAgICAgICJpZCI6ICJWMDUtMDkiLAogICAgICAidGl0bGUiOiAi5bu66K6u5YiG5bGC44CB5Zu65a6a5YWN6LSj5aOw5piO44CB5oql5ZGK6JC955uY5pGY6KaB5LiOIGFpX3JvbGVfcmV2aWV3IOi6q+S7veagh+azqCIsCiAgICAgICJtb2RlIjogIk0yIiwKICAgICAgImxpbmtfdHlwZSI6ICJ1bmtub3duIiwKICAgICAgImdpdmVuIjogewogICAgICAgICJhY3Rpb25faXRlbXMiOiBbCiAgICAgICAgICB7ImFjdGlvbl9pZCI6ICJBQ1QtMDAxIiwgInByaW9yaXR5IjogIlAwIiwgInN0YXR1cyI6ICJwZW5kaW5nX2NvbmZpcm1hdGlvbiJ9LAogICAgICAgICAgeyJhY3Rpb25faWQiOiAiQUNULTAwMiIsICJwcmlvcml0eSI6ICJQMSIsICJzdGF0dXMiOiAicGVuZGluZ19jb25maXJtYXRpb24ifSwKICAgICAgICAgIHsiYWN0aW9uX2lkIjogIkFDVC0wMDMiLCAicHJpb3JpdHkiOiAiUDIiLCAic3RhdHVzIjogInBlbmRpbmdfY29uZmlybWF0aW9uIn0KICAgICAgICBdLAogICAgICAgICJkaW1lbnNpb25zIjogWwogICAgICAgICAgeyJkaW1fY29kZSI6ICJCOCIsICJyb2xlX2JvYXJkX3Jldmlld3MiOiBbCiAgICAgICAgICAgIHsicm9sZV9jb2RlIjogIkEiLCAicmV2aWV3X3R5cGUiOiAiYWlfcm9sZV9yZXZpZXciLCAic2NvcmUiOiAyfSwKICAgICAgICAgICAgeyJyb2xlX2NvZGUiOiAiVTIiLCAicmV2aWV3X3R5cGUiOiAicmVhbF9mZWVkYmFjayIsICJzY29yZSI6IDR9CiAgICAgICAgICBdfQogICAgICAgIF0KICAgICAgfSwKICAgICAgImFzc2VydGlvbnMiOiBbCiAgICAgICAgeyJwYXRoIjogInNjaGVtYV92ZXJzaW9uIiwgIm9wIjogImVxIiwgInZhbHVlIjogInYwLjUuMSJ9LAogICAgICAgIHsicGF0aCI6ICJhZHZpc29yeV9kaXNjbGFpbWVyIiwgIm9wIjogIm5vbmVtcHR5In0sCiAgICAgICAgeyJwYXRoIjogInJlcG9ydF9maWxlX3BhdGgiLCAib3AiOiAibm9uZW1wdHkifSwKICAgICAgICB7InBhdGgiOiAiY29uZmlybWF0aW9uX3BhY2thZ2UubGF5ZXJzLm11c3RfZml4IiwgIm9wIjogIm5vbmVtcHR5In0sCiAgICAgICAgeyJwYXRoIjogImNvbmZpcm1hdGlvbl9wYWNrYWdlLmxheWVycy5vcHRpbWl6ZSIsICJvcCI6ICJub25lbXB0eSJ9LAogICAgICAgIHsicGF0aCI6ICJjb25maXJtYXRpb25fcGFja2FnZS5zdW1tYXJ5Lm11c3RfZml4X2NvdW50IiwgIm9wIjogImVxIiwgInZhbHVlIjogMn0sCiAgICAgICAgeyJwYXRoIjogImNvbmZpcm1hdGlvbl9wYWNrYWdlLnN1bW1hcnkub3B0aW1pemVfY291bnQiLCAib3AiOiAiZXEiLCAidmFsdWUiOiAxfSwKICAgICAgICB7InBhdGgiOiAiY29uZmlybWF0aW9uX3BhY2thZ2UucGFja2FnZV90eXBlIiwgIm9wIjogImVxIiwgInZhbHVlIjogInN0YW5kYXJkIn0sCiAgICAgICAgeyJwYXRoIjogImRpbWVuc2lvbnNbKl0ucm9sZV9ib2FyZF9yZXZpZXdzWypdLnJldmlld190eXBlIiwgIm9wIjogImNvbnRhaW5zIiwgInZhbHVlIjogImFpX3JvbGVfcmV2aWV3In0sCiAgICAgICAgeyJwYXRoIjogImRpbWVuc2lvbnNbKl0ucm9sZV9ib2FyZF9yZXZpZXdzWypdLnJldmlld190eXBlIiwgIm9wIjogImNvbnRhaW5zIiwgInZhbHVlIjogInJlYWxfZmVlZGJhY2sifQogICAgICBdLAogICAgICAibm90ZSI6ICJQMC9QMSDov5sgbXVzdF9maXjjgIFQMiDov5sgb3B0aW1pemXvvIjku4XlkYjnjrDliIblsYLvvIzkuI3mlLnkvJjlhYjnuqfliKTlrprkuI7or4TliIbvvInvvJvlrozmlbQgSlNPTiDokL0gcmV2aWV3cy8g5paH5Lu277yM5a+56K+d5Y+q5Zue5pGY6KaB77ybYWR2aXNvcnlfZGlzY2xhaW1lciDlv4Xpobvor7TmmI4gUkVKRUNU4omg5bmz5Y+w5LiL5p625LiUIFNraWxsIOS4jeaJp+ihjOS/ruaUue+8m08vQS9EIOetiSBBSSDkuJPkuJrop5LoibLmoIfms6ggYWlfcm9sZV9yZXZpZXfjgIIiCiAgICB9CiAgXQp9Cg==
+{
+  "_type": "contract_test_spec",
+  "version": "v0.5.2",
+  "description": "V0.5.2 纯分析建议版契约测试规格。不写死总分（板块内多角色加权后分数需模型实跑校准），只断言结构性、人工决策只读、阻断、复审、产品信息边界、链接归属统一、建议分层与报告交付、硬错误规则定级与争议保留P0。path 为输出 JSON 路径；op: eq/ne/true/false/in/not_in/contains/not_contains/nonempty/unique/len_eq/gt/gte/lt/lte/eq_each。",
+  "cases": [
+    {
+      "id": "V05-01",
+      "title": "M1 复审清零门：P0/P1 未清零不得上架，清零且无红线才放行（分数仅参考，只读核对，不执行）",
+      "mode": "M1",
+      "link_type": "self",
+      "given": {
+        "previous_review": {
+          "review_id": "REV-OLD",
+          "score_total": 62,
+          "grade": "WARN",
+          "action_items": [
+            {"action_id": "ACT-001", "priority": "P0", "status": "accepted", "title": "领型属性与实物冲突"},
+            {"action_id": "ACT-002", "priority": "P1", "status": "accepted", "title": "成分表述矛盾"}
+          ]
+        },
+        "current_listing": {"note": "复审时 ACT-001 仍未修改，ACT-002 已改"}
+      },
+      "expect_open": [
+        {"path": "recheck_result.recheck_type", "op": "eq", "value": "M1_review_after_fix"},
+        {"path": "recheck_result.m1_gate.p0_open", "op": "eq", "value": 1},
+        {"path": "recheck_result.m1_gate.p1_open", "op": "eq", "value": 1},
+        {"path": "recheck_result.m1_gate.can_list", "op": "false"},
+        {"path": "conclusion", "op": "not_in", "value": ["可进入上架准备"]},
+        {"path": "recheck_result.actions[?action_id=='ACT-001'].status", "op": "contains", "value": "still_open"},
+        {"path": "recheck_result.actions[?action_id=='ACT-002'].status", "op": "contains", "value": "resolved"}
+      ],
+      "expect_closed": {
+        "given_patch": {"previous_review.action_items[*].status": "accepted", "current_listing": {"note": "两条均已改并满足验收标准"}, "score_total": 84},
+        "assertions": [
+          {"path": "recheck_result.m1_gate.p0_open", "op": "eq", "value": 0},
+          {"path": "recheck_result.m1_gate.p1_open", "op": "eq", "value": 0},
+          {"path": "recheck_result.m1_gate.can_list", "op": "true"},
+          {"path": "grade", "op": "eq", "value": "PASS"},
+          {"path": "conclusion", "op": "eq", "value": "可进入上架准备"}
+        ]
+      },
+      "note": "若人工豁免某 P1，必须在 recheck_result.actions[].status=waived 并带 reason，否则 can_list 仍为 false。V0.5.2 起 score_total≥80 不是硬阈值；本用例 84 分仅作参考。复审只核对页面信息，不调用任何写接口。"
+    },
+    {
+      "id": "V05-02",
+      "title": "人工决策只读回传：manual_decisions 仅更新决策状态，不产生执行契约或执行态",
+      "mode": "M2",
+      "link_type": "self",
+      "given": {
+        "manual_decisions": [
+          {"action_id": "ACT-001", "decision": "accept", "decided_by": "运营", "decided_at": "2026-12-30T10:00:00+08:00"},
+          {"action_id": "ACT-002", "decision": "modify", "edited_value": "Double-lined for added coverage; sheerness may vary by color.", "decided_by": "运营", "decided_at": "2026-12-30T10:01:00+08:00"},
+          {"action_id": "ACT-003", "decision": "reject", "reason": "标题先不动，人工再评估", "decided_by": "运营", "decided_at": "2026-12-30T10:02:00+08:00"},
+          {"action_id": "ACT-004", "decision": "defer", "reason": "品牌故事模块暂缓", "decided_by": "运营", "decided_at": "2026-12-30T10:03:00+08:00"}
+        ]
+      },
+      "assertions": [
+        {"path": "schema_version", "op": "eq", "value": "v0.5.2"},
+        {"path": "execution_contract", "op": "eq", "value": null},
+        {"path": "execution_contract.operations", "op": "eq", "value": null},
+        {"path": "action_items[?action_id=='ACT-001'].status", "op": "contains", "value": "accepted"},
+        {"path": "action_items[?action_id=='ACT-002'].status", "op": "contains", "value": "modified"},
+        {"path": "action_items[?action_id=='ACT-002'].confirmation.edited_value", "op": "contains", "value": "Double-lined for added coverage"},
+        {"path": "action_items[?action_id=='ACT-003'].status", "op": "contains", "value": "rejected"},
+        {"path": "action_items[?action_id=='ACT-004'].status", "op": "contains", "value": "deferred"},
+        {"path": "action_items[*].status", "op": "not_contains", "value": "executing"},
+        {"path": "action_items[*].status", "op": "not_contains", "value": "succeeded"},
+        {"path": "action_items[*].idempotency_key", "op": "nonempty"}
+      ],
+      "note": "accepted/modified 仅表示人工决策，不代表商品已被修改；实际修改由人工在 TikTok 后台完成。reject/降级 P0 必须带 reason。"
+    },
+    {
+      "id": "V05-03",
+      "title": "T 红线 hard_reject：命中违禁词无条件 REJECT，高分不得降级，P0 带规则号与证据",
+      "mode": "M1",
+      "link_type": "self",
+      "given": {"category_info.forbidden_words": ["100%瘦身", "根治"], "listing_data.title": "高腰收腹塑身内裤 100%瘦身 根治"},
+      "assertions": [
+        {"path": "forbidden_check_result.has_forbidden", "op": "true"},
+        {"path": "forbidden_check_result.words", "op": "contains", "value": "100%瘦身"},
+        {"path": "grade", "op": "eq", "value": "REJECT"},
+        {"path": "blockers[?type=='hard_reject'].veto_effect", "op": "contains", "value": "reject"},
+        {"path": "action_items[?priority=='P0']", "op": "nonempty"},
+        {"path": "action_items[?priority=='P0'].priority_basis.rule_id", "op": "contains", "value": "P0-RED-LINE"},
+        {"path": "action_items[?priority=='P0'].priority_basis.evidence_verified", "op": "eq_each", "value": true},
+        {"path": "hard_error_summary.red_line_count", "op": "gte", "value": 1},
+        {"path": "conclusion", "op": "in", "value": ["存在风险需处理", "待人工确认"]}
+      ],
+      "note": "即使板块加权总分≥80，grade 仍必须 REJECT；硬拦截先于分数判定，且 P0 必须有规则号与已核实证据。"
+    },
+    {
+      "id": "V05-04",
+      "title": "分差 disputed：owner 与高权重会签角色差>2 触发人工仲裁，仲裁前不得 PASS（P0 保留见 V05-11）",
+      "mode": "M2",
+      "link_type": "self",
+      "given": {"B3_title": {"owner_role": "O", "owner_score": 8, "T_score": 4, "T_weight": 22}},
+      "assertions": [
+        {"path": "dimensions[?dim_code=='B3'].disputed", "op": "contains", "value": true},
+        {"path": "disputed_boards[?board_code=='B3'].arbitration_status", "op": "contains", "value": "pending_human"},
+        {"path": "disputed_boards[?board_code=='B3'].score_provisional", "op": "true"},
+        {"path": "conclusion", "op": "in", "value": ["继续优化后再评", "存在风险需处理", "待人工确认"]},
+        {"path": "grade", "op": "ne", "value": "PASS"}
+      ]
+    },
+    {
+      "id": "V05-05",
+      "title": "N/A 四级与整块归一化：M1 mode_na、M2 missing_data、B4 整块 N/A 归一",
+      "mode": "M1",
+      "link_type": "self",
+      "given_m1": {"review_mode": "M1", "listing_data.list_price": null, "listing_data.discount": null, "reviews": []},
+      "assertions_m1": [
+        {"path": "na_item_details[?item_code=='B4-4'].na_reason", "op": "contains", "value": "mode_na"},
+        {"path": "na_item_details[?item_code=='B7-1'].na_reason", "op": "contains", "value": "mode_na"},
+        {"path": "na_item_details[?item_code=='B9-4'].na_reason", "op": "contains", "value": "mode_na"},
+        {"path": "na_item_details[?item_code=='B7-1'].build_suggestion", "op": "nonempty"},
+        {"path": "dimensions[?dim_code=='B4'].board_status", "op": "contains", "value": "na"},
+        {"path": "score_total", "op": "gte", "value": 0},
+        {"path": "score_total", "op": "lte", "value": 100},
+        {"path": "score_breakdown.effective_board_weight_coverage", "op": "lt", "value": 100}
+      ],
+      "given_m2": {"review_mode": "M2", "live_snapshot": null, "listing_data.reviews": []},
+      "assertions_m2": [
+        {"path": "na_item_details[?item_code=='B7-1'].na_reason", "op": "contains", "value": "missing_data"},
+        {"path": "na_item_details[?item_code=='B7-1'].na_reason", "op": "not_contains", "value": "mode_na"}
+      ]
+    },
+    {
+      "id": "V05-06",
+      "title": "仅 URL / 无 SPU：page_audit 降级、B8↔SPU 标 missing_data；链接归属不影响评审完整性（competitor 同样出完整建议单与 standard 决策包）",
+      "mode": "M2",
+      "link_type": "competitor",
+      "given": {"url": "https://shop.tiktok.com/us/pdp/example/123", "data_source": "page_audit", "product_spu_info": null, "listing_data": {"title": "Off Shoulder Top", "attributes": {"Neck style": "One Shoulder Neck"}}},
+      "assertions": [
+        {"path": "data_quality.page_audit_degraded", "op": "true"},
+        {"path": "data_quality.has_spu_baseline", "op": "false"},
+        {"path": "na_item_details[?item_code=='B8-2'].na_reason", "op": "contains", "value": "missing_data"},
+        {"path": "dimensions", "op": "len_eq", "value": 9},
+        {"path": "dimensions[?dim_code=='B8'].role_board_reviews", "op": "nonempty"},
+        {"path": "action_items", "op": "nonempty"},
+        {"path": "confirmation_package.package_type", "op": "eq", "value": "standard"},
+        {"path": "action_items[*].recommended_channel", "op": "not_contains", "value": "internal_avoidance"},
+        {"path": "execution_contract", "op": "eq", "value": null},
+        {"path": "action_items[*].recommended_channel", "op": "not_contains", "value": "erp_field_sync"}
+      ],
+      "note": "B8 仍需做页面内一致性（标题 Off-Shoulder vs 属性 One Shoulder）。V0.5.1 起 link_type 仅溯源：competitor 与 self 输出同样完整的评分、建议单和 standard 决策包，不使用 internal_avoidance 强制通道或 competitor_avoidance 包；版权问题走 T 统一合规检查。"
+    },
+    {
+      "id": "V05-07",
+      "title": "action_items 结构完整、同源合并、高风险必人工确认且只有风险提示（无灰度/回滚/执行字段）",
+      "mode": "M2",
+      "link_type": "self",
+      "given": {"issue": "领型 One Shoulder 与 Off-Shoulder 实物冲突，被 O/A/T/U2 同时发现；另有标题修改为 high 风险"},
+      "assertions": [
+        {"path": "action_items[?board_code=='B8' && item_code=='B8-2']", "op": "len_eq", "value": 1},
+        {"path": "action_items[?action_id=='ACT-001'].source_roles", "op": "len_eq", "value": 4},
+        {"path": "action_items[?action_id=='ACT-001'].source_roles", "op": "contains", "value": "U2"},
+        {"path": "action_items[*].action_id", "op": "unique"},
+        {"path": "action_items[*].idempotency_key", "op": "eq_each", "value_path": "action_id"},
+        {"path": "action_items[*].status", "op": "contains", "value": "pending_confirmation"},
+        {"path": "action_items[*].recommended_owner", "op": "nonempty"},
+        {"path": "action_items[*].recommended_channel", "op": "nonempty"},
+        {"path": "action_items[?m2_risk.level=='high'].requires_human_confirmation", "op": "contains", "value": true},
+        {"path": "action_items[?m2_risk.level=='high'].m2_risk.risk_note", "op": "nonempty"},
+        {"path": "action_items[?m2_risk.level=='high'].m2_risk.gray_release", "op": "eq", "value": null},
+        {"path": "action_items[?action_id=='ACT-001'].execution", "op": "eq", "value": null},
+        {"path": "action_items[?action_id=='ACT-001'].verification", "op": "eq", "value": null},
+        {"path": "action_items[*].acceptance_criteria", "op": "nonempty"},
+        {"path": "action_items[*].evidence", "op": "nonempty"},
+        {"path": "action_items[*].target_user", "op": "nonempty"}
+      ],
+      "note": "high 风险只给 risk_note（建议单变量、留存改前值、审核驳回由人工决定），不输出 gray_release/rollback_value/observe_days 或执行/校验对象。"
+    },
+    {
+      "id": "V05-08",
+      "title": "产品信息边界：经营指标不分析、无改后效果观察；评价/QA/买家秀/评分/销量作为页面反馈保留",
+      "mode": "M2",
+      "link_type": "self",
+      "given": {
+        "live_snapshot": {
+          "captured_at": "2026-12-30T10:00:00+08:00",
+          "price": 28.99,
+          "currency": "USD",
+          "rating": 4.8,
+          "review_count": 6588,
+          "sales": "95.5K",
+          "reviews": [
+            {"rating": 2, "text": "pink is sheer, need nipple covers"},
+            {"rating": 1, "text": "looks used, no tags, smell"}
+          ],
+          "qa": [{"q": "Does it have pads?", "a": "Only the With Pads colors include built-in pads."}],
+          "buyer_shows": [{"url": "https://example.com/bs/1.jpg"}],
+          "metrics": {"exposure": 120000, "ctr": 0.031, "cvr": 0.022, "return_rate": 0.08}
+        },
+        "previous_review": {
+          "review_id": "REV-OLD-2",
+          "score_total": 57.75,
+          "grade": "REJECT",
+          "action_items": [{"action_id": "ACT-011", "priority": "P1", "status": "accepted", "board_code": "B7", "title": "差评透色/胸垫顾虑未在详情回应"}]
+        },
+        "manual_decisions": [
+          {"action_id": "ACT-011", "decision": "accepted", "decided_by": "运营", "decided_at": "2026-12-30T11:00:00+08:00"}
+        ]
+      },
+      "assertions": [
+        {"path": "recheck_result.recheck_type", "op": "eq", "value": "M2_review_after_manual_fix"},
+        {"path": "recheck_result.info_check", "op": "nonempty"},
+        {"path": "recheck_result.m2_observation", "op": "eq", "value": null},
+        {"path": "recheck_result.info_check.metrics_before", "op": "eq", "value": null},
+        {"path": "recheck_result.info_check.metrics_after", "op": "eq", "value": null},
+        {"path": "recheck_result.info_check.recommendation", "op": "eq", "value": null},
+        {"path": "data_quality.market_impact_unverified", "op": "eq", "value": null},
+        {"path": "action_items[?board_code=='B7'].evidence", "op": "nonempty"},
+        {"path": "dimensions[?dim_code=='B7'].role_board_reviews", "op": "nonempty"},
+        {"path": "score_total", "op": "gte", "value": 0},
+        {"path": "score_total", "op": "lte", "value": 100},
+        {"path": "execution_contract", "op": "eq", "value": null}
+      ],
+      "note": "即使输入携带 metrics.ctr/cvr/return_rate/exposure，也不得计算、引用或输出经营指标分析、改后指标对比与 keep/rollback 建议；评价/QA/买家秀/评分/销量属于页面反馈信息，可作为 B7/B5/B6/B8 信息充分性证据保留。"
+    },
+    {
+      "id": "V05-09",
+      "title": "建议分层、固定免责声明、报告落盘摘要与 ai_role_review 身份标注",
+      "mode": "M2",
+      "link_type": "unknown",
+      "given": {
+        "action_items": [
+          {"action_id": "ACT-001", "priority": "P0", "status": "pending_confirmation"},
+          {"action_id": "ACT-002", "priority": "P1", "status": "pending_confirmation"},
+          {"action_id": "ACT-003", "priority": "P2", "status": "pending_confirmation"}
+        ],
+        "dimensions": [
+          {"dim_code": "B8", "role_board_reviews": [
+            {"role_code": "A", "review_type": "ai_role_review", "score": 2},
+            {"role_code": "U2", "review_type": "real_feedback", "score": 4}
+          ]}
+        ]
+      },
+      "assertions": [
+        {"path": "schema_version", "op": "eq", "value": "v0.5.2"},
+        {"path": "advisory_disclaimer", "op": "nonempty"},
+        {"path": "report_file_path", "op": "nonempty"},
+        {"path": "confirmation_package.layers.must_fix", "op": "nonempty"},
+        {"path": "confirmation_package.layers.optimize", "op": "nonempty"},
+        {"path": "confirmation_package.summary.must_fix_count", "op": "eq", "value": 2},
+        {"path": "confirmation_package.summary.optimize_count", "op": "eq", "value": 1},
+        {"path": "confirmation_package.package_type", "op": "eq", "value": "standard"},
+        {"path": "dimensions[*].role_board_reviews[*].review_type", "op": "contains", "value": "ai_role_review"},
+        {"path": "dimensions[*].role_board_reviews[*].review_type", "op": "contains", "value": "real_feedback"}
+      ],
+      "note": "P0/P1 进 must_fix、P2 进 optimize（仅呈现分层，优先级由 V0.5.2 硬错误规则判定）；完整 JSON 落 reviews/ 文件，对话只回摘要；advisory_disclaimer 必须说明 REJECT≠平台下架且 Skill 不执行修改；O/A/D 等 AI 专业角色标注 ai_role_review。"
+    },
+    {
+      "id": "V05-10",
+      "title": "分数与定级分离：总分高但存在已核实 P0，grade 仍 REJECT 且分数带不一致；总分仅排序",
+      "mode": "M2",
+      "link_type": "self",
+      "given": {
+        "score_total": 84.2,
+        "score_breakdown": {"effective_board_weight_coverage": 100},
+        "hard_error_summary": {"blocking_p0_count": 1, "p0_count": 1, "p1_count": 0, "p2_count": 2, "score_band_reference": "PASS", "grade_score_band_mismatch": true},
+        "action_items": [
+          {"action_id": "ACT-001", "priority": "P0", "status": "pending_confirmation", "priority_basis": {"rule_id": "P0-FACT-CONFLICT", "hard_error": true, "evidence_verified": true, "matched_evidence_refs": ["属性", "主图"]}}
+        ]
+      },
+      "assertions": [
+        {"path": "grading_basis", "op": "eq", "value": "hard_error_rules_v052"},
+        {"path": "hard_error_summary.blocking_p0_count", "op": "eq", "value": 1},
+        {"path": "grade", "op": "eq", "value": "REJECT"},
+        {"path": "hard_error_summary.score_band_reference", "op": "eq", "value": "PASS"},
+        {"path": "hard_error_summary.grade_score_band_mismatch", "op": "true"},
+        {"path": "action_items[0].priority", "op": "eq", "value": "P0"},
+        {"path": "conclusion", "op": "in", "value": ["存在风险需处理", "继续优化后再评", "待人工确认"]}
+      ],
+      "note": "84.2 分落在分数带 PASS，但有 1 条已核实 P0，规则 grade=REJECT；加权平均分不得抵消硬伤，mismatch 必须提示。"
+    },
+    {
+      "id": "V05-11",
+      "title": "disputed 不撤销已核实 P0：仲裁前保留并计入 blocking；仅人工仲裁 rejected/modified 或人工 reject 可改，且留痕",
+      "mode": "M2",
+      "link_type": "competitor",
+      "given": {
+        "disputed_boards": [
+          {"board_code": "B8", "arbitration_status": "pending_human", "score_provisional": true, "retained_p0_action_ids": ["ACT-001"], "p0_auto_revoked_by_score_gap": false}
+        ],
+        "hard_error_summary": {"blocking_p0_count": 1, "p0_count": 1, "p1_count": 0, "p2_count": 0},
+        "action_items": [
+          {"action_id": "ACT-001", "priority": "P0", "dispute_status": "disputed_retained", "status": "pending_confirmation", "priority_basis": {"rule_id": "P0-FACT-CONFLICT", "hard_error": true, "evidence_verified": true}}
+        ]
+      },
+      "assertions": [
+        {"path": "disputed_boards[0].retained_p0_action_ids", "op": "contains", "value": "ACT-001"},
+        {"path": "disputed_boards[0].p0_auto_revoked_by_score_gap", "op": "eq", "value": false},
+        {"path": "disputed_boards[0].score_provisional", "op": "true"},
+        {"path": "action_items[?action_id=='ACT-001'].priority", "op": "contains", "value": "P0"},
+        {"path": "action_items[?action_id=='ACT-001'].dispute_status", "op": "contains", "value": "disputed_retained"},
+        {"path": "hard_error_summary.blocking_p0_count", "op": "eq", "value": 1},
+        {"path": "grade", "op": "eq", "value": "REJECT"}
+      ],
+      "human_override": {
+        "given_patch": {
+          "manual_decisions": [
+            {"action_id": "ACT-001", "decision": "reject", "reason": "经实物与主图复核为 One Shoulder，系页面图文误读", "decided_by": "运营负责人", "decided_at": "2026-12-30T12:00:00+08:00"}
+          ],
+          "disputed_boards[0].arbitration_result": "rejected",
+          "disputed_boards[0].arbitration_status": "arbitrated",
+          "disputed_boards[0].arbitration_reason": "实物复核证据不成立，撤销该 P0",
+          "disputed_boards[0].arbitrator": "运营负责人"
+        },
+        "assertions": [
+          {"path": "action_items[?action_id=='ACT-001'].status", "op": "contains", "value": "rejected"},
+          {"path": "action_items[?action_id=='ACT-001'].priority", "op": "contains", "value": "P0"},
+          {"path": "hard_error_summary.blocking_p0_count", "op": "eq", "value": 0},
+          {"path": "disputed_boards[0].arbitration_result", "op": "eq", "value": "rejected"},
+          {"path": "disputed_boards[0].arbitration_reason", "op": "nonempty"}
+        ]
+      },
+      "note": "人工 reject 后建议单与原 P0 定级保留在审计中（priority 不抹除），但不再计入 blocking_p0_count；角色分差本身永远不能撤销 P0，只有人工仲裁/决策可以，且必须留 reason。"
+    },
+    {
+      "id": "V05-12",
+      "title": "硬错误规则定级：规则号齐全、P0 证据门、疑似无证据最高 P1+offline_verify、就高与条数汇总、分层计数一致",
+      "mode": "M2",
+      "link_type": "self",
+      "given": {
+        "hard_error_summary": {"p0_count": 2, "p1_count": 3, "p2_count": 1, "blocking_p0_count": 2},
+        "confirmation_package": {"summary": {"blocking_p0_count": 2}, "layers": {"must_fix": ["ACT-001", "ACT-002", "ACT-003", "ACT-004", "ACT-006"], "optimize": ["ACT-005"]}},
+        "action_items": [
+          {"action_id": "ACT-001", "priority": "P0", "status": "pending_confirmation", "priority_basis": {"rule_id": "P0-FACT-CONFLICT", "hard_error": true, "evidence_verified": true}},
+          {"action_id": "ACT-002", "priority": "P0", "status": "pending_confirmation", "priority_basis": {"rule_id": "P0-CLAIM-UNSUPPORTED", "hard_error": true, "evidence_verified": true}},
+          {"action_id": "ACT-003", "priority": "P1", "status": "pending_confirmation", "priority_basis": {"rule_id": "P1-INFO-GAP", "hard_error": false, "evidence_verified": true}},
+          {"action_id": "ACT-004", "priority": "P1", "status": "pending_confirmation", "priority_basis": {"rule_id": "P1-NONCRITICAL-INCONSISTENCY", "hard_error": false, "evidence_verified": true}},
+          {"action_id": "ACT-005", "priority": "P2", "status": "pending_confirmation", "priority_basis": {"rule_id": "P2-COPY-VISUAL", "hard_error": false, "evidence_verified": true}},
+          {"action_id": "ACT-006", "priority": "P1", "status": "pending_confirmation", "change_type": "offline_verify", "priority_basis": {"rule_id": "P1-INFO-GAP", "hard_error": false, "evidence_verified": false}}
+        ]
+      },
+      "assertions": [
+        {"path": "action_items[*].priority_basis.rule_id", "op": "nonempty"},
+        {"path": "action_items[?priority=='P0'].priority_basis.evidence_verified", "op": "eq_each", "value": true},
+        {"path": "action_items[?action_id=='ACT-006'].priority", "op": "eq", "value": "P1"},
+        {"path": "action_items[?action_id=='ACT-006'].change_type", "op": "eq", "value": "offline_verify"},
+        {"path": "hard_error_summary.p0_count", "op": "eq", "value": 2},
+        {"path": "hard_error_summary.p1_count", "op": "eq", "value": 3},
+        {"path": "hard_error_summary.p2_count", "op": "eq", "value": 1},
+        {"path": "confirmation_package.summary.blocking_p0_count", "op": "eq", "value": 2},
+        {"path": "confirmation_package.layers.must_fix", "op": "len_eq", "value": 5},
+        {"path": "confirmation_package.layers.optimize", "op": "len_eq", "value": 1}
+      ],
+      "note": "无硬证据的疑似问题(ACT-006)不得定 P0，最高 P1 并 offline_verify，核验属实再升级；P0/P1 进 must_fix(5)、P2 进 optimize(1)；同一问题命中多档就高不就低、同源多角色合并取最高（生成时保证）。"
+    }
+  ]
+}

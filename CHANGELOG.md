@@ -1,1 +1,112 @@
-IyBDaGFuZ2Vsb2cKCiMjIHYwLjUuMe+8iDIwMjYtMTItMzDvvIxhZHZpc29yeS1wcm9kdWN0LWluZm8tdW5pZmllZC1kZWxpdmVyee+8iQoKIyMjIOmTvuaOpeW9kuWxnue7n+S4gO+8iOeUqOaIt+aYjuehru+8muWPquivhOWuoeS6p+WTgeS/oeaBr++8jOS4jeWMuuWIhuernuWTgS/oh6rmnInvvIkKLSBgbGlua190eXBlPXNlbGYvY29tcGV0aXRvci91bmtub3duYCDpmY3nuqfkuLoqKue6r+a6r+a6kOiusOW9lSoq77yM5LiN5b2x5ZON6K+E5YiG44CB5bu66K6u5Y2V5a6M5pW05bqm44CB5Yaz562W5YyF5YiG57uE5LiO6YCa6YGT77yb5omA5pyJ6ZO+5o6l57uf5LiA6L6T5Ye65a6M5pW05Lqn5ZOB5L+h5oGv6K+K5pat44CCCi0g5paw6L6T5Ye6IGBjb25maXJtYXRpb25fcGFja2FnZS5wYWNrYWdlX3R5cGVgIOaBkuS4uiBgc3RhbmRhcmRg77ybYGNvbXBldGl0b3JfYXZvaWRhbmNlYCDkuI7pgJrpgZMgYGludGVybmFsX2F2b2lkYW5jZWAg5LuF5Li65YW85a65IHYwLjUuMCDml6fmiqXlkYrkv53nlZnvvIzmlrDovpPlh7rkuI3lho3kvb/nlKjvvIhgcnVudGltZV9jb25maWcudHJlYXRfYWxsX2xpbmtzX2VxdWFsbHk9dHJ1ZWDjgIFgY29tcGV0aXRvcl9zcGVjaWFsX2hhbmRsaW5nPWZhbHNlYO+8ieOAggotIOeJiOadgy/llYbmoIcv5L615p2D57uf5LiA55SxIFQg6KeS6Imy5oyJ5ZCI6KeE6KeE5YiZ5qOA5p+l77yM5LiN5YaN6K6+IuernuWTgeS4k+WxnumBv+WdkS/niYjmnYPmtYHnqIsi44CCCgojIyMg5bu66K6u5YiG5bGC5LiO5YWN6LSj5aOw5piOCi0gYGNvbmZpcm1hdGlvbl9wYWNrYWdlYCDmlrDlop4gYGxheWVycy5tdXN0X2ZpeGDvvIhQMC9QMSDnoazplJnor6/vvInkuI4gYGxheWVycy5vcHRpbWl6ZWDvvIhQMiDkvJjljJbpobnvvInvvIxgc3VtbWFyeWAg5paw5aKeIGBtdXN0X2ZpeF9jb3VudC9vcHRpbWl6ZV9jb3VudGDvvJvku4XlkYjnjrDliIblsYLvvIwqKuS4jeaUueWPmCBQMC9QMS9QMiDliKTlrprkuI7or4TliIYqKuOAggotIOi+k+WHuuaWsOWinuWbuuWumuWtl+autSBgYWR2aXNvcnlfZGlzY2xhaW1lcmDvvJpSRUpFQ1Qg5piv6aG16Z2i5Lqn5ZOB5L+h5oGv6LSo6YePL+WQiOinhOe7k+iuuu+8jCoq5LiN562J5LqO5bmz5Y+w5LiL5p62KirvvIzmmK/lkKbkv67mlLnmiJbkuIvmnrbnlLHkurrlt6XlhrPlrprvvIzmnKwgU2tpbGwg5LiN5omn6KGM5L+u5pS544CCCgojIyMg6ZW/5oql5ZGK6Ziy5oiq5pat77yI6L6T5Ye65Lqk5LuY77yJCi0gYHJ1bnRpbWVfY29uZmlnYCDmlrDlop4gYGZ1bGxfcmVwb3J0X2RlbGl2ZXJ5PWZpbGVg44CBYHJlcG9ydF9maWxlX2Rpcj1yZXZpZXdzL2DjgIFgY2hhdF9kZWxpdmVyeT1zdW1tYXJ5X29ubHlg44CBYHN1bW1hcnlfbWF4X2NoYXJzPTI1MDBg44CBYHN1bW1hcnlfZmllbGRzYO+8m+WujOaVtCBKU09OIOiQvSBgcmV2aWV3cy97cmV2aWV3X2lkfS5qc29uYO+8jOaWsOWinui+k+WHuiBgcmVwb3J0X2ZpbGVfcGF0aGDvvIzlr7nor53lj6rlm57mkZjopoHjgIIKCiMjIyDouqvku73moIfms6jkuI7kuIDoh7TmgKfkv67mraMKLSBgcm9sZV9ib2FyZF9yZXZpZXdzLnJldmlld190eXBlYCDmlrDlop4gYGFpX3JvbGVfcmV2aWV3YO+8iE8vQS9EIOetiSBBSSDkuJPkuJror4TlrqHop5LoibLvvInvvJtVIOaooeaLnz1gc2ltdWxhdGVkYOOAgeW8leeUqOecn+WunuWPjemmiOWtkOmhuT1gcmVhbF9mZWVkYmFja2DjgIFUPWBydWxlX2Jhc2VkYOOAggotIOWOu+mZpCBgbTJfcmlzay5sb3dgIOS4jiBwcm9tcHQgOS4zIOS4rSLmtYHph4/lhaXlj6Mi562J57uP6JCl5YyW5o6q6L6e77yM57uf5LiA5Li6IuS/oeaBr+WRiOeOsOe7k+aehCLjgIIKLSBgcmV2aWV3X3JvbGU957Sg5p2Q6K+E5a6hYCDmmI7noa7kuLrljoblj7Llj5Hotbfop4bop5LvvIzmmKDlsITliLAi6L+Q6JCl5Yid5a6h77yI57Sg5p2Q5Y2P6LCD77yJIu+8jOS/neeVmeaemuS4vuWFvOWuueOAggotIOaYjuehruermeeCueaemuS4viA4IOS4qu+8iFVTL0dCL1ZOL1BIL01ZL1NHL1RIL0lE77yJ5L2G5b2T5YmN5LuFIGBydWxlcy9zaXRlcy91cy5qc29uYCDokL3lnLDvvIzlhbbkvZnotbDpgJrnlKjop4TliJkgKyDnsbvnm67ov53npoHor43jgIIKCiMjIyDogZrnhKbor4TlrqHjgIHnsr7nroDmiafooYzlr7nmjqXlj5nov7AKLSBwcm9tcHQvU0tJTEwvUkVBRE1FL+agt+S+iy/mtYvor5XkuK3lj43lpI3lh7rnjrDnmoQi5aSW6YOo5omn6KGM56uv5a2X5q615pig5bCE44CB5Lu75Yqh54q25oCB5py644CB5bmC562J44CB54Gw5bqm5Zue5rua44CB57uT5p6c5Zue5YaZ55Sx6LCB5bu66K6+IuetieS4juivhOWuoeinhOWImeaXoOWFs+eahOacquadpeiuvuiuoeWPmei/sOS6iOS7peWIoOmZpOaIluWOi+e8qe+8m+e7n+S4gOihqOi/sOS4uiLlrp7pmYXkv67mlLnnlLHkurrlt6XlnKggVGlrVG9rIOWQjuWPsOWujOaIkCLjgILkvZzogIXkuI4i5Y+v6KKr5Lia5Yqh57O757ufL0FnZW50IOW5s+WPsOivu+WPliLnmoTpg6jnvbLkuovlrp7kv53nlZnjgIIKCiMjIyDmtYvor5XkuI7mlofmoaMKLSDlpZHnuqbnlKjkvovnlLEgOCDnu4Tlop7oh7MgKio5IOe7hCoq77yaVjA1LTA2IOaUueS4uiLlvZLlsZ7kuI3lvbHlk43or4TlrqHlrozmlbTmgKci77yM5paw5aKeIFYwNS0wOe+8iOWIhuWxgi/lhY3otKMv6JC955uYL2FpX3JvbGVfcmV2aWV377yJ77ybYHNjaGVtYV92ZXJzaW9uYCDmlq3oqIDmm7TmlrDkuLogdjAuNS4x44CCCi0gYHRlbXBsYXRlcy9jb25maXJtYXRpb25fcGFja2FnZS50ZW1wbGF0ZS5qc29uYCDooaUgYHBhY2thZ2VfdHlwZS9sYXllcnMvYWR2aXNvcnlfZGlzY2xhaW1lci9tdXN0X2ZpeF9jb3VudC9vcHRpbWl6ZV9jb3VudGDvvJtgZXhhbXBsZXMvY2FzZV8wNF9tMl95ZW9yZW8ubWRgIOaUueS4uue7n+S4gOW9kuWxnuWPo+W+hOOAggotICoq6K+E5YiG6YC76L6R44CBOcOXNyDnn6npmLXjgIHlpJblsYLmnYPph43jgIFOL0HjgIHpmLvmlq3kuI7lpI3lrqHop4TliJnlnYfmnKrlj5gqKu+8m1lFT1JFTyDlrp7ot5Hku43kuLogNTcuNzUvUkVKRUNU44CBMTEg5p2h5bu66K6u77yIUDDDlzQvUDHDlzYvUDLDlzHvvInjgIIKLSDljYfnuqfliY0gVjAuNS4wIOaVtOWMheWkh+S7ve+8mmBza2lsbF9iYWNrdXAvdGlrdG9rLXByb2R1Y3QtcmV2aWV3LXYwLjUuMC1iZWZvcmUtdjAuNS4xYO+8iDE4IOaWh+S7tu+8jOWPr+aVtOWMheWbnua7mu+8ieOAggoKIyMgdjAuNS4w77yIMjAyNi0xMi0zMO+8jGFkdmlzb3J5LW9ubHktcHJvZHVjdC1pbmZv77yJCgojIyMg5a6a5L2N5pS256qE77yI55So5oi35piO56Gu6L6555WM77yJCi0gKirnuq/liIbmnpDlu7rorq7niYgqKu+8muacrCBTa2lsbCDlj6rkuqflh7rliIbmnpDnu5PmnpzjgIHliIbmlbDkuI7lu7rorq7vvIwqKuS4jeiwg+aVtC/kuI3miafooYzllYblk4Hkv67mlLkqKuOAguWIoOmZpCBgZXhlY3V0aW9uX2NvbnRyYWN0YCDovpPlh7rkuI4gYGRlZmluaXRpb25zLmV4ZWN1dGlvbkNvbnRyYWN0YOOAgWB0ZW1wbGF0ZXMvZXhlY3V0aW9uX2NvbnRyYWN0LnRlbXBsYXRlLmpzb25g44CCCi0gKiror4TlrqHlr7nosaHpmZDlrprkuLrllYblk4HpobXpnaLnmoTkuqflk4Hkv6Hmga8qKu+8muagh+mimC/lsZ7mgKcv5Li75Zu+6K+m5oOFL1NLVS/ku7fmoLzkvJjmg6DlsZXnpLov5Y2W54K55paH5qGIL+aIkOWIhuWwuueggS/llK7lkI7ov5DotLkv6LWE6LSo77yM5Lul5Y+K6aG16Z2i5bGV56S655qE6K+E5Lu344CBUUHjgIHkubDlrrbnp4DjgIHor4TliIbjgIHplIDph4/vvIjkvZzkuLrkv6Hmga/lhYXliIbmgKfkuI7kuIDoh7TmgKfor4Hmja7kv53nlZnvvInjgIIKLSAqKuWJlOmZpOe7j+iQpee7k+aenOaMh+aghyoq77ya5LiN5YaN5o6l5pS25oiW5YiG5p6QIENUUuOAgUNWUuOAgeabneWFieOAgei9rOWMlueOh+OAgeWunumZhemAgOi0p+eOhy/pgIDmrL7njofnrYnlkI7lj7Dnu4/okKXmjIfmoIfvvJvliKDpmaQgYGxpdmVfc25hcHNob3QubWV0cmljc2DjgIFgZGF0YV9xdWFsaXR5Lm1hcmtldF9pbXBhY3RfdW52ZXJpZmllZGDjgIFgbTJfcmlzay5zdWdnZXN0ZWRfb2JzZXJ2YXRpb25g44CBYG0yX29ic2VydmF0aW9uLm1ldHJpY3NfYmVmb3JlL2FmdGVyYCDlj4rmlLnlkI7mjIfmoIfop4Llr58va2VlcC9yb2xsYmFjayDmlYjmnpzlu7rorq7jgILlrprmgKci5L+h5oGv57y65aSx5Y+v6IO95a+86Ie05Lmw6ZSZIueahOmjjumZqeaPkOekuuS/neeVme+8jOS9huS4jeW8leeUqOaIlumihOa1i+WFt+S9k+e7j+iQpeaMh+agh+OAggoKIyMjIOaJp+ihjOe7k+aehOenu+mZpO+8iOeUsuaWueahiO+8iQotIGBhY3Rpb24uc3RhdHVzYCDnlLEgMTMg5Liq5omn6KGML+WGs+etluaAgeeyvueugOS4uiA1IOS4quS6uuW3peWGs+etluaAge+8mmBwZW5kaW5nX2NvbmZpcm1hdGlvbiAvIGFjY2VwdGVkIC8gbW9kaWZpZWQgLyByZWplY3RlZCAvIGRlZmVycmVkYO+8jOS7heiusOW9lemHh+e6s+WGs+etlu+8jOS4jeS7o+ihqOW3suaJp+ihjOOAggotIOWIoOmZpOaJp+ihjOaAgSBgcXVldWVkL2V4ZWN1dGluZy9zdWNjZWVkZWQvZmFpbGVkL2Jsb2NrZWQvdmVyaWZpZWQvY2xvc2VkL3Jlb3BlbmVkYOOAgWBhY3Rpb24uZXhlY3V0aW9uYOOAgWB2ZXJpZmljYXRpb25g44CBYGNhbGxiYWNrX3JlZmDjgIFgZXhlY3V0aW9uX3BvbGljeS5hdXRvX2FjY2VwdF9sb3dfcmlza2DjgIFgbTJfcmlzay5ncmF5X3JlbGVhc2Vg77yIc2luZ2xlX3ZhcmlhYmxlL2FiX3ZhcmlhbnRzL3JvbGxiYWNrX3ZhbHVlL3JvbGxiYWNrX3BsYW4v6KeC5a+f5oyH5qCH5LiO5aSp5pWw77yJ44CCCi0g5Yig6Zmk5YWl5Y+CIGBlcnBfY29udGV4dGDvvIh3cml0YWJsZV9maWVsZHMvZmllbGRfbWFwcGluZy93cml0ZV9jaGFubmVs77yJ44CBYGV4ZWN1dGlvbl9wb2xpY3lg44CBYGNvbmZpcm1lZF9hY3Rpb25zYO+8m+aWsOWinuWPquivu+WFpeWPgiBgbWFudWFsX2RlY2lzaW9uc2DvvIjkurrlt6XlhrPnrZborrDlvZXvvIzku4XnlKjkuo7lpI3lrqHkuI7nu5/orqHvvInjgIIKLSDlrZfmrrXlu7rorq7ljJbvvJpgZXhlY3V0aW9uX293bmVyYOKGkmByZWNvbW1lbmRlZF9vd25lcmDjgIFgZXhlY3V0aW9uX2NoYW5uZWxg4oaSYHJlY29tbWVuZGVkX2NoYW5uZWxg77yb56e76Zmk6YCa6YGTIGBlcnBfZmllbGRfc3luY2Ag5LiOIGBmaWVsZF9sb2NhdGlvbi5lcnBfZmllbGRg77yM5paw5aKeIGBpbnRlcm5hbF9hdm9pZGFuY2Vg77yI56ue5ZOBL+aIkeaWueWGhemDqOmBv+Wdke+8ie+8m2BtMl9yaXNrLmdyYXlfcmVsZWFzZWAg5pu/5o2i5Li6IGBtMl9yaXNrLnJpc2tfbm90ZWDvvIjkurrlt6XljZXlj5jph48v55WZ5a2Y5pS55YmN5YC8L+WuoeaguOmps+WbnuWkhOeQhuW7uuiuru+8jOmdnuaJp+ihjOaMh+S7pO+8ieOAggotIGBjb25maXJtYXRpb25fcGFja2FnZS5iYXRjaF9wb2xpY3lgIOaUueS4uiBgZGVmYXVsdF9zZWxlY3Rpb25fcG9saWN5YO+8jGBwcmVzZWxlY3RfbG93X3Jpc2tgIOS7heaOp+WItuehruiupOmhtem7mOiupOWLvumAie+8jOS4jeinpuWPkeaJp+ihjO+8m2Bjb25maXJtZWRfYWN0aW9uc19leGFtcGxlYCDmlLnkuLogYG1hbnVhbF9kZWNpc2lvbnNfZXhhbXBsZWDjgIIKLSDlpI3lrqHvvJpgcmVjaGVja190eXBlPU0yX3Bvc3RfZXhlY3V0aW9uYCDmlLnkuLogYE0yX3Jldmlld19hZnRlcl9tYW51YWxfZml4YO+8m2BtMl9vYnNlcnZhdGlvbmDvvIjmjIfmoIflr7nmr5Qra2VlcC9yb2xsYmFjay9jb250aW51ZV9vYnNlcnZl77yJ5pS55Li6IGBpbmZvX2NoZWNrYO+8iHJlc29sdmVkL3N0aWxsX29wZW4vcmVncmVzc2VkL3dhaXZlZCDnmoTpobXpnaLkv6Hmga/lj6ror7vmoLjlr7nvvInjgIIKCiMjIyDkuI3lj5jpobkKLSA5w5c3IOadv+Wdl+WGheadg+mHjeefqemYteOAgeWkluWxguadv+Wdl+adg+mHjeOAgeadv+Wdl+WIhi/mgLvliIYv6KeS6Imy5YiG5YWs5byP44CBTi9BIOWbm+e6p+S4juW9kuS4gOWMluOAgWB1c2VyX2NvdmVyYWdlYOOAgWhhcmRfcmVqZWN0L2Jsb2NrX3Bhc3MvZGlzcHV0ZWQg6Zi75pat5Luy6KOB44CBVVMvR0Ig562J56uZ54K55YyF44CBcGFnZV9hdWRpdCDml6AgU1BVIOmZjee6p+OAgXNlbGYvY29tcGV0aXRvci91bmtub3duIOW9kuWxnuOAgU0xIFAwL1AxIOa4hembtumXqOOAggotIOaXpyBgaXNzdWVzL29wdGltaXphdGlvbl9zdWdnZXN0X3RvcC9uYV9pdGVtcy9kaW1lbnNpb25zW10uaXRlbXMvcm9sZV9zY29yZXNgIOetieWFvOWuueWtl+auteS/neeVmeOAggoKIyMjIOW3peeoiwotIGBydW50aW1lX2NvbmZpZ2Ag5paw5aKeIGBhZHZpc29yeV9vbmx5L25vX3dyaXRlX29wZXJhdGlvbi9ub19idXNpbmVzc19tZXRyaWNzL2h1bWFuX2RlY2lzaW9uX3JlcXVpcmVkYO+8jGBleGVjdXRpb25fcGVyZm9ybWVkX2J5PWh1bWFuX29yX2VycF9leGVjdXRvcl9vdXRzaWRlX3RoaXNfc2tpbGxg77ybYG1heF90b2tlbnNgIOe7tOaMgSAxNjAwMOOAggotIOaooeadv+eUsSAzIOS4quWHj+S4uiAyIOS4qu+8iGFjdGlvbl9pdGVt44CBY29uZmlybWF0aW9uX3BhY2thZ2XvvInvvJvlpZHnuqbnlKjkvovljYfnuqfkuLogYHRlc3RfY2FzZXMvdjA1X2NvbnRyYWN0X2Nhc2VzLmpzb25g77yIOCDnu4TvvIzlkKsi5peg5omn6KGM5aWR57qmL+aXoOe7j+iQpeaMh+aghyLovrnnlYznlKjkvovvvInvvJtgZXhhbXBsZXMvY2FzZV8wNF9tMl95ZW9yZW8ubWRgIOaUueS4uue6r+W7uuiuruWPo+W+hOOAggotIOWNh+e6p+WJjSBWMC40LjAg5pW05YyF5aSH5Lu977yaYHNraWxsX2JhY2t1cC90aWt0b2stcHJvZHVjdC1yZXZpZXctdjAuNC4wLWJlZm9yZS12MC41LjBg77yIMTkg5paH5Lu277yM5Y+v5pW05YyF5Zue5rua77yJ44CCCi0g5aSH5rOo77yaVjAuNC4wIOWunui3kSBZRU9SRU8g5oql5ZGK77yINTcuNzUvUkVKRUNU44CBMTEg5p2hIGFjdGlvbu+8ieS4uuaXpyBzY2hlbWEg5Y6G5Y+y5b+r54Wn77yM5ZCrIGdyYXlfcmVsZWFzZS9leGVjdXRpb25fc2NvcGUg562J5a2X5q6177yM5LiN5Luj6KGoIFYwLjUg6L6T5Ye657uT5p6E44CCCgojIyB2MC40LjDvvIgyMDI2LTEyLTMw77yMcm9sZS1ib2FyZC1hY3Rpb24tbG9vcO+8iQoKIyMjIOinkuiJsuS4juaJk+WIhgotIOinkuiJsuWbuuWumuS4uiA1IOexu++8mk8g6L+Q6JCl44CBQSDlhoXlrrnpgLvovpHjgIFUIOW5s+WPsOWumOaWueOAgUQg6L6+5Lq644CBVSDnlKjmiLfvvIhVMSDlhrLliqgvVTIg55CG5oCnL1UzIOWUruWQju+8ie+8myoq5LiN6K6+57Sg5p2Q6K+E5a6h44CB5LiN6K6+6YeH6LSt6KeS6ImyKirjgIJEIOWbnuW9kiLovr7kurrkvKDmkq0i5pys5L2N77yMQjEvQjIg5Li76LSj5Li6IE/vvIzop4bop4notKjph4/otbDntKDmnZAgY2hlY2tsaXN0IOS4jiBgYXNzZXRfcHJvZHVjdGlvbmAg5omn6KGM6YCa6YGT44CCCi0g5omT5YiG55SxIuadv+Wdl+WNleS4gOmUmueCueWIhiArIOeLrOeri+inkuiJsuaAu+WIhu+8iOS4pOWll+adg+mHje+8iSLmlLnkuLoiKirop5LoibLDl+adv+Wdl+ivhOWIhiDihpIg5p2/5Z2X5YaFIDnDlzcg5p2D6YeN55+p6Zi15Yqg5p2DIOKGkiDmnb/lnZfliIYg4oaSIOaAu+WIhioqIu+8jOinkuiJsuWIhueUseWQjOS4gOWll+WOn+Wni+WIhua0vueUn++8jOWPr+Wvuei0pu+8iGBzY29yZV9icmVha2Rvd25g77yJ44CCCi0gVTEvVTIvVTMg5Zyo5YWo6YOoIDkg5p2/5Z2X6YO96K+E5YiG77yI5LiN5YaN5pyJIDAg5p2D6YeN57y66K+E77yJ77yM5beu5byC5L2T546w5Zyo5p2/5Z2X5YaF5p2D6YeN5LiO5beu5byC5YyW5qOA5p+l6ZSa54K577yb5paw5aKe5q+P5p2/5Z2XIGB1c2VyX2NvdmVyYWdlYOOAggoKIyMjIOmXreeOr+S4juaJp+ihjAotIOW7uuiuruWNh+e6p+S4uue7k+aehOWMliBgYWN0aW9uX2l0ZW1zYO+8muS8mOWFiOe6pyBQMOKAk1Ay44CB6K+E5a6hIG93bmVyIOS4juaJp+ihjOWyl+S9jeOAgeWtl+auteWumuS9jeOAgeW9k+WJjeWAvC/lu7rorq7lgLzvvIjlj6/nm7TmjqXmiafooYzvvInjgIHor4Hmja7jgIHpqozmlLbmoIflh4bjgIHnm67moIfnlKjmiLfjgIHmnaXmupDop5LoibLjgIFNMiDpo47pmanjgIHmiafooYzpgJrpgZPjgIHluYLnrYnplK7jgIHnirbmgIHmnLrjgIIKLSDmlrDlop4gYGNvbmZpcm1hdGlvbl9wYWNrYWdlYO+8iGZpeF9ub3cvdGVzdF9maXJzdC9uZWVkX2Fzc2V0X29yX29mZmxpbmUvZGVmZXIg5Zub57uEICsgYWNjZXB0L21vZGlmeS9yZWplY3QvZGVmZXLvvInjgIIKLSDmlrDlop4gYGV4ZWN1dGlvbl9jb250cmFjdGDvvJrkurrlt6Xnoa7orqTlkI7nlLEgRVJQIOerryBBSSDov5DokKXmiafooYzvvJvlrZfmrrXmmKDlsITkuI7lj6/lhpnojIPlm7TnlLEgYGVycF9jb250ZXh0YCDkvKDlhaXvvIxTa2lsbCDkuI3oh4bpgKDlhpnmjqXlj6PjgIHkuI3nm7TmjqXosIPlubPlj7DjgIHkuI3ku6Pmm7/noa7orqTjgIIKLSDmlrDlop4gYHJlY2hlY2tfcmVzdWx0YO+8mk0xIOWkjeWuoSBQMC9QMSDmuIXpm7bpl6jvvJtNMiDmiafooYzlm57or7sgKyA3IOWkqeeBsOW6puinguWvn++8iGtlZXAvcm9sbGJhY2svY29udGludWVfb2JzZXJ2Ze+8ieOAggotIOaWsOWinumYu+aWreWIhue6p++8mmBoYXJkX3JlamVjdGDvvIhUIOe6oue6v+S4gOelqOWQpuWGs++8ieOAgWBibG9ja19wYXNzYO+8iEEg5YWz6ZSu5LqL5a6e55+b55u+77yMTTEg6Zi75patL00yIFAw77yJ44CBYGRpc3B1dGVkYO+8iOWIhuW3rj4yIOS6uuW3peS7suijge+8ieOAggoKIyMjIOaVsOaNruS4juermeeCuQotIOaWsOWiniBgdXJsYC9gZGF0YV9zb3VyY2U9cGFnZV9hdWRpdGAvYGxpbmtfdHlwZShzZWxmL2NvbXBldGl0b3IvdW5rbm93bilgL2BlcnBfY29udGV4dGAvYGV4ZWN1dGlvbl9wb2xpY3lgL2Bjb25maXJtZWRfYWN0aW9uc2AvYHByZXZpb3VzX3Jldmlld2AvYGxpdmVfc25hcHNob3RgIOWFpeWPguOAggotIGBzaXRlX2NvZGVgIOWinuWKoCBVU+OAgUdC77yb5paw5aKeIGBydWxlcy9zaXRlcy91cy5qc29uYCDpgJrnlKjlkIjop4TopoHngrnvvIjpnZ7ms5XlvovmhI/op4HvvInjgIIKLSBOL0Eg57uG5YiG5Li6IGBtb2RlX25hL21pc3NpbmdfZGF0YS9ub3RfYXBwbGljYWJsZS91bnN1cHBvcnRlZF9jaGFubmVsYO+8jOS/neeVmSBgbmFfaXRlbXNgIOWtl+espuS4suaVsOe7hOWFvOWuueaXp+WJjeerr+OAggotIOaWsOWiniBgbWlzc2luZ19maWVsZHNg44CBYGRhdGFfcXVhbGl0eWDjgIFgYmxvY2tlcnNg44CBYGRpc3B1dGVkX2JvYXJkc2DjgIFgc2NvcmVfYnJlYWtkb3duYOOAgWBuYV9pdGVtX2RldGFpbHNgIOWHuuWPguOAggoKIyMjIOW3peeoiwotIGBydW50aW1lX2NvbmZpZy5tYXhfdG9rZW5zYCA0MDAw4oaSMTYwMDDvvIxgcmVzcG9uc2VfZm9ybWF0PWpzb25fb2JqZWN0YOOAggotIOaWsOWiniBgdGVtcGxhdGVzL2DvvIhhY3Rpb24vY29uZmlybWF0aW9uL2V4ZWN1dGlvbiDkuInkuKogSlNPTiDmqKHmnb/vvInjgIFgZXhhbXBsZXMvY2FzZV8wNF9tMl95ZW9yZW8ubWRg44CBYHRlc3RfY2FzZXMvdjA0X2NvbnRyYWN0X2Nhc2VzLmpzb25g77yINyDnu4TlpZHnuqbnlKjkvovvvInjgIIKLSDml6cgdjAuMyDkuInmoaPnlKjkvovkuI4gYHNjb3JlX3RvdGFsYCDln7rnur/kv53nlZnkuLrljoblj7Llm57lvZLvvIxWMC40IOWIhuaVsOmcgOaMieaWsOefqemYteWunui3keagoeWHhu+8jOS4jeW+l+S4uuWHkeaXp+WIhuaUueadg+mHjeOAggoKIyMjIOWFvOWuueaApwotIOS/neeVmSBgaXNzdWVzYO+8iOWbnuWhqyBgYWN0aW9uX2lkYO+8ieOAgWBvcHRpbWl6YXRpb25fc3VnZ2VzdF90b3Bg44CBYG5hX2l0ZW1zYOOAgWBkaW1lbnNpb25zW10uaXRlbXNg44CBYHJvbGVfc2NvcmVzYO+8iDgg5p2h77yJ562J5pen5a2X5q6177yb5penIEVSUCDliY3nq6/lj6/lv73nlaXmlrDlop7lrZfmrrXjgIIKLSBgcmV2aWV3X3JvbGVgIOaemuS4vuenu+mZpCLph4fotK3moLjpqowi77yM5pen5YC85YW85a655pig5bCE5Li6Iui/kOiQpeWIneWuoe+8iOe6v+S4i+aguOmqjOWNj+iwg++8iSLjgIIKCiMjIHYwLjPvvIhmaW5hbC1kdWFsLXdlaWdodO+8jDIwMjYtMTItMzDvvIkKCi0gNSDnu4QgNyDop4bop5IgKyBCMeKAk0I5IOS5neadv+Wdl+WPjOadg+mHje+8m00xL00yIOWPjOaooeW8j++8m+i/neemgeivjeehrOaLpuaIqu+8m00xIOS8mOaDoC/or4Tku7cv5Lmw5a6256eAL+i/kOi0uSBOL0HvvJvnu5Porrrlm5vmoaPvvJvkuInmoaPlm57lvZLnlKjkvovjgIIK
+# Changelog
+
+## v0.5.2（2026-12-30，hard-error-priority-grading）
+
+### 分数与定级分离（9×7 评分矩阵与总分公式不变）
+- 板块内权重、外层板块权重、板块/总分/角色分公式、N/A 归一化全部不变；YEOREO 实跑仍为 **57.75/REJECT**。
+- `P0/P1/P2` 与 `grade` 改由**硬错误规则 + 证据**决定；`score_total` 仅用于同档排序、板块短板定位与跨版本趋势，不再决定优先级/档位，也不能用高分抵消 P0。
+- 新增 `scoring_config.priority_rules`：P0 五类（`P0-RED-LINE`/`P0-FACT-CONFLICT`/`P0-CLAIM-UNSUPPORTED`/`P0-TRADE-INFO`/`P0-COMPLIANCE-QUALIFICATION`）、P1 五类（`P1-INFO-GAP`/`P1-COMMON-FEEDBACK`/`P1-NONCRITICAL-INCONSISTENCY`/`P1-ASSET-QUALITY`/`P1-HIGH-IMPACT-EDIT`）、P2 一类（`P2-COPY-VISUAL`），含 rule_id、示例、处置效果、证据门与人工覆盖。
+- 新增 `grade_policy`：blocking P0>0=REJECT；无 P0 有 P1=WARN；P0/P1=0=PASS。原分数阈值 ≥80/60–79/<60 保留为 `score_band_reference`，与规则档不一致时置 `grade_score_band_mismatch=true`。
+- 证据门：P0 必须 `evidence_verified=true`；无硬证据的疑似"与实物不符"最高 P1 并 `offline_verify`，核验属实再升级。就高不就低、一票否决、同源合并取最高。
+- M1 放行硬门改为 P0/P1 清零（无人工 waived）且无未解决红线/block；`score_total≥80` 不再是硬阈值，P0/P1 清零后若 <60 仅给软预警，人工终审。
+
+### 争议不撤销已核实 P0
+- `disputed` 角色分差只影响分数采用与档位仲裁；已用硬证据核实的 P0 仲裁期间保留：`action.dispute_status=disputed_retained`、`disputed_boards.retained_p0_action_ids`、`blockers.retained_in_dispute=true`、`p0_auto_revoked_by_score_gap=false`、`score_provisional=true`。
+- 仅人工仲裁 `arbitration_result=rejected/modified` 或人工 `manual_decisions` reject/降级 P0（须填 reason）可改变；被拒 P0 保留在 action_items/审计中，但不计入 `blocking_p0_count`。
+
+### 输出、模板与测试
+- 新增顶层 `grading_basis=hard_error_rules_v052` 与 `hard_error_summary`（p0/p1/p2_count、blocking_p0_count、red_line_count、key_fact_conflict_count、score_band_reference、grade_score_band_mismatch、counting_note）。
+- `action_items` 新增 `priority_basis{rule_id,rule_name,hard_error,evidence_verified,matched_evidence_refs}`（新输出必填）与 `dispute_status`；`confirmation_package.summary` 增 `blocking_p0_count`、顶层增 `grading_basis`；`m1_gate` 增 `blocking_p0_open/score_reference`；`disputed_boards` 增仲裁结论/仲裁人/时间/理由字段。
+- `templates/action_item.template.json`、`templates/confirmation_package.template.json` 同步；`SKILL.md`/`README.md`/`prompt.md` 升到 v0.5.2。
+- 契约用例由 9 组增至 **12 组**：新增 V05-10 高分不抵硬伤、V05-11 争议保留 P0 与人工否定路径、V05-12 规则定级/证据门/条数与分层计数；V05-01/02/03/09 断言同步到 v0.5.2 与新字段。
+- 旧 v0.5.1 报告的分数与 grade 可直接对比；旧报告缺 `priority_basis/dispute_status/hard_error_summary`，按新规则复核时补算，不回填伪造。
+
+### 备份
+- 升级前 V0.5.1 整包备份：`skill_backup/tiktok-product-review-v0.5.1-before-v0.5.2`（18 文件，可整包回滚）。
+
+## v0.5.1（2026-12-30，advisory-product-info-unified-delivery）
+
+### 链接归属统一（用户明确：只评审产品信息，不区分竞品/自有）
+- `link_type=self/competitor/unknown` 降级为**纯溯源记录**，不影响评分、建议单完整度、决策包分组与通道；所有链接统一输出完整产品信息诊断。
+- 新输出 `confirmation_package.package_type` 恒为 `standard`；`competitor_avoidance` 与通道 `internal_avoidance` 仅为兼容 v0.5.0 旧报告保留，新输出不再使用（`runtime_config.treat_all_links_equally=true`、`competitor_special_handling=false`）。
+- 版权/商标/侵权统一由 T 角色按合规规则检查，不再设"竞品专属避坑/版权流程"。
+
+### 建议分层与免责声明
+- `confirmation_package` 新增 `layers.must_fix`（P0/P1 硬错误）与 `layers.optimize`（P2 优化项），`summary` 新增 `must_fix_count/optimize_count`；仅呈现分层，**不改变 P0/P1/P2 判定与评分**。
+- 输出新增固定字段 `advisory_disclaimer`：REJECT 是页面产品信息质量/合规结论，**不等于平台下架**，是否修改或下架由人工决定，本 Skill 不执行修改。
+
+### 长报告防截断（输出交付）
+- `runtime_config` 新增 `full_report_delivery=file`、`report_file_dir=reviews/`、`chat_delivery=summary_only`、`summary_max_chars=2500`、`summary_fields`；完整 JSON 落 `reviews/{review_id}.json`，新增输出 `report_file_path`，对话只回摘要。
+
+### 身份标注与一致性修正
+- `role_board_reviews.review_type` 新增 `ai_role_review`（O/A/D 等 AI 专业评审角色）；U 模拟=`simulated`、引用真实反馈子项=`real_feedback`、T=`rule_based`。
+- 去除 `m2_risk.low` 与 prompt 9.3 中"流量入口"等经营化措辞，统一为"信息呈现结构"。
+- `review_role=素材评审` 明确为历史发起视角，映射到"运营初审（素材协调）"，保留枚举兼容。
+- 明确站点枚举 8 个（US/GB/VN/PH/MY/SG/TH/ID）但当前仅 `rules/sites/us.json` 落地，其余走通用规则 + 类目违禁词。
+
+### 聚焦评审、精简执行对接叙述
+- prompt/SKILL/README/样例/测试中反复出现的"外部执行端字段映射、任务状态机、幂等、灰度回滚、结果回写由谁建设"等与评审规则无关的未来设计叙述予以删除或压缩；统一表述为"实际修改由人工在 TikTok 后台完成"。作者与"可被业务系统/Agent 平台读取"的部署事实保留。
+
+### 测试与文档
+- 契约用例由 8 组增至 **9 组**：V05-06 改为"归属不影响评审完整性"，新增 V05-09（分层/免责/落盘/ai_role_review）；`schema_version` 断言更新为 v0.5.1。
+- `templates/confirmation_package.template.json` 补 `package_type/layers/advisory_disclaimer/must_fix_count/optimize_count`；`examples/case_04_m2_yeoreo.md` 改为统一归属口径。
+- **评分逻辑、9×7 矩阵、外层权重、N/A、阻断与复审规则均未变**；YEOREO 实跑仍为 57.75/REJECT、11 条建议（P0×4/P1×6/P2×1）。
+- 升级前 V0.5.0 整包备份：`skill_backup/tiktok-product-review-v0.5.0-before-v0.5.1`（18 文件，可整包回滚）。
+
+## v0.5.0（2026-12-30，advisory-only-product-info）
+
+### 定位收窄（用户明确边界）
+- **纯分析建议版**：本 Skill 只产出分析结果、分数与建议，**不调整/不执行商品修改**。删除 `execution_contract` 输出与 `definitions.executionContract`、`templates/execution_contract.template.json`。
+- **评审对象限定为商品页面的产品信息**：标题/属性/主图详情/SKU/价格优惠展示/卖点文案/成分尺码/售后运费/资质，以及页面展示的评价、QA、买家秀、评分、销量（作为信息充分性与一致性证据保留）。
+- **剔除经营结果指标**：不再接收或分析 CTR、CVR、曝光、转化率、实际退货率/退款率等后台经营指标；删除 `live_snapshot.metrics`、`data_quality.market_impact_unverified`、`m2_risk.suggested_observation`、`m2_observation.metrics_before/after` 及改后指标观察/keep/rollback 效果建议。定性"信息缺失可能导致买错"的风险提示保留，但不引用或预测具体经营指标。
+
+### 执行结构移除（甲方案）
+- `action.status` 由 13 个执行/决策态精简为 5 个人工决策态：`pending_confirmation / accepted / modified / rejected / deferred`，仅记录采纳决策，不代表已执行。
+- 删除执行态 `queued/executing/succeeded/failed/blocked/verified/closed/reopened`、`action.execution`、`verification`、`callback_ref`、`execution_policy.auto_accept_low_risk`、`m2_risk.gray_release`（single_variable/ab_variants/rollback_value/rollback_plan/观察指标与天数）。
+- 删除入参 `erp_context`（writable_fields/field_mapping/write_channel）、`execution_policy`、`confirmed_actions`；新增只读入参 `manual_decisions`（人工决策记录，仅用于复审与统计）。
+- 字段建议化：`execution_owner`→`recommended_owner`、`execution_channel`→`recommended_channel`；移除通道 `erp_field_sync` 与 `field_location.erp_field`，新增 `internal_avoidance`（竞品/我方内部避坑）；`m2_risk.gray_release` 替换为 `m2_risk.risk_note`（人工单变量/留存改前值/审核驳回处理建议，非执行指令）。
+- `confirmation_package.batch_policy` 改为 `default_selection_policy`，`preselect_low_risk` 仅控制确认页默认勾选，不触发执行；`confirmed_actions_example` 改为 `manual_decisions_example`。
+- 复审：`recheck_type=M2_post_execution` 改为 `M2_review_after_manual_fix`；`m2_observation`（指标对比+keep/rollback/continue_observe）改为 `info_check`（resolved/still_open/regressed/waived 的页面信息只读核对）。
+
+### 不变项
+- 9×7 板块内权重矩阵、外层板块权重、板块分/总分/角色分公式、N/A 四级与归一化、`user_coverage`、hard_reject/block_pass/disputed 阻断仲裁、US/GB 等站点包、page_audit 无 SPU 降级、self/competitor/unknown 归属、M1 P0/P1 清零门。
+- 旧 `issues/optimization_suggest_top/na_items/dimensions[].items/role_scores` 等兼容字段保留。
+
+### 工程
+- `runtime_config` 新增 `advisory_only/no_write_operation/no_business_metrics/human_decision_required`，`execution_performed_by=human_or_erp_executor_outside_this_skill`；`max_tokens` 维持 16000。
+- 模板由 3 个减为 2 个（action_item、confirmation_package）；契约用例升级为 `test_cases/v05_contract_cases.json`（8 组，含"无执行契约/无经营指标"边界用例）；`examples/case_04_m2_yeoreo.md` 改为纯建议口径。
+- 升级前 V0.4.0 整包备份：`skill_backup/tiktok-product-review-v0.4.0-before-v0.5.0`（19 文件，可整包回滚）。
+- 备注：V0.4.0 实跑 YEOREO 报告（57.75/REJECT、11 条 action）为旧 schema 历史快照，含 gray_release/execution_scope 等字段，不代表 V0.5 输出结构。
+
+## v0.4.0（2026-12-30，role-board-action-loop）
+
+### 角色与打分
+- 角色固定为 5 类：O 运营、A 内容逻辑、T 平台官方、D 达人、U 用户（U1 冲动/U2 理性/U3 售后）；**不设素材评审、不设采购角色**。D 回归"达人传播"本位，B1/B2 主责为 O，视觉质量走素材 checklist 与 `asset_production` 执行通道。
+- 打分由"板块单一锚点分 + 独立角色总分（两套权重）"改为"**角色×板块评分 → 板块内 9×7 权重矩阵加权 → 板块分 → 总分**"，角色分由同一套原始分派生，可对账（`score_breakdown`）。
+- U1/U2/U3 在全部 9 板块都评分（不再有 0 权重缺评），差异体现在板块内权重与差异化检查锚点；新增每板块 `user_coverage`。
+
+### 闭环与执行
+- 建议升级为结构化 `action_items`：优先级 P0–P2、评审 owner 与执行岗位、字段定位、当前值/建议值（可直接执行）、证据、验收标准、目标用户、来源角色、M2 风险、执行通道、幂等键、状态机。
+- 新增 `confirmation_package`（fix_now/test_first/need_asset_or_offline/defer 四组 + accept/modify/reject/defer）。
+- 新增 `execution_contract`：人工确认后由 ERP 端 AI 运营执行；字段映射与可写范围由 `erp_context` 传入，Skill 不臆造写接口、不直接调平台、不代替确认。
+- 新增 `recheck_result`：M1 复审 P0/P1 清零门；M2 执行回读 + 7 天灰度观察（keep/rollback/continue_observe）。
+- 新增阻断分级：`hard_reject`（T 红线一票否决）、`block_pass`（A 关键事实矛盾，M1 阻断/M2 P0）、`disputed`（分差>2 人工仲裁）。
+
+### 数据与站点
+- 新增 `url`/`data_source=page_audit`/`link_type(self/competitor/unknown)`/`erp_context`/`execution_policy`/`confirmed_actions`/`previous_review`/`live_snapshot` 入参。
+- `site_code` 增加 US、GB；新增 `rules/sites/us.json` 通用合规要点（非法律意见）。
+- N/A 细分为 `mode_na/missing_data/not_applicable/unsupported_channel`，保留 `na_items` 字符串数组兼容旧前端。
+- 新增 `missing_fields`、`data_quality`、`blockers`、`disputed_boards`、`score_breakdown`、`na_item_details` 出参。
+
+### 工程
+- `runtime_config.max_tokens` 4000→16000，`response_format=json_object`。
+- 新增 `templates/`（action/confirmation/execution 三个 JSON 模板）、`examples/case_04_m2_yeoreo.md`、`test_cases/v04_contract_cases.json`（7 组契约用例）。
+- 旧 v0.3 三档用例与 `score_total` 基线保留为历史回归，V0.4 分数需按新矩阵实跑校准，不得为凑旧分改权重。
+
+### 兼容性
+- 保留 `issues`（回填 `action_id`）、`optimization_suggest_top`、`na_items`、`dimensions[].items`、`role_scores`（8 条）等旧字段；旧 ERP 前端可忽略新增字段。
+- `review_role` 枚举移除"采购核验"，旧值兼容映射为"运营初审（线下核验协调）"。
+
+## v0.3（final-dual-weight，2026-12-30）
+
+- 5 组 7 视角 + B1–B9 九板块双权重；M1/M2 双模式；违禁词硬拦截；M1 优惠/评价/买家秀/运费 N/A；结论四档；三档回归用例。

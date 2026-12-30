@@ -1,1 +1,69 @@
-44CQ5qC35L6LMe+8mlBBU1Mg6YCa6L+H44CRCuaooeW8j++8mk0xIOS4iuaetuWJjemihOivhOWuoQrlhaXlj4LmkZjopoHvvJoKc2l0ZV9jb2RlOiBWTgpyZXZpZXdfbW9kZTogTTEKcmV2aWV3X3JvbGU6IOi/kOiQpeWIneWuoQpTUFUwMDEwOCDloZHouqvmlLbohbnpq5johbDlhoXoo6TvvIjplKbnurY4MCUr5rCo57q2MjAl77yMTS9ML1hM77yM6buRL+iCpOiJsu+8jDEyMGfvvIzmiJDmnKw0MiwwMDAgVk5E77yJCuagh+mimOOAgeWxnuaAp+OAgVNLVeOAgeWbvuaWh+agh+azqOWFqOmDqOS4jlNQVeS4gOiHtO+8m+e0oOadkOeZveW6leaXoOawtOWNsO+8m+exu+ebruato+ehru+8m+aXoOi/neemgeivje+8mwrmi5/llK7ku7cxMjksMDAwIFZORO+8m+ivhOS7t+S4juS8mOaDoOmhueaMiU0x5Y+j5b6E5YikTi9BCgrovpPlh7pKU09O77yaCnsKICAicmV2aWV3X3N1bW1hcnkiOiAi5L+h5oGv5LiO57Sg5p2Q5YWo6YOo5a+56b2QU1BV77yM5Li75Zu+5LiO5qCH6aKY5omO5a6e77yM5LuF6ZyA5b6u6LCD5ZCO5Y2z5Y+v5LiK5p6277yb6K+E5Lu35LiO5LyY5oOg5oyJTTHlj6PlvoTkuI3orqHliIYiLAogICJncmFkZSI6ICJQQVNTIiwKICAiY29uY2x1c2lvbiI6ICLlj6/ov5vlhaXkuIrmnrblh4blpIciLAogICJzY29yZV90b3RhbCI6IDg2LAogICJtb2RlIjogIk0xIiwKICAicm9sZV9zY29yZXMiOiBbCiAgICB7InJvbGVfY29kZSI6Ik8iLCJyb2xlX25hbWUiOiLkuJPkuJrot6jlooPov5DokKUiLCJ3ZWlnaHQiOjI1LCJzY29yZSI6ODgsImZvY3VzX2NvbW1lbnQiOiLku7fmoLzluKbkuI7nq57lk4HljLnphY3vvIzmoIfpopjmoLjlv4Por43opobnm5bliLDkvY3vvIzlhbflpIfotbfph4/mnaHku7YifSwKICAgIHsicm9sZV9jb2RlIjoiQSIsInJvbGVfbmFtZSI6IkFJ5YaF5a655LiO6YC76L6R5a6h5p+lIiwid2VpZ2h0IjoxNSwic2NvcmUiOjg2LCJmb2N1c19jb21tZW50Ijoi5Zu+5paH5Y+C5pWw5LiOU1BV6YCQ6aG55a+56b2Q77yM5peg6YC76L6R5Yay56qBIn0sCiAgICB7InJvbGVfY29kZSI6IlQiLCJyb2xlX25hbWUiOiJUaWtUb2vlrpjmlrnop4bop5IiLCJ3ZWlnaHQiOjIwLCJzY29yZSI6ODUsImZvY3VzX2NvbW1lbnQiOiLml6Dov53npoHor43jgIHml6Dor7Hlr7zor53mnK/jgIHntKDmnZDml6DmsLTljbDvvIznsbvnm67mraPnoa4ifSwKICAgIHsicm9sZV9jb2RlIjoiRCIsInJvbGVfbmFtZSI6Iui+vuS6uuinhuinkiIsIndlaWdodCI6MTUsInNjb3JlIjo4NywiZm9jdXNfY29tbWVudCI6Iuepv+iEseWvueavlOebtOingu+8jOacieaYjuehruWxleekuuWKqOS9nO+8jOWlveaLjeWlveiusiJ9LAogICAgeyJyb2xlX2NvZGUiOiJVMSIsInJvbGVfbmFtZSI6IueUqOaIt+e7hC3lhrLliqjlnosiLCJ3ZWlnaHQiOm51bGwsInNjb3JlIjo5MCwiZm9jdXNfY29tbWVudCI6IummluWbvuWQuOedm++8jOS7t+agvOmUmueCuea4heaZsO+8jOWuueaYk+WGsuWKqOS4i+WNlSJ9LAogICAgeyJyb2xlX2NvZGUiOiJVMiIsInJvbGVfbmFtZSI6IueUqOaIt+e7hC3nkIbmgKfmr5Tku7flnosiLCJ3ZWlnaHQiOm51bGwsInNjb3JlIjo4NCwiZm9jdXNfY29tbWVudCI6IuWwuueggeihqOS4juadkOi0qOagh+azqOm9kOWFqO+8jOWPr+iHquihjOavlOWvuSJ9LAogICAgeyJyb2xlX2NvZGUiOiJVMyIsInJvbGVfbmFtZSI6IueUqOaIt+e7hC3llK7lkI7mlY/mhJ/lnosiLCJ3ZWlnaHQiOm51bGwsInNjb3JlIjo4MywiZm9jdXNfY29tbWVudCI6IuivpuaDhemhteWGmea4hTflpKnpgIDmjaLvvIzkv6Hku7vmiJDmnKzkvY4ifSwKICAgIHsicm9sZV9jb2RlIjoiVSIsInJvbGVfbmFtZSI6IueUqOaIt+e7hCIsIndlaWdodCI6MjUsInNjb3JlIjo4NS43LCJmb2N1c19jb21tZW50IjoiVT0oOTArODQrODMpLzM9ODUuNjcifQogIF0sCiAgImRpbWVuc2lvbnMiOiBbCiAgICB7ImRpbV9jb2RlIjoiQjEiLCJkaW1fbmFtZSI6IuS4u+WbviIsIndlaWdodCI6MTYsImRpbV9zY29yZSI6OS4wLCJ3ZWlnaHRlZF9zY29yZSI6MTQuNCwiYm9hcmRfc3RhdHVzIjoic2NvcmVkIiwiaXRlbXMiOlsKICAgICAgeyJpdGVtX2NvZGUiOiJCMS0xIiwiaXRlbV9uYW1lIjoi6aaW5Zu+6KeE6IyDIiwic3RhdHVzIjoib2siLCJkZXNjIjoi55m95bqV44CB5peg5rC05Y2w44CB5Li75L2T5Y2g5q+U57qmNjUlIiwic3VnZ2VzdCI6IuaXoCJ9LAogICAgICB7Iml0ZW1fY29kZSI6IkIxLTYiLCJpdGVtX25hbWUiOiLop4bop4nlkLjlvJXlipsiLCJzdGF0dXMiOiJvayIsImRlc2MiOiLnqb/nnYDlr7nmr5TkuIDnm67kuobnhLbvvIzlkIznsbvkuK3ovqjor4bluqblpb0iLCJzdWdnZXN0Ijoi5pegIn1dfSwKICAgIHsiZGltX2NvZGUiOiJCMiIsImRpbV9uYW1lIjoi6K+m5oOF5Zu+Iiwid2VpZ2h0IjoxMCwiZGltX3Njb3JlIjo4LjUsIndlaWdodGVkX3Njb3JlIjo4LjUsImJvYXJkX3N0YXR1cyI6InNjb3JlZCIsIml0ZW1zIjpbCiAgICAgIHsiaXRlbV9jb2RlIjoiQjItMSIsIml0ZW1fbmFtZSI6IuS/oeaBr+WujOaVtOaApyIsInN0YXR1cyI6Im9rIiwiZGVzYyI6IuadkOi0qOOAgeWwuueggeOAgeWcuuaZr+OAgeWUruWQjuWdh+imhuebliIsInN1Z2dlc3QiOiLml6AifSwKICAgICAgeyJpdGVtX2NvZGUiOiJCMi0yIiwiaXRlbV9uYW1lIjoi5Zu+5paH5LiA6Ie05oCnIiwic3RhdHVzIjoib2siLCJkZXNjIjoi5Zu+5YaFT0NS5qCH5rOo5LiOU1BV5a6M5YWo5LiA6Ie0Iiwic3VnZ2VzdCI6IuaXoCJ9XX0sCiAgICB7ImRpbV9jb2RlIjoiQjMiLCJkaW1fbmFtZSI6Iuagh+mimCIsIndlaWdodCI6MTQsImRpbV9zY29yZSI6OS4wLCJ3ZWlnaHRlZF9zY29yZSI6MTIuNiwiYm9hcmRfc3RhdHVzIjoic2NvcmVkIiwiaXRlbXMiOlsKICAgICAgeyJpdGVtX2NvZGUiOiJCMy0xIiwiaXRlbV9uYW1lIjoi5qC45b+D6K+N6KaG55uWIiwic3RhdHVzIjoib2siLCJkZXNjIjoi44CM5aGR6Lqr5YaF6KOk44CN44CM6auY6IWw5pS26IW544CN5Z2H5Zyo5qCH6aKY5YmN5q61Iiwic3VnZ2VzdCI6IuaXoCJ9LAogICAgICB7Iml0ZW1fY29kZSI6IkIzLTUiLCJpdGVtX25hbWUiOiLlpLjlpKfkuI7ov53npoEiLCJzdGF0dXMiOiJvayIsImRlc2MiOiLml6Dnu53lr7nljJbnlKjor63kuI7lip/mlYjmib/or7oiLCJzdWdnZXN0Ijoi5pegIn1dfSwKICAgIHsiZGltX2NvZGUiOiJCNCIsImRpbV9uYW1lIjoi5Lu35qC85LiO5LyY5oOgIiwid2VpZ2h0IjoxMCwiZGltX3Njb3JlIjo4LjAsIndlaWdodGVkX3Njb3JlIjo4LjAsImJvYXJkX3N0YXR1cyI6InBhcnRpYWwiLCJpdGVtcyI6WwogICAgICB7Iml0ZW1fY29kZSI6IkI0LTEiLCJpdGVtX25hbWUiOiLku7fmoLzooajovr7muIXmmbDluqYiLCJzdGF0dXMiOiJvayIsImRlc2MiOiIxMjksMDAwIFZORCDlkYjnjrDmuIXmmbAiLCJzdWdnZXN0Ijoi5pegIn0sCiAgICAgIHsiaXRlbV9jb2RlIjoiQjQtMiIsIml0ZW1fbmFtZSI6IuS7t+agvOS4juS7t+WAvOWMuemFjSIsInN0YXR1cyI6Im9rIiwiZGVzYyI6IuS4juadkOi0qOWFi+mHjeOAgeernuWTgeS7t+agvOW4puebuOespiIsInN1Z2dlc3QiOiLml6AifSwKICAgICAgeyJpdGVtX2NvZGUiOiJCNC0zIiwiaXRlbV9uYW1lIjoi5Lu35qC86YC76L6RIiwic3RhdHVzIjoib2siLCJkZXNjIjoi6auY5LqO5oiQ5pys77yM5peg5YCS5oyCIiwic3VnZ2VzdCI6IuaXoCJ9LAogICAgICB7Iml0ZW1fY29kZSI6IkI0LTQiLCJpdGVtX25hbWUiOiLkvJjmg6Dkv6Hmga8iLCJzdGF0dXMiOiJuYSIsImRlc2MiOiJNMemYtuauteaXoOazleiQveWcsOS8mOaDoO+8jOS4jeivhCIsInN1Z2dlc3QiOiLml6AifV19LAogICAgeyJkaW1fY29kZSI6IkI1IiwiZGltX25hbWUiOiLljZbngrkv6K+m5oOF5paH5qGIIiwid2VpZ2h0IjoxMiwiZGltX3Njb3JlIjo4LjUsIndlaWdodGVkX3Njb3JlIjoxMC4yLCJib2FyZF9zdGF0dXMiOiJzY29yZWQiLCJpdGVtcyI6WwogICAgICB7Iml0ZW1fY29kZSI6IkI1LTEiLCJpdGVtX25hbWUiOiLljZbngrnkuI7lj4LmlbDmlK/mkpEiLCJzdGF0dXMiOiJvayIsImRlc2MiOiLmr4/mnaHljZbngrnlnYfmnInmnZDotKjmiJbniYjlnovkvp3mja4iLCJzdWdnZXN0Ijoi5pegIn1dfSwKICAgIHsiZGltX2NvZGUiOiJCNiIsImRpbV9uYW1lIjoiU0tVL+inhOagvCIsIndlaWdodCI6OSwiZGltX3Njb3JlIjo5LjAsIndlaWdodGVkX3Njb3JlIjo4LjEsImJvYXJkX3N0YXR1cyI6InNjb3JlZCIsIml0ZW1zIjpbCiAgICAgIHsiaXRlbV9jb2RlIjoiQjYtMSIsIml0ZW1fbmFtZSI6IuinhOagvOWujOaVtOaApyIsInN0YXR1cyI6Im9rIiwiZGVzYyI6Ik0vTC9YTCDDlyDpu5Ev6IKk6ImyIOWFsTbkuKpTS1XvvIzpvZDlhagiLCJzdWdnZXN0Ijoi5pegIn1dfSwKICAgIHsiZGltX2NvZGUiOiJCNyIsImRpbV9uYW1lIjoi5L+h5Lu75L+h5oGvIiwid2VpZ2h0IjoxMSwiZGltX3Njb3JlIjo4LjAsIndlaWdodGVkX3Njb3JlIjo4LjgsImJvYXJkX3N0YXR1cyI6InBhcnRpYWwiLCJpdGVtcyI6WwogICAgICB7Iml0ZW1fY29kZSI6IkI3LTEiLCJpdGVtX25hbWUiOiLor4Tku7fkuI7or4TliIYiLCJzdGF0dXMiOiJuYSIsImRlc2MiOiJNMemYtuauteaXoOivhOS7t++8jOS4jeivhCIsInN1Z2dlc3QiOiLkuIrmnrblkI7kvJjlhYjnp6/ntK/pppbmibnnnJ/lrp7or4Tku7cifSwKICAgICAgeyJpdGVtX2NvZGUiOiJCNy0zIiwiaXRlbV9uYW1lIjoi5ZSu5ZCO5pS/562W5bGV56S6Iiwic3RhdHVzIjoib2siLCJkZXNjIjoiN+WkqeaXoOeQhueUsemAgOaNouWGmeWcqOivpuaDheacq+Wxj++8jOaYk+aJviIsInN1Z2dlc3QiOiLml6AifV19LAogICAgeyJkaW1fY29kZSI6IkI4IiwiZGltX25hbWUiOiLllYblk4Hkv6Hmga/kuIDoh7TmgKciLCJ3ZWlnaHQiOjEwLCJkaW1fc2NvcmUiOjkuMCwid2VpZ2h0ZWRfc2NvcmUiOjkuMCwiYm9hcmRfc3RhdHVzIjoic2NvcmVkIiwiaXRlbXMiOlsKICAgICAgeyJpdGVtX2NvZGUiOiJCOC0yIiwiaXRlbV9uYW1lIjoi5bGe5oCn4oaUU1BVIiwic3RhdHVzIjoib2siLCJkZXNjIjoi5p2Q6LSo44CB5bC656CB44CB6aKc6Imy44CB5YWL6YeN5Zub6aG55LiA6Ie0Iiwic3VnZ2VzdCI6IuaXoCJ9LAogICAgICB7Iml0ZW1fY29kZSI6IkI4LTUiLCJpdGVtX25hbWUiOiLovr7kurov6KeG6aKR5Yy56YWNIiwic3RhdHVzIjoibmEiLCJkZXNjIjoi5pqC5peg6L6+5Lq65YaF5a6577yM5LiN6K+EIiwic3VnZ2VzdCI6IuaXoCJ9XX0sCiAgICB7ImRpbV9jb2RlIjoiQjkiLCJkaW1fbmFtZSI6IuWxpee6puS4juWUruWQjiIsIndlaWdodCI6OCwiZGltX3Njb3JlIjo4LjUsIndlaWdodGVkX3Njb3JlIjo2LjgsImJvYXJkX3N0YXR1cyI6InBhcnRpYWwiLCJpdGVtcyI6WwogICAgICB7Iml0ZW1fY29kZSI6IkI5LTEiLCJpdGVtX25hbWUiOiLlj5HotKfml7bmlYjor7TmmI4iLCJzdGF0dXMiOiJvayIsImRlc2MiOiLmoIfms6g0OOWwj+aXtuWGheWPkei0pyIsInN1Z2dlc3QiOiLml6AifSwKICAgICAgeyJpdGVtX2NvZGUiOiJCOS00IiwiaXRlbV9uYW1lIjoi6L+Q6LS5Iiwic3RhdHVzIjoibmEiLCJkZXNjIjoiTTHnnJ/lrp7ov5DotLnmnKrlrprvvIzkuI3or4QiLCJzdWdnZXN0Ijoi5pegIn1dfQogIF0sCiAgImlzc3VlcyI6IFtdLAogICJvcHRpbWl6YXRpb25fc3VnZ2VzdF90b3AiOiBbCiAgICAi5qCH6aKY44CM6auY6IWw5pS26IW55aGR6Lqr5YaF6KOkIOWls+Wjq+aXoOeXlee0p+i6q+aPkOiHgOOAjeWPr+WcqOacq+WwvuihpeS4gOS4quWwuuWvuOivje+8jOimhuebluabtOmVv+eahOaQnOe0ouefreivrSIsCiAgICAi44CQ5LiK5p625ZCO5bu66K6+44CR5LiK5p625ZCO5LyY5YWI56ev57Sv6aaW5om555yf5a6e6K+E5Lu35LiO5Lmw5a6256eA77yM5b2T5YmNQjctMS9CNy0y5Li6Ti9B5pyq6K6h5YiGIgogIF0sCiAgImZvcmJpZGRlbl9jaGVja19yZXN1bHQiOiB7Imhhc19mb3JiaWRkZW4iOiBmYWxzZSwgIndvcmRzIjogW119LAogICJuYV9pdGVtcyI6IFsiQjQtNCDkvJjmg6Dkv6Hmga8iLCAiQjctMSDor4Tku7fkuI7or4TliIYiLCAiQjctMiDkubDlrrbnp4AiLCAiQjgtNSDovr7kurov6KeG6aKR5Yy56YWNIiwgIkI5LTQg6L+Q6LS5Il0KfQoK5YiG5pWw5qC45a+577yaCuadv+Wdl+WKoOadgyAxNC40KzguNSsxMi42KzguMCsxMC4yKzguMSs4LjgrOS4wKzYuOCA9IDg2LjQg4omIIDg2CuinkuiJsuWKoOadgyAwLjI1w5c4OCswLjE1w5c4NiswLjIww5c4NSswLjE1w5c4NyswLjI1w5c4NS42NyA9IDg2LjQK5Lik6ICF5LiA6Ie077yM5peg5YGP5beu6K+05piOCg==
+【样例1：PASS 通过】
+模式：M1 上架前预评审
+入参摘要：
+site_code: VN
+review_mode: M1
+review_role: 运营初审
+SPU00108 塑身收腹高腰内裤（锦纶80%+氨纶20%，M/L/XL，黑/肤色，120g，成本42,000 VND）
+标题、属性、SKU、图文标注全部与SPU一致；素材白底无水印；类目正确；无违禁词；
+拟售价129,000 VND；评价与优惠项按M1口径判N/A
+
+输出JSON：
+{
+  "review_summary": "信息与素材全部对齐SPU，主图与标题扎实，仅需微调后即可上架；评价与优惠按M1口径不计分",
+  "grade": "PASS",
+  "conclusion": "可进入上架准备",
+  "score_total": 86,
+  "mode": "M1",
+  "role_scores": [
+    {"role_code":"O","role_name":"专业跨境运营","weight":25,"score":88,"focus_comment":"价格带与竞品匹配，标题核心词覆盖到位，具备起量条件"},
+    {"role_code":"A","role_name":"AI内容与逻辑审查","weight":15,"score":86,"focus_comment":"图文参数与SPU逐项对齐，无逻辑冲突"},
+    {"role_code":"T","role_name":"TikTok官方视角","weight":20,"score":85,"focus_comment":"无违禁词、无诱导话术、素材无水印，类目正确"},
+    {"role_code":"D","role_name":"达人视角","weight":15,"score":87,"focus_comment":"穿脱对比直观，有明确展示动作，好拍好讲"},
+    {"role_code":"U1","role_name":"用户组-冲动型","weight":null,"score":90,"focus_comment":"首图吸睛，价格锚点清晰，容易冲动下单"},
+    {"role_code":"U2","role_name":"用户组-理性比价型","weight":null,"score":84,"focus_comment":"尺码表与材质标注齐全，可自行比对"},
+    {"role_code":"U3","role_name":"用户组-售后敏感型","weight":null,"score":83,"focus_comment":"详情页写清7天退换，信任成本低"},
+    {"role_code":"U","role_name":"用户组","weight":25,"score":85.7,"focus_comment":"U=(90+84+83)/3=85.67"}
+  ],
+  "dimensions": [
+    {"dim_code":"B1","dim_name":"主图","weight":16,"dim_score":9.0,"weighted_score":14.4,"board_status":"scored","items":[
+      {"item_code":"B1-1","item_name":"首图规范","status":"ok","desc":"白底、无水印、主体占比约65%","suggest":"无"},
+      {"item_code":"B1-6","item_name":"视觉吸引力","status":"ok","desc":"穿着对比一目了然，同类中辨识度好","suggest":"无"}]},
+    {"dim_code":"B2","dim_name":"详情图","weight":10,"dim_score":8.5,"weighted_score":8.5,"board_status":"scored","items":[
+      {"item_code":"B2-1","item_name":"信息完整性","status":"ok","desc":"材质、尺码、场景、售后均覆盖","suggest":"无"},
+      {"item_code":"B2-2","item_name":"图文一致性","status":"ok","desc":"图内OCR标注与SPU完全一致","suggest":"无"}]},
+    {"dim_code":"B3","dim_name":"标题","weight":14,"dim_score":9.0,"weighted_score":12.6,"board_status":"scored","items":[
+      {"item_code":"B3-1","item_name":"核心词覆盖","status":"ok","desc":"「塑身内裤」「高腰收腹」均在标题前段","suggest":"无"},
+      {"item_code":"B3-5","item_name":"夸大与违禁","status":"ok","desc":"无绝对化用语与功效承诺","suggest":"无"}]},
+    {"dim_code":"B4","dim_name":"价格与优惠","weight":10,"dim_score":8.0,"weighted_score":8.0,"board_status":"partial","items":[
+      {"item_code":"B4-1","item_name":"价格表达清晰度","status":"ok","desc":"129,000 VND 呈现清晰","suggest":"无"},
+      {"item_code":"B4-2","item_name":"价格与价值匹配","status":"ok","desc":"与材质克重、竞品价格带相符","suggest":"无"},
+      {"item_code":"B4-3","item_name":"价格逻辑","status":"ok","desc":"高于成本，无倒挂","suggest":"无"},
+      {"item_code":"B4-4","item_name":"优惠信息","status":"na","desc":"M1阶段无法落地优惠，不评","suggest":"无"}]},
+    {"dim_code":"B5","dim_name":"卖点/详情文案","weight":12,"dim_score":8.5,"weighted_score":10.2,"board_status":"scored","items":[
+      {"item_code":"B5-1","item_name":"卖点与参数支撑","status":"ok","desc":"每条卖点均有材质或版型依据","suggest":"无"}]},
+    {"dim_code":"B6","dim_name":"SKU/规格","weight":9,"dim_score":9.0,"weighted_score":8.1,"board_status":"scored","items":[
+      {"item_code":"B6-1","item_name":"规格完整性","status":"ok","desc":"M/L/XL × 黑/肤色 共6个SKU，齐全","suggest":"无"}]},
+    {"dim_code":"B7","dim_name":"信任信息","weight":11,"dim_score":8.0,"weighted_score":8.8,"board_status":"partial","items":[
+      {"item_code":"B7-1","item_name":"评价与评分","status":"na","desc":"M1阶段无评价，不评","suggest":"上架后优先积累首批真实评价"},
+      {"item_code":"B7-3","item_name":"售后政策展示","status":"ok","desc":"7天无理由退换写在详情末屏，易找","suggest":"无"}]},
+    {"dim_code":"B8","dim_name":"商品信息一致性","weight":10,"dim_score":9.0,"weighted_score":9.0,"board_status":"scored","items":[
+      {"item_code":"B8-2","item_name":"属性↔SPU","status":"ok","desc":"材质、尺码、颜色、克重四项一致","suggest":"无"},
+      {"item_code":"B8-5","item_name":"达人/视频匹配","status":"na","desc":"暂无达人内容，不评","suggest":"无"}]},
+    {"dim_code":"B9","dim_name":"履约与售后","weight":8,"dim_score":8.5,"weighted_score":6.8,"board_status":"partial","items":[
+      {"item_code":"B9-1","item_name":"发货时效说明","status":"ok","desc":"标注48小时内发货","suggest":"无"},
+      {"item_code":"B9-4","item_name":"运费","status":"na","desc":"M1真实运费未定，不评","suggest":"无"}]}
+  ],
+  "issues": [],
+  "optimization_suggest_top": [
+    "标题「高腰收腹塑身内裤 女士无痕紧身提臀」可在末尾补一个尺寸词，覆盖更长的搜索短语",
+    "【上架后建设】上架后优先积累首批真实评价与买家秀，当前B7-1/B7-2为N/A未计分"
+  ],
+  "forbidden_check_result": {"has_forbidden": false, "words": []},
+  "na_items": ["B4-4 优惠信息", "B7-1 评价与评分", "B7-2 买家秀", "B8-5 达人/视频匹配", "B9-4 运费"]
+}
+
+分数核对：
+板块加权 14.4+8.5+12.6+8.0+10.2+8.1+8.8+9.0+6.8 = 86.4 ≈ 86
+角色加权 0.25×88+0.15×86+0.20×85+0.15×87+0.25×85.67 = 86.4
+两者一致，无偏差说明

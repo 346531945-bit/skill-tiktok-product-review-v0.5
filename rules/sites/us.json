@@ -1,1 +1,43 @@
-ewogICJzaXRlX2NvZGUiOiAiVVMiLAogICJzaXRlX25hbWUiOiAiVW5pdGVkIFN0YXRlcyAoVGlrVG9rIFNob3AgVVMpIiwKICAidmVyc2lvbiI6ICIyMDI2LTEyLTMwIiwKICAiZGlzY2xhaW1lciI6ICLpgJrnlKjov5DokKXlkIjop4TopoHngrnvvIzpnZ7ms5XlvovmhI/op4HvvJtUaWtUb2sgU2hvcCDop4TliJnkuI7nvo7lm73ogZTpgqYv5bee5rOV5b6L5Y+v6IO95pu05paw77yM5q2j5byP5LiK5p625YmN55Sx5ZCI6KeEL+azleWKoee7k+WQiOacgOaWsOW5s+WPsOinhOWImeS4juWVhuWTgeexu+ebruehruiupOOAgiIsCiAgInNvdXJjZXNfbm90ZSI6ICLku6XkuIvkuLrooYzkuJrpgJrnlKjopoHmsYLmkZjopoHvvIzmnKrpgJDmnaHlvJXnlKjms5Xop4TnvJblj7fvvJvmiafooYzml7bku6UgVGlrVG9rIFNob3AgU2VsbGVyIENlbnRlciDmnIDmlrDmlL/nrZbkuI4gRlRDL0NQU0Mg562J5a6Y5pa56KaB5rGC5Li65YeG44CCIiwKICAicnVsZXMiOiB7CiAgICAiY2xhaW1zX2FuZF9hZHZlcnRpc2luZyI6IFsKICAgICAgIumBv+WFjeaXoOS+neaNrueahOe7neWvueWMluS4juWKn+aViOWuo+ensO+8jOWmgiAxMDAl44CBYmVzdOOAgU5vIHNlZSB0aHJvdWdo44CBY2FuIGJlIHdvcm4gd2l0aG91dCBhIGJyYeOAgW1lZGljYWwvdGhlcmFwZXV0aWMg562J77yb5Yqf6IO95oCn5a6j56ewKOWmgiBtb2lzdHVyZSB3aWNraW5n44CBY29tcHJlc3Npb27jgIFVViBwcm90ZWN0aW9uKemcgOacieajgOa1i+aIluaIkOWIhi/lt6Xoibrkvp3mja7jgIIiLAogICAgICAi5pyN6KOF57G755qE6YCP5rCU44CB5aGR5b2i44CB6Ziy5pmS44CB5oqX6I+M562J5Yqf6IO95a6j56ew5bqU55WZ5a2Y5rWL6K+V5oql5ZGK77yb5LiN5b6X5pqX56S65Yy755aX5pWI5p6c5oiW5rK755aX5L2c55So44CCIiwKICAgICAgIuivhOS7t+OAgeS5sOWutuengOOAgei+vuS6uuenjeiNieS4jeW+l+S8qumAoOaIluS7mOi0ueWIt+ivhO+8m+S4jeW+l+WcqOivhOS7ty9RQSDkuK3lhpLlhYXnnJ/lrp7kubDlrrbjgIIiCiAgICBdLAogICAgInRleHRpbGVfYW5kX2xhYmVsaW5nIjogWwogICAgICAi5pyN6KOF5oiQ5YiG44CB57qk57u05ZCr6YeP44CB5rSX5oqk6K+05piO44CB5Y6f5Lqn5Zyw562J5bqU56ym5ZCI576O5Zu957q657uH57qk57u05qCH562+55u45YWz6KaB5rGC77yM5oiQ5YiG6KGo6L+w6ZyA5LiO5a6e54mpL+a0l+awtOagh+S4gOiHtO+8iOWmgiA3MyUgTnlsb24gMjclIFNwYW5kZXgg5LiN5b6X5Zyo5bGe5oCn5Lit5aGr5oiQIEVsYXN0YW5lIOaIluWHuueOsCA3NS8yNSDnrYnml6fmiJDliIbvvInjgIIiLAogICAgICAi6Z2i5paZ44CB5bC656CB44CB5Lqn5Zyw44CB6L+b5Y+j5ZWG5L+h5oGv5bqU5Zyo5ZWG5ZOB6aG15oiW5qCH562+5LiK5Y+v5qC46aqM77yb5aSaIFNLVSDkuI3lkIzmiJDliIYv54mI5pysKOWmgiBXaXRoIFBhZHMp6ZyA5YiG5Yir6K+05piO44CCIgogICAgXSwKICAgICJtYWluX2ltYWdlX2FuZF9saXN0aW5nIjogWwogICAgICAi5Li75Zu+5bqU55yf5a6e5Y+N5pig5ZWG5ZOB6aKc6Imy44CB5qy+5byP44CB54mI5Z6L5LiO5pWw6YeP77yM6YG/5YWN6L+H5bqm5L+u5Zu+44CB5LiO5a6e54mp5LiN56ym77yb5LiN5b6X5ZCr6L+d6KeE5rC05Y2w44CB6IGU57O75pa55byP44CB56uZ5aSW5byV5rWB44CB5aS45aSn5paH5a2X5oiW5pyq57uP5o6I5p2D55qE5ZOB54mML+aYjuaYn+WFg+e0oOOAgiIsCiAgICAgICLmoIfpopjkuI3lvpfloIbnoIzml6DlhbPlhbPplK7or43jgIHkvrXmnYPlk4HniYzor43miJbnsbvnm67plJnmlL7or43vvJvlsLrnoIHjgIHooaPplb/jgIHpooblnovjgIHoopbplb/nrYnlhbPplK7lsZ7mgKfpobvkuI7lrp7niankuIDoh7TjgIIiLAogICAgICAi5Lu35qC844CB5oqY5omj44CB6L+Q6LS544CB5LyY5oOg5Yi46ZyA55yf5a6e5Y+v5omn6KGM77yM5LiN5b6X6Jma5p6E5Y6f5Lu35oiW6K+v5a+85oCn5YiS57q/5Lu344CCIgogICAgXSwKICAgICJza3VfYW5kX3ZhcmlhbnRzIjogWwogICAgICAi5ZCM5LiA6ZO+5o6l5re35pS+5LiN5ZCM54mI5pysKOW4puiDuOWeqy/kuI3luKbog7jlnqvjgIHkuI3lkIzljprluqbjgIHkuI3lkIzmiJDliIYp5pe277yM5bqU5ZyoIFNLVSDlkb3lkI3kuI7or6bmg4XkuK3mmI7noa7lt67lvILvvIzpgb/lhY3kubDlrrbor6/pgInlr7zoh7TpgIDotKfjgIIiLAogICAgICAi6aKc6ImyL+WbvuahiCBTS1Uo57qv6Imy44CB5rOi54K544CB6LG557q5KeeahOWxnuaApyhQYXR0ZXJuL0NvbG9yKeS4jiBTS1Ug5Zu+5b+F6aG75LiA5LiA5a+55bqU77yM5LiN5b6X55SoIFNvbGlkIOimhuebluWNsOiKsSBTS1XjgIIiCiAgICBdLAogICAgImFmdGVyX3NhbGVzX2FuZF9zaGlwcGluZyI6IFsKICAgICAgIumAgOaNoui0p+OAgei/kOi0ueOAgeWPkei0p+aXtuaViOOAgeWuouacjeWTjeW6lOW6lOa4heaZsOS4lOS4juW5s+WPsOaUv+etluS4gOiHtO+8m+S4jeW+l+aJv+ivuuaXoOazleWFkeeOsOeahOaXtuaViOaIluaXoOadoeS7tumAgOi0p+OAgiIsCiAgICAgICLmtonlj4rlhL/nq6XjgIHotLTouqvooaPnianjgIHljavnlJ/nlKjlk4HnrYnnsbvnm67lj6/og73mnInpop3lpJbpgIDotKcv5Y2r55Sf6ZmQ5Yi277yM5oyJ57G755uu6KeE5YiZ5omn6KGM44CCIgogICAgXSwKICAgICJpcF9hbmRfY29tcGV0aXRvciI6IFsKICAgICAgIuS4jeW+l+S9v+eUqOS7luS6uuWVhuagh+OAgeS4k+WIqeOAgeebl+WbvuOAgei+vuS6uuiCluWDj+aIluernuWTgeeLrOaciee0oOadkO+8m+ernuWTgemTvuaOpeS7heWBmuWGhemDqOiviuaWreS4jumBv+Wdke+8jOS4jeWkjeWItuWFtuaWh+ahiC/lm77niYfjgIIiLAogICAgICAi5ZOB54mM6K+NKOWmgiBZRU9SRU/jgIFTb3BoaWXjgIFFYXNlIOetiSnku4XlnKjnoa7mnInmjojmnYPmiJblsZ7kuo7mj4/ov7DmgKflkIjnkIbkvb/nlKjml7blh7rnjrDvvIzpgb/lhY3kvrXmnYPkuI7or6/lr7zjgIIiCiAgICBdCiAgfSwKICAiY2F0ZWdvcnlfbm90ZXMiOiB7CiAgICAid29tZW5fYXBwYXJlbF9zaGFwZXdlYXIiOiAi5aGR6LqrL+e0p+i6qy/ov5DliqjkuIrooaPnsbvnm67ph43ngrnmoLjmn6XvvJrloZHlvaLkuI7lip/og73lrqPnp7Dkvp3mja7jgIHmiJDliIbmoIfnrb7jgIHlsLrnoIHkuI7niYjlnosoU2xpbS9SZWd1bGFyL0Nyb3AvRnVsbCBsZW5ndGgp44CB6YCP5bqm5LiO6IO45Z6r54mI5pys44CB5qih54m55Zu+5LiO5a6e54mp5LiA6Ie05oCn44CCIiwKICAgICJzcG9ydHNfdG9wIjogIui/kOWKqOS4iuiho+eahCBtb2lzdHVyZSB3aWNraW5n44CBYnJlYXRoYWJsZeOAgWNvbXByZXNzaW9uIOetieWKn+iDveivjemcgOacieS+neaNru+8m+S4jeW+l+WBmuWMu+eWly/lh4/ogqXlip/mlYjmmpfnpLrjgIIiCiAgfSwKICAiZm9yYmlkZGVuX3dvcmRzX2ZhbGxiYWNrIjogWwogICAgImN1cmUiLCAidHJlYXQiLCAiaGVhbCIsICJtZWRpY2FsIGdyYWRlIiwgIjEwMCUgZ3VhcmFudGVlZCIsICJiZXN0IGluIHRoZSB3b3JsZCIsICJtaXJhY2xlIiwgIndlaWdodCBsb3NzIGd1YXJhbnRlZWQiCiAgXSwKICAiZm9yYmlkZGVuX3dvcmRzX25vdGUiOiAi5Lul5LiK5LuF5Li66YCa55So6auY6aOO6Zmp6K+N5o+Q56S677yM5pyA57uI6L+d56aB6K+N5LulIGNhdGVnb3J5X2luZm8uZm9yYmlkZGVuX3dvcmRzIOS4jiBUaWtUb2sgU2hvcCDmnIDmlrDov53npoHor43ooajkuLrlh4bvvJvmnKrmj5Dkvpvml7bkuI3lvpfoh6rooYzliqDnoIHkuLrlvLrliLYgUkVKRUNU44CCIgp9Cg==
+{
+  "site_code": "US",
+  "site_name": "United States (TikTok Shop US)",
+  "version": "2026-12-30",
+  "disclaimer": "通用运营合规要点，非法律意见；TikTok Shop 规则与美国联邦/州法律可能更新，正式上架前由合规/法务结合最新平台规则与商品类目确认。",
+  "sources_note": "以下为行业通用要求摘要，未逐条引用法规编号；执行时以 TikTok Shop Seller Center 最新政策与 FTC/CPSC 等官方要求为准。",
+  "rules": {
+    "claims_and_advertising": [
+      "避免无依据的绝对化与功效宣称，如 100%、best、No see through、can be worn without a bra、medical/therapeutic 等；功能性宣称(如 moisture wicking、compression、UV protection)需有检测或成分/工艺依据。",
+      "服装类的透气、塑形、防晒、抗菌等功能宣称应留存测试报告；不得暗示医疗效果或治疗作用。",
+      "评价、买家秀、达人种草不得伪造或付费刷评；不得在评价/QA 中冒充真实买家。"
+    ],
+    "textile_and_labeling": [
+      "服装成分、纤维含量、洗护说明、原产地等应符合美国纺织纤维标签相关要求，成分表述需与实物/洗水标一致（如 73% Nylon 27% Spandex 不得在属性中填成 Elastane 或出现 75/25 等旧成分）。",
+      "面料、尺码、产地、进口商信息应在商品页或标签上可核验；多 SKU 不同成分/版本(如 With Pads)需分别说明。"
+    ],
+    "main_image_and_listing": [
+      "主图应真实反映商品颜色、款式、版型与数量，避免过度修图、与实物不符；不得含违规水印、联系方式、站外引流、夸大文字或未经授权的品牌/明星元素。",
+      "标题不得堆砌无关关键词、侵权品牌词或类目错放词；尺码、衣长、领型、袖长等关键属性须与实物一致。",
+      "价格、折扣、运费、优惠券需真实可执行，不得虚构原价或误导性划线价。"
+    ],
+    "sku_and_variants": [
+      "同一链接混放不同版本(带胸垫/不带胸垫、不同厚度、不同成分)时，应在 SKU 命名与详情中明确差异，避免买家误选导致退货。",
+      "颜色/图案 SKU(纯色、波点、豹纹)的属性(Pattern/Color)与 SKU 图必须一一对应，不得用 Solid 覆盖印花 SKU。"
+    ],
+    "after_sales_and_shipping": [
+      "退换货、运费、发货时效、客服响应应清晰且与平台政策一致；不得承诺无法兑现的时效或无条件退货。",
+      "涉及儿童、贴身衣物、卫生用品等类目可能有额外退货/卫生限制，按类目规则执行。"
+    ],
+    "ip_and_competitor": [
+      "不得使用他人商标、专利、盗图、达人肖像或竞品独有素材；竞品链接仅做内部诊断与避坑，不复制其文案/图片。",
+      "品牌词(如 YEOREO、Sophie、Ease 等)仅在确有授权或属于描述性合理使用时出现，避免侵权与误导。"
+    ]
+  },
+  "category_notes": {
+    "women_apparel_shapewear": "塑身/紧身/运动上衣类目重点核查：塑形与功能宣称依据、成分标签、尺码与版型(Slim/Regular/Crop/Full length)、透度与胸垫版本、模特图与实物一致性。",
+    "sports_top": "运动上衣的 moisture wicking、breathable、compression 等功能词需有依据；不得做医疗/减肥功效暗示。"
+  },
+  "forbidden_words_fallback": [
+    "cure", "treat", "heal", "medical grade", "100% guaranteed", "best in the world", "miracle", "weight loss guaranteed"
+  ],
+  "forbidden_words_note": "以上仅为通用高风险词提示，最终违禁词以 category_info.forbidden_words 与 TikTok Shop 最新违禁词表为准；未提供时不得自行加码为强制 REJECT。"
+}

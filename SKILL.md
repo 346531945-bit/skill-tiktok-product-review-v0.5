@@ -1,1 +1,134 @@
-LS0tCm5hbWU6IHRpa3Rvay1wcm9kdWN0LXJldmlldwp2ZXJzaW9uOiB2MC41LjEKZGVzY3JpcHRpb246ICJUaWtUb2sgU2hvcOWVhuWTgemTvuaOpeS6p+WTgeS/oeaBr+WkmuinkuiJsuivhOWuoe+8iOWPquivu+W7uuiurueJiO+8ieOAguW9k+eUqOaIt+aPkOS6pOWVhuWTgemTvuaOpeOAgeS4iuaetuihqOWNleOAgeS4u+WbvuivpuaDheWbvue0oOadkO+8jOaIluimgeaxguivhOWuoemTvuaOpeS6p+WTgeS/oeaBr+OAgeWIpOaWreiDveWQpuS4iuaetuOAgeaJvumXrumimOOAgeWHuuS/ruaUueW7uuiuruWNleaXtuS9v+eUqOOAgjXnsbvop5LoibIoT+i/kOiQpS9B5YaF5a656YC76L6RL1TlubPlj7DlrpjmlrkvROi+vuS6ui9V55So5oi3PVUx5Yay5YqoK1Uy55CG5oCnK1Uz5ZSu5ZCOKeaMiTnmnb/lnZdCMS1COeadv+Wdl+WGheadg+mHjeWIhuWIq+aJk+WIhu+8jOaUr+aMgU0x6aKE5LiK5p625aSN5a6h5riF6Zu25bu66K6u5LiOTTLlt7LkuIrmnrbkv6Hmga/or4rmlq3jgILlj6rovpPlh7rliIbmnpDjgIHliIbmlbDjgIFhY3Rpb25faXRlbXPlu7rorq7ljZXjgIFjb25maXJtYXRpb25fcGFja2FnZeS6uuW3peWGs+etluWMheOAgXJlY2hlY2tfcmVzdWx05Y+q6K+75aSN5a6h77yb5LiN6LCD55So5YaZ5o6l5Y+j44CB5LiN5L+u5pS55ZWG5ZOB44CB5LiN5omn6KGM54Gw5bqm5Zue5rua77yM5Lmf5LiN5YiG5p6QQ1RSL0NWUi/pgIDotKfnjofnrYnnu4/okKXmjIfmoIfjgILpk77mjqXlvZLlsZ7kuI3lvbHlk43or4TlrqHvvIzmiYDmnInpk77mjqXnu5/kuIDlrozmlbTor4rmlq3vvJvlrozmlbTmiqXlkYrokL3mlofku7bjgIHlr7nor53lj6rlm57mkZjopoHjgIIiCm1ldGFkYXRhOgogIHRhZ3M6IFsidGlrdG9rIiwgInRpa3Rvay1zaG9wIiwgInByb2R1Y3QtcmV2aWV3IiwgIm11bHRpLXJvbGUiLCAiYWN0aW9uLWl0ZW1zIiwgImFkdmlzb3J5LW9ubHkiLCAicmVhZC1vbmx5IiwgInByb2R1Y3QtaW5mbyJdCiAgcmVxdWlyZXM6IHt9Ci0tLQoKIyBUaWtUb2vllYblk4Hpk77mjqXlpJrop5LoibLor4TlrqEgVjAuNS4x77yI5Lqn5ZOB5L+h5oGvIMK3IOWPquivu+W7uuiurueJiO+8iQoK5a+5IFRpa1RvayBTaG9wIOWVhuWTgemhtemdoueahCoq5Lqn5ZOB5L+h5oGvKirlgZrlpJrop5LoibLjgIHlpJrmnb/lnZfor4TlrqHvvIzkuqflh7oqKuWPr+a0vuWNleOAgeWPr+S6uuW3peWGs+etluOAgeWPr+WPquivu+WkjeWuoSoq55qE57uT5p6E5YyW57uT5p6c44CCCgo+IOWujOaVtOinhOWImeingeWQjOebruW9lSBgcHJvbXB0Lm1kYO+8m+WFpeWPguWHuuWPgiBTY2hlbWHjgIHmnYPph43kuI7nirbmgIHmnprkuL7nmoTllK/kuIDnnJ/nm7jmupDmmK8gYHNraWxsLmpzb25g44CCCj4g5pys5paH5Lu25piv5YWl5Y+j5LiO6YCf5p+l77yM5LiN5Y+m56uL6KeE5YiZ44CCCj4KPiAqKuiDveWKm+i+ueeVjCoq77ya5pysIFNraWxsIOaYr+WPquivu+ivhOWuoemhvumXru+8jCoq5Y+q57uZ5YiG5p6Q44CB5YiG5pWw5ZKM5bu66K6u77yM5LiN5L+u5pS55ZWG5ZOBKirvvJvkuI3osIPnlKjku7vkvZXlhpnmjqXlj6PjgIHkuI3miafooYzngbDluqYv5Zue5rua44CB5LiN5o6o6L+b5omn6KGM54q25oCB77yb5LiN5YiG5p6QIENUUi9DVlIv5pud5YWJL+i9rOWMlueOhy/lrp7pmYXpgIDotKfnjofnrYnlkI7lj7Dnu4/okKXmjIfmoIfjgILor4Tku7cvUUEv5Lmw5a6256eAL+ivhOWIhi/plIDph4/kvZzkuLrpobXpnaLlj43ppojkv6Hmga/kv53nlZnvvIznlKjkuo7liKTmlq3kuqflk4Hkv6Hmga/mmK/lkKblhYXliIbjgIHkuI7lrp7nianmmK/lkKbkuIDoh7TjgIIKCiMjIOS9leaXtuS9v+eUqAoKLSDnu5nlh7rllYblk4Hpk77mjqUgLyDkuIrmnrbooajljZUgLyDkuLvlm77or6bmg4XntKDmnZDvvIzopoHmsYLor4TlrqHkuqflk4Hkv6Hmga/jgIHliKTmlq3og73lkKbkuIrmnrbjgIHmib7pl67popjjgIHlh7rkv67mlLnlu7rorq7ljZUKLSDkuIrmnrbliY3miZPno6jvvIhNMe+8ie+8jOaIluW3suS4iuaetuS/oeaBr+iviuaWreW5tuWHhuWkh+iuqei/kOiQpS/kurrlt6Xkv67mlLnvvIhNMu+8iQotIOS6uuW3peWvueW7uuiuruWNleWBmuWHuumHh+e6sy/mlLnlkI7ph4fnurMv5ouS57udL+aague8k+WGs+etluWQju+8jOWBmuWPquivu+WkjeWuoe+8m+aIluWvueS/ruaUueWQjueahOmhtemdoumHjeaWsOivhOWIhuaguOWvuQoKIyMg56ys5LiA5q2l77ya5Yik5qih5byP5LiO5pWw5o2u5p2l5rqQCgp8IOaooeW8jyB8IOWcuuaZryB8IOebruaghyB8CnwtLS18LS0tfC0tLXwKfCAqKk0xKirvvIjpu5jorqTvvIkgfCDkuIrmnrbliY3pooTor4TlrqEgfCDmiZPno6jnqLPlrprjgIHlh4/lsJHkuIrmnrblkI7kv67mlLnvvJtQMC9QMSDmuIXpm7blpI3lrqHpgJrov4fmiY3kuIrmnrYgfAp8ICoqTTIqKiB8IOW3suS4iuaetuiviuaWrSB8IOWPquaMh+WHuuaYjuehrueahOS/oeaBr+mUmeivry/nvLrlpLEv5LiN5LiA6Ie077yb5L+h5oGv5bGC6Z2i6aOO6Zmp5YiG57qn77yM5L6b5Lq65bel5Yaz562W77yM5LiN5YGa57uP6JCl5oyH5qCH6KeC5a+fIHwKCi0g5Y+q5pyJIFVSTO+8mmBkYXRhX3NvdXJjZT1wYWdlX2F1ZGl0YO+8jOeUsSBBZ2VudC/mipPlj5bog73lipvloasgYGxpc3RpbmdfZGF0YS9tZWRpYV9saXN0YO+8m+aXoCBTUFUg5pe2IEI4IOmZjee6p+S4uiLpobXpnaLlhoXkuIDoh7TmgKci77yM5LiN6Zi75aGe44CB5LiN57yW6YCg44CCCi0gYGxpbmtfdHlwZT1zZWxmL2NvbXBldGl0b3IvdW5rbm93bmAgKirku4XkvZzmuq/mupDorrDlvZXvvIzkuI3lvbHlk43or4TliIbjgIHlu7rorq7kuI7lhrPnrZbljIUqKu+8muaJgOaciemTvuaOpemDvei+k+WHuuWujOaVtOiviuaWre+8jGBwYWNrYWdlX3R5cGVgIOaBkuS4uiBgc3RhbmRhcmRg77ybYGludGVybmFsX2F2b2lkYW5jZWAvYGNvbXBldGl0b3JfYXZvaWRhbmNlYCDku4XkuLrml6fniYjlhbzlrrnvvIzmlrDovpPlh7rkuI3nlKjjgIIKLSDor4Tku7cvUUEv5Lmw5a6256eAL+ivhOWIhi/plIDph4/lsZ7kuo7pobXpnaLlj43ppojkv6Hmga/vvIzlj6/kvZzkuLror4Hmja7vvJtDVFIvQ1ZSL+mAgOi0p+eOh+etieWQjuWPsOe7j+iQpeaMh+agh+S4jeWcqOacrCBTa2lsbCDojIPlm7TjgIIKCiMjIOesrOS6jOatpe+8mjUg57G76KeS6ImyIMOXIDkg5p2/5Z2X5omT5YiGCgrop5LoibLvvJoqKk8g6L+Q6JCl44CBQSDlhoXlrrnpgLvovpHjgIFUIOW5s+WPsOWumOaWueOAgUQg6L6+5Lq644CBVSDnlKjmiLfvvIhVMSDlhrLliqggLyBVMiDnkIbmgKcgLyBVMyDllK7lkI7vvIkqKuOAguS4jeiuvue0oOadkOivhOWuoeOAgeS4jeiuvumHh+i0reinkuiJsu+8m0Qg5piv6L6+5Lq65LiN5piv6K6+6K6h5biI77yMQjEvQjIg5Li76LSj5Li6IE/jgIIKCioq5p2/5Z2X5p2D6YeN77yI5aSW5bGC77yM5ZCI6K6hIDEwMCXvvIkqKu+8mkIxIOS4u+WbvjE2IC8gQjIg6K+m5oOF5Zu+MTAgLyBCMyDmoIfpopgxNCAvIEI0IOS7t+agvOS8mOaDoDEwIC8gQjUg5Y2W54K5MTIgLyBCNiBTS1U5IC8gQjcg5L+h5Lu7MTEgLyBCOCDkuIDoh7TmgKcxMCAvIEI5IOWxpee6puWUruWQjjjjgIIKCioq5p2/5Z2X5YaF6KeS6Imy5p2D6YeN77yI5q+P6KGM5ZCI6K6hIDEwMCXvvIxvd25lciDkuLogUu+8iSoq77yaCgp8IOadv+WdlyB8IFIgfCBPIHwgQSB8IFQgfCBEIHwgVTEgfCBVMiB8IFUzIHwKfC0tLXwtLS18LS0tOnwtLS06fC0tLTp8LS0tOnwtLS06fC0tLTp8LS0tOnwKfCBCMSDkuLvlm74gfCBPIHwgMzAgfCAxMCB8IDIwIHwgMTIgfCAxNCB8IDggfCA2IHwKfCBCMiDor6bmg4Xlm74gfCBPIHwgMjIgfCAxOCB8IDEyIHwgOCB8IDggfCAxNiB8IDE2IHwKfCBCMyDmoIfpopggfCBPIHwgMzYgfCAxMiB8IDIyIHwgOCB8IDggfCA5IHwgNSB8CnwgQjQg5Lu35qC85LyY5oOgIHwgTyB8IDM2IHwgNCB8IDEyIHwgNCB8IDE0IHwgMjAgfCAxMCB8CnwgQjUg5Y2W54K55paH5qGIIHwgQSB8IDEwIHwgMzAgfCAyMiB8IDEyIHwgOCB8IDExIHwgNyB8CnwgQjYgU0tVL+inhOagvCB8IE8gfCAzNSB8IDE1IHwgNSB8IDggfCA2IHwgMTcgfCAxNCB8CnwgQjcg5L+h5Lu75L+h5oGvIHwgVTMgfCA1IHwgMTIgfCAyNCB8IDMgfCA4IHwgMjAgfCAyOCB8CnwgQjgg5L+h5oGv5LiA6Ie05oCnIHwgQSB8IDE4IHwgMzQgfCAxNCB8IDQgfCA0IHwgMTQgfCAxMiB8CnwgQjkg5bGl57qm5ZSu5ZCOIHwgVTMgfCAyOCB8IDQgfCAxNCB8IDIgfCA0IHwgMTQgfCAzNCB8CgpVMS9VMi9VMyDlnKjlhajpg6ggOSDmnb/lnZfpg73or4TliIbvvIzlt67lvILlnKjmnYPph43kuI7mo4Dmn6XplJrngrnvvIjop4EgYHByb21wdC5tZGAgMy4y77yJ44CCCgrmtL7nlJ/vvJrmnb/lnZfliIYgYHNfYj3Ooyh3wrdzY29yZSkvzqN3YO+8m+aAu+WIhiBgzqMgV19iwrdzX2IvMTBg77yb6KeS6Imy5YiG55Sx5ZCE5p2/5Z2X6K+E5YiG5oyJIGBXX2LDl3dgIOWKoOadg+a0vueUn+OAgmByb2xlX3Njb3Jlc2Ag6L6T5Ye6IDgg5p2h77yITy9BL1QvRC9VMS9VMi9VMy9V77yMVT3kuInnlKjmiLflnYflgLzvvInjgIIKCiMjIOesrOS4ieatpe+8mumYu+aWreS4juS7suijgQoKLSAqKmhhcmRfcmVqZWN0KirvvJpUIOWRveS4rei/neemgeivjS/kuKXph43ov53op4Qg4oaSIOaXoOadoeS7tiBSRUpFQ1TvvIzkuI3lj6/pmY3nuqfjgIIKLSAqKmJsb2NrX3Bhc3MqKu+8mkEg6K6k5a6a5YWz6ZSu5LqL5a6e55+b55u+77yI6aKG5Z6LL+iho+mVvy/miJDliIYv54mI5Z6LL+WwuueggS9TS1Ug54mI5pys562J77yJ4oaSIE0xIOmYu+aWreS4iuaetu+8jE0yIOWHuiBQMCDlu7rorq7vvJvml6Dlh63or4HnmoQi5LiO5a6e54mp5LiN56ymIui9rCBgb2ZmbGluZV92ZXJpZnlg77yM5LiN6IeG5pat44CCCi0gKipkaXNwdXRlZCoq77yab3duZXIg5LiO5p2D6YeN4omlMTUlIOS8muetvuinkuiJsuWIhuW3rj4y77yM5oiW5Ye6546wIOKJpDQg5a+5IOKJpTcg4oaSIOagh+S6ieiuru+8jOS6uuW3pee7iOWuoeWJjeS4jeW+lyBQQVNT44CCCgojIyDnrKzlm5vmraXvvJrnlJ/miJDlu7rorq7ljZXkuI7kurrlt6XlhrPnrZbljIUKCuavj+adoemXrumimOS4gOW8oCBgYWN0aW9uX2l0ZW1zYO+8iOWkmuinkuiJsuWQjOa6kOWQiOW5tu+8jOiusCBgc291cmNlX3JvbGVzYO+8ie+8mmBhY3Rpb25faWRg44CBYHByaW9yaXR5YChQMC1QMinjgIFgcmV2aWV3X293bmVyX3JvbGVg44CBYHJlY29tbWVuZGVkX293bmVyYOOAgWBmaWVsZF9sb2NhdGlvbmDjgIFgY3VycmVudF92YWx1ZWAvYHN1Z2dlc3RlZF92YWx1ZWDvvIjlj6/nm7TmjqXnspjotLTvvInjgIFgY2hhbmdlX3R5cGVg44CBYHJlY29tbWVuZGVkX2NoYW5uZWxg44CBYG0yX3Jpc2tgKGxvdy9tZWRpdW0vaGlnaCArIGByaXNrX25vdGVgIOS6uuW3peaTjeS9nOW7uuiurinjgIFgdGFyZ2V0X3VzZXJg44CBYGFjY2VwdGFuY2VfY3JpdGVyaWFg44CBYGV2aWRlbmNlYOOAgWBzdGF0dXNg44CBYGlkZW1wb3RlbmN5X2tleWDjgIIKCmBjb25maXJtYXRpb25fcGFja2FnZWAg5Lik56eN6KeG6KeS77yaCi0g5oyJ5b+F6KaB5oCn5YiG5bGCIGBsYXllcnNg77yaKiptdXN0X2ZpeCA9IFAwL1AxIOehrOmUmeivryoq77yMKipvcHRpbWl6ZSA9IFAyIOS8mOWMlumhuSoq77ybYHN1bW1hcnlgIOe7mSBgbXVzdF9maXhfY291bnQvb3B0aW1pemVfY291bnRg44CCCi0g5oyJ5aSE55CG5pa55byP5YiG57uE77yaYGZpeF9ub3dgIC8gYHRlc3RfZmlyc3Rg77yI6auY5b2x5ZON5L+u5pS56YCQ5p2h56Gu6K6k44CB5Y2V5Y+Y6YeP77yJLyBgbmVlZF9hc3NldF9vcl9vZmZsaW5lYCAvIGBkZWZlcmDvvJvmr4/pobnlj68gYWNjZXB0L21vZGlmeS9yZWplY3QvZGVmZXLjgIIKCiMjIOesrOS6lOatpe+8muS6uuW3peWGs+etluS4juiQveWcsO+8iFNraWxsIOS4jeaJp+ihjO+8iQoKLSDkurrlt6XlhrPnrZbnu4/lj6ror7vlhaXlj4IgYG1hbnVhbF9kZWNpc2lvbnNgIOWbnuS8oO+8iGFjY2VwdC9tb2RpZnkvcmVqZWN0L2RlZmVyICsgZWRpdGVkX3ZhbHVl77yJ77yM5LuF55So5LqO5aSN5a6h5LiO57uf6K6h77yMKirkuI3op6blj5Hku7vkvZXlhpnmk43kvZwqKuOAggotIOmHh+e6s+WQjueUsSoq5Lq65bel5ZyoIFRpa1RvayDlkI7lj7Dmk43kvZwqKu+8m+acrCBTa2lsbCDkuI3mj5DkvpvmiafooYzlpZHnuqYv5a2X5q615pig5bCEL+Wbnua7muaMh+S7pO+8jOS4jeaJp+ihjOeBsOW6puOAggotIOmrmOW9seWTjeS/oeaBr+S/ruaUue+8iOS4u+Wbvi/op4bpopHjgIHmoIfpopjjgIHnsbvnm67jgIHku7fmoLzjgIFTS1Ug57uT5p6E44CB5bqT5a2Y44CB5Yi444CB6L+Q6LS577yJ5bu66K6u6YCQ5p2h5Lq65bel56Gu6K6k44CB5Y2V5Y+Y6YeP5L+u5pS544CB55WZ5a2Y5pS55YmN5YC877yb5piv5ZCm5Zue5rua55Sx5Lq65bel5Yaz5a6a44CCCgojIyDnrKzlha3mraXvvJrlj6ror7vlpI3lrqEKCi0gTTHvvJpgcmVjaGVja19yZXN1bHRgIOaguOWvueS4iueJiOW7uuiuru+8jFAwL1AxIOacqua4hembtu+8iOaXoOS6uuW3peixgeWFje+8ieS4jeW+lyBQQVNTL+S4iuaetuOAggotIE0y77ya5Lq65bel5pS55a6M5bm26YeN5paw5o+Q5L6b6aG16Z2i5pWw5o2u5ZCO77yM5YGa5L+h5oGv5qC45a+577yIcmVzb2x2ZWQvc3RpbGxfb3Blbi9yZWdyZXNzZWQvd2FpdmVk77yM5YaZ5YWlIGBpbmZvX2NoZWNrYO+8ie+8myoq5LiN5YGaIENUUi9DVlIv6YCA6LSn546H5oyH5qCH5a+55q+U77yM5LiN6L6T5Ye6IGtlZXAvcm9sbGJhY2sg5pWI5p6c5bu66K6uKirjgIIKCiMjIOi+k+WHuuS6pOS7mO+8iOmYsuaIquaWre+8iQoKLSDlrozmlbQgSlNPTiDnlLHmiafooYwgQWdlbnQg5YaZ5YWlIGByZXZpZXdzL3tyZXZpZXdfaWR9Lmpzb25g77yIYHJ1bnRpbWVfY29uZmlnLmZ1bGxfcmVwb3J0X2RlbGl2ZXJ5PWZpbGVg77yJ77yM5bm25ZyoIGByZXBvcnRfZmlsZV9wYXRoYCDlm57kvKDot6/lvoTjgIIKLSDlr7nor53lj6rlm57mkZjopoHvvIhgY2hhdF9kZWxpdmVyeT1zdW1tYXJ5X29ubHlg77yM4omkMjUwMCDlrZfvvInvvJrmgLvliIYv5qGj5L2NL+e7k+iuuuOAgWBhZHZpc29yeV9kaXNjbGFpbWVyYOOAgemYu+aWreS4jiBQMC9QMSDnoazplJnor6/vvIjlrprkvY0r5bu66K6u5YC877yJ44CBVG9wIFAy44CB5oql5ZGK6Lev5b6E44CCCgojIyDliKTlrprkuI4gTi9BCgotIOWIhuaVsO+8muKJpTgwIFBBU1MgLyA2MOKAkzc5IFdBUk4gLyA8NjAgUkVKRUNU77yb57uT6K665LqU5qGjICsg5b6F5Lq65bel56Gu6K6k44CC5YiG5pWw5piv5Lqn5ZOB5L+h5oGv6LSo6YePL+WQiOinhOWIhu+8jOS4jeS7o+ihqOe7j+iQpee7k+aenO+8m00yIOeahCBSRUpFQ1Qg5LiN562J5LqO5b+F6aG75LiL5p6277yI6KeBIGBhZHZpc29yeV9kaXNjbGFpbWVyYO+8ieOAggotIE4vQSDlm5vnuqfvvJpgbW9kZV9uYWDvvIhNMSDkvJjmg6Av6K+E5Lu3L+S5sOWutuengC/ov5DotLkv5peg6L6+5Lq65YaF5a6577yJ44CBYG1pc3NpbmdfZGF0YWDvvIjor6XmnInljbTnvLrvvIxNMiDkuI3lvpfmlL7ov4fvvInjgIFgbm90X2FwcGxpY2FibGVg44CBYHVuc3VwcG9ydGVkX2NoYW5uZWxg77yb5pW05Z2XIE4vQSDmiY3lgZrmnb/lnZfmnYPph43lvZLkuIDljJbjgIJNMSDor4Tku7cv5Lmw5a6256eA57uZ44CQ5LiK5p625ZCO5bu66K6+44CR5bu66K6u44CCCi0g5q+P5p2/5Z2X6L6T5Ye6IGB1c2VyX2NvdmVyYWdlYO+8iFUxL1UyL1UzIOS/oeaBr+aYr+WQpuimhueblu+8ieOAggoKIyMg6L6T5Ye65a2X5q61Cgpgc2NoZW1hX3ZlcnNpb25gKHYwLjUuMSkgwrcgYHJldmlld19pZGAgwrcgYHJldmlld19zdW1tYXJ5YCDCtyBgYWR2aXNvcnlfZGlzY2xhaW1lcmAgwrcgYHJlcG9ydF9maWxlX3BhdGhgIMK3IGBncmFkZWAgwrcgYGNvbmNsdXNpb25gIMK3IGBzY29yZV90b3RhbGAgwrcgYG1vZGVgIMK3IGBsaW5rX3R5cGVgIMK3IGBkYXRhX3F1YWxpdHlgIMK3IGByb2xlX3Njb3Jlc2AoOCkgwrcgYGRpbWVuc2lvbnNgKDnvvIzlkKsgcm9sZV9ib2FyZF9yZXZpZXdzL3VzZXJfY292ZXJhZ2UpIMK3IGBibG9ja2Vyc2AgwrcgYGRpc3B1dGVkX2JvYXJkc2AgwrcgYGlzc3Vlc2Ao5bimIGFjdGlvbl9pZCkgwrcgYGFjdGlvbl9pdGVtc2AgwrcgYGNvbmZpcm1hdGlvbl9wYWNrYWdlYCjlkKsgbGF5ZXJzKSDCtyBgcmVjaGVja19yZXN1bHRgIMK3IGBzY29yZV9icmVha2Rvd25gIMK3IGBvcHRpbWl6YXRpb25fc3VnZ2VzdF90b3BgIMK3IGBmb3JiaWRkZW5fY2hlY2tfcmVzdWx0YCDCtyBgbmFfaXRlbXNgIMK3IGBuYV9pdGVtX2RldGFpbHNgIMK3IGBtaXNzaW5nX2ZpZWxkc2AKCj4gdjAuNSDotbcqKuS4jeWGjei+k+WHuioqIGBleGVjdXRpb25fY29udHJhY3Rg77ybYGFjdGlvbi5zdGF0dXNgIOS7hSA1IOS4quS6uuW3peWGs+etluaAgeOAggoKIyMg6L6555WMCgoxLiDkuI3osIPnlKjlubPlj7DmjqXlj6PjgIHkuI3mipPlj5bvvIjmipPlj5bnlLEgQWdlbnQv6YeH6ZuG6IO95Yqb5a6M5oiQ77yJ77yb5LiN5YGa5Lu75L2V5ZWG5ZOB5YaZ5pON5L2c77yM5LiN5omn6KGM54Gw5bqmL+Wbnua7mi/mtL7ljZXvvJvkuI3moKHpqozliKnmtqbjgIHlupPlrZjlkajovazjgIHnianmtYHml7bmlYjnnJ/lrp7ovr7miJDjgIIKMi4g5LiN5YiG5p6QIENUUi9DVlIv5pud5YWJL+i9rOWMlueOhy/lrp7pmYXpgIDotKfnjofnrYnlkI7lj7Dnu4/okKXmjIfmoIfvvIzkuI3lgZrmlLnlkI7mlYjmnpzlvZLlm6DvvJvor4Tku7cvUUEv5Lmw5a6256eAL+ivhOWIhi/plIDph4/ku4XkvZzpobXpnaLkuqflk4Hkv6Hmga/kuI7nlKjmiLflj43ppojor4Hmja7jgIIKMy4g6L+d56aB6K+N5LulIGBjYXRlZ29yeV9pbmZvLmZvcmJpZGRlbl93b3Jkc2Ag5LiO56uZ54K56KeE5YiZ5YyF5Li65YeG77yM5LiN6Ieq6KGM5Yqg56CB77ybVC9VIOS4uuinhOWImeavlOWvuS/mqKHmi5/op4bop5LvvIzkuI3kvKrpgKDlrpjmlrnliKTlrprmiJbnnJ/lrp7or4Tku7fjgIIKNC4g5LiN5Luj5pu/5Lq65bel56Gu6K6k5LiO5omn6KGM77yb5pyA57uI5a6h5om55p2D5Zyo5Lq65bel44CCCjUuIOmTvuaOpeW9kuWxnuS4jeW9seWTjeivhOWuoe+8m+eJiOadgy/llYbmoIfnrYnlkIjop4Tpl67popjnlLEgVCDnu5/kuIDmo4Dmn6XvvIzkuI3orr7nq57lk4HkuJPlsZ7mtYHnqIvvvIzkuZ/kuI3mj5DkvpvkvrXmnYPntKDmnZDlpI3liLbmlrnmoYjjgIIKCiMjIOaWh+S7tue0ouW8lQoKfCDmlofku7YgfCDnlKjpgJQgfAp8LS0tfC0tLXwKfCBgcHJvbXB0Lm1kYCB8IOWujOaVtOinhOWIme+8muinkuiJsumUmueCueOAgTnDlzcg55+p6Zi144CB6Zi75pat44CB5bu66K6u5Y2V44CB5Yaz562W5YyF44CB5Y+q6K+75aSN5a6h44CBTi9B44CB6L6T5Ye65Lqk5LuYIHwKfCBgc2tpbGwuanNvbmAgfCDlhaXlj4Llh7rlj4IgU2NoZW1h44CB5p2D6YeN55+p6Zi144CB5Yaz562W54q25oCB5p6a5Li+44CB6aOO6Zmp5LiO5aSN5a6h6KeE5YiZ77yI5py65Zmo6K+75Y+W77yJIHwKfCBgdGVtcGxhdGVzL2AgfCBhY3Rpb25faXRlbSAvIGNvbmZpcm1hdGlvbl9wYWNrYWdlIEpTT04g5qih5p2/IHwKfCBgcnVsZXMvc2l0ZXMvdXMuanNvbmAgfCDnvo7ljLrpgJrnlKjop4TliJnvvIjpnZ7ms5XlvovmhI/op4HvvIzku6XlubPlj7DmnIDmlrDop4TliJnkuLrlh4bvvInvvJtHQi9WTi9QSC9NWS9TRy9USC9JRCDmmoLotbDpgJrnlKjop4TliJkgfAp8IGBleGFtcGxlcy9jYXNlXzA0X20yX3llb3Jlby5tZGAgfCBNMiDnnJ/lrp7pk77mjqXmoLfkvovvvIjnvo7ljLogWUVPUkVP77yM57uf5LiA5Lqn5ZOB5L+h5oGv6K+K5pat5Y+j5b6E77yJIHwKfCBgdGVzdF9jYXNlcy9gIHwgdjAuMyDkuInmoaPljoblj7Lln7rnur8gKyB2MDUg5aWR57qm55So5L6L77yIOSDnu4TvvIkgfAo=
+---
+name: tiktok-product-review
+version: v0.5.2
+description: "TikTok Shop商品链接产品信息多角色评审（只读建议版）。当用户提交商品链接、上架表单、主图详情图素材，或要求评审链接产品信息、判断能否上架、找问题、出修改建议单时使用。5类角色(O运营/A内容逻辑/T平台官方/D达人/U用户=U1冲动+U2理性+U3售后)按9板块B1-B9板块内权重分别打分，支持M1预上架复审清零建议与M2已上架信息诊断。V0.5.2起分数与定级分离：9×7评分矩阵不变、总分仅用于排序/短板/趋势，P0/P1/P2与grade按硬错误规则+证据判定(红线/关键事实矛盾/无依据宣称/关键交易错误/严重合规=P0，一票否决、就高、证据门)，已核实P0不因角色分差争议被撤销。只输出分析、分数、action_items建议单、confirmation_package人工决策包、recheck_result只读复审；不调用写接口、不修改商品、不执行灰度回滚，也不分析CTR/CVR/退货率等经营指标。链接归属不影响评审，所有链接统一完整诊断；完整报告落文件、对话只回摘要。"
+metadata:
+  tags: ["tiktok", "tiktok-shop", "product-review", "multi-role", "action-items", "advisory-only", "read-only", "product-info", "hard-error-grading"]
+  requires: {}
+---
+
+# TikTok商品链接多角色评审 V0.5.2（产品信息 · 只读建议版）
+
+对 TikTok Shop 商品页面的**产品信息**做多角色、多板块评审，产出**可派单、可人工决策、可只读复审**的结构化结果。
+
+> 完整规则见同目录 `prompt.md`；入参出参 Schema、权重与状态枚举的唯一真相源是 `skill.json`。
+> 本文件是入口与速查，不另立规则。
+>
+> **能力边界**：本 Skill 是只读评审顾问，**只给分析、分数和建议，不修改商品**；不调用任何写接口、不执行灰度/回滚、不推进执行状态；不分析 CTR/CVR/曝光/转化率/实际退货率等后台经营指标。评价/QA/买家秀/评分/销量作为页面反馈信息保留，用于判断产品信息是否充分、与实物是否一致。
+>
+> **V0.5.2 定级口径**：评分矩阵与总分公式不变；**P0/P1/P2 与 grade 由硬错误规则+证据决定，总分仅用于排序/短板/趋势**；角色分差争议不撤销已核实 P0。
+
+## 何时使用
+
+- 给出商品链接 / 上架表单 / 主图详情素材，要求评审产品信息、判断能否上架、找问题、出修改建议单
+- 上架前打磨（M1），或已上架信息诊断并准备让运营/人工修改（M2）
+- 人工对建议单做出采纳/改后采纳/拒绝/暂缓决策后，做只读复审；或对修改后的页面重新评分核对
+
+## 第一步：判模式与数据来源
+
+| 模式 | 场景 | 目标 |
+|---|---|---|
+| **M1**（默认） | 上架前预评审 | 打磨稳定、减少上架后修改；P0/P1 清零复审通过才上架（分数仅参考，<60 软预警） |
+| **M2** | 已上架诊断 | 只指出明确的信息错误/缺失/不一致；信息层面风险分级，供人工决策，不做经营指标观察 |
+
+- 只有 URL：`data_source=page_audit`，由 Agent/抓取能力填 `listing_data/media_list`；无 SPU 时 B8 降级为"页面内一致性"，不阻塞、不编造。
+- `link_type=self/competitor/unknown` **仅作溯源记录，不影响评分、建议与决策包**：所有链接都输出完整诊断，`package_type` 恒为 `standard`；`internal_avoidance`/`competitor_avoidance` 仅为旧版兼容，新输出不用。
+- 评价/QA/买家秀/评分/销量属于页面反馈信息，可作为证据；CTR/CVR/退货率等后台经营指标不在本 Skill 范围。
+
+## 第二步：5 类角色 × 9 板块打分
+
+角色：**O 运营、A 内容逻辑、T 平台官方、D 达人、U 用户（U1 冲动 / U2 理性 / U3 售后）**。不设素材评审、不设采购角色；D 是达人不是设计师，B1/B2 主责为 O。
+
+**板块权重（外层，合计 100%）**：B1 主图16 / B2 详情图10 / B3 标题14 / B4 价格优惠10 / B5 卖点12 / B6 SKU9 / B7 信任11 / B8 一致性10 / B9 履约售后8。
+
+**板块内角色权重（每行合计 100%，owner 为 R）**：
+
+| 板块 | R | O | A | T | D | U1 | U2 | U3 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| B1 主图 | O | 30 | 10 | 20 | 12 | 14 | 8 | 6 |
+| B2 详情图 | O | 22 | 18 | 12 | 8 | 8 | 16 | 16 |
+| B3 标题 | O | 36 | 12 | 22 | 8 | 8 | 9 | 5 |
+| B4 价格优惠 | O | 36 | 4 | 12 | 4 | 14 | 20 | 10 |
+| B5 卖点文案 | A | 10 | 30 | 22 | 12 | 8 | 11 | 7 |
+| B6 SKU/规格 | O | 35 | 15 | 5 | 8 | 6 | 17 | 14 |
+| B7 信任信息 | U3 | 5 | 12 | 24 | 3 | 8 | 20 | 28 |
+| B8 信息一致性 | A | 18 | 34 | 14 | 4 | 4 | 14 | 12 |
+| B9 履约售后 | U3 | 28 | 4 | 14 | 2 | 4 | 14 | 34 |
+
+U1/U2/U3 在全部 9 板块都评分，差异在权重与检查锚点（见 `prompt.md` 3.2）。
+
+派生：板块分 `s_b=Σ(w·score)/Σw`；总分 `Σ W_b·s_b/10`；角色分由各板块评分按 `W_b×w` 加权派生。`role_scores` 输出 8 条（O/A/T/D/U1/U2/U3/U，U=三用户均值）。
+
+## 第三步：阻断、仲裁与"争议不撤 P0"
+
+- **hard_reject**：T 命中违禁词/严重违规 → 无条件 REJECT，不可降级，生成 `P0-RED-LINE`。
+- **block_pass**：A 认定关键事实矛盾（领型/衣长/成分/版型/尺码/SKU 版本等）且有页面硬证据 → M1 阻断上架，M2 出 `P0-FACT-CONFLICT`；无凭证的"与实物不符"转 `offline_verify`（最高 P1），不臆断升 P0。
+- **disputed**：owner 与权重≥15% 会签角色分差>2，或出现 ≤4 对 ≥7 → 标争议、`score_provisional=true`，人工终审前不得 PASS。
+  - **分差只影响分数采用与档位仲裁，不撤销已核实 P0**：关联 P0 标 `dispute_status=disputed_retained`，进 `disputed_boards.retained_p0_action_ids`，`p0_auto_revoked_by_score_gap=false`，blocking P0 计数与 REJECT 保持。
+  - 仅人工仲裁认定证据不成立（`arbitration_result=rejected/modified`）或人工 reject/降级 P0（须填 reason）才能改变，并留痕。
+
+## 第四步：硬错误定级 + 建议单与决策包
+
+每条问题一张 `action_items`（多角色同源合并，记 `source_roles`）。**V0.5.2 优先级按硬错误规则判定，与总分脱钩**，每条必填：
+
+- `priority`（P0/P1/P2）与 `priority_basis{rule_id,rule_name,hard_error,evidence_verified,matched_evidence_refs}`；
+- `dispute_status`（none/disputed_retained/arbitrated_*）。
+
+**P0（一票否决、就高、必须证据核实）**：`P0-RED-LINE` 红线 / `P0-FACT-CONFLICT` 关键事实矛盾 / `P0-CLAIM-UNSUPPORTED` 无依据绝对化或功效宣称 / `P0-TRADE-INFO` 关键交易履约信息错误 / `P0-COMPLIANCE-QUALIFICATION` 严重合规资质。
+**P1**：`P1-INFO-GAP` 重要信息缺失 / `P1-COMMON-FEEDBACK` 共性评价反馈 / `P1-NONCRITICAL-INCONSISTENCY` 非关键不一致或截断 / `P1-ASSET-QUALITY` 素材不足 / `P1-HIGH-IMPACT-EDIT` 高影响修改。
+**P2**：`P2-COPY-VISUAL` 表达与丰富度优化。
+
+> 证据门：P0 必须 `evidence_verified=true`；只有怀疑无硬证据的"与实物不符"最高 P1 并 `offline_verify`。
+
+建议单其余字段：`action_id`、`review_owner_role`、`recommended_owner`、`field_location`、`current_value`/`suggested_value`（可直接粘贴）、`change_type`、`recommended_channel`、`m2_risk`(low/medium/high + `risk_note`)、`target_user`、`acceptance_criteria`、`evidence`、`status`、`idempotency_key`。
+
+`confirmation_package` 两种视角：
+- 按必要性分层 `layers`：**must_fix = P0/P1**，**optimize = P2**；`summary` 给 `must_fix_count/optimize_count/blocking_p0_count`。
+- 按处理方式分组：`fix_now` / `test_first` / `need_asset_or_offline` / `defer`；每项可 accept/modify/reject/defer。
+
+## 第五步：人工决策与落地（Skill 不执行）
+
+- 人工决策经只读入参 `manual_decisions` 回传（accept/modify/reject/defer + edited_value + reason），仅用于复审与统计，**不触发任何写操作**；reject/降级 P0 必须填理由。
+- 采纳后由**人工在 TikTok 后台操作**；本 Skill 不提供执行契约/字段映射/回滚指令，不执行灰度。
+- 高影响信息修改（主图/视频、标题、类目、价格、SKU 结构、库存、券、运费）建议逐条人工确认、单变量修改、留存改前值；是否回滚由人工决定。
+
+## 第六步：只读复审
+
+- M1：`recheck_result` 核对上版建议，**P0/P1 未清零（无人工豁免）或存在未解决红线/block 时不得 PASS/上架**；`score_total≥80` 不再是硬阈值，分数仅作 `score_reference`，P0/P1 清零后若 <60 给软预警。
+- M2：人工改完并重新提供页面数据后做信息核对（resolved/still_open/regressed/waived，写入 `info_check`）；**不做 CTR/CVR/退货率指标对比，不输出 keep/rollback 效果建议**。
+
+## 输出交付（防截断）
+
+- 完整 JSON 由执行 Agent 写入 `reviews/{review_id}.json`（`runtime_config.full_report_delivery=file`），并在 `report_file_path` 回传路径。
+- 对话只回摘要（`chat_delivery=summary_only`，≤2500 字）：grade/总分/分数参考带与是否不一致、结论、`advisory_disclaimer`、`hard_error_summary` 与阻断/P0/P1（定位+规则号+建议值）、Top P2、报告路径。
+
+## 判定与 N/A
+
+- **grade 硬错误优先（V0.5.2）**：存在 blocking P0→**REJECT**；无 P0 有 P1→**WARN**；P0/P1 均为 0→**PASS**。分数带 ≥80/60–79/<60 仅作 `score_band_reference`；与规则档不一致置 `grade_score_band_mismatch=true`，以规则为准。M2 的 REJECT 不等于必须下架（见 `advisory_disclaimer`）。
+- N/A 四级：`mode_na`（M1 优惠/评价/买家秀/运费/无达人内容）、`missing_data`（该有却缺，M2 不得放过）、`not_applicable`、`unsupported_channel`；整块 N/A 才做板块权重归一化。M1 评价/买家秀给【上架后建设】建议。
+- 每板块输出 `user_coverage`（U1/U2/U3 信息是否覆盖）。
+
+## 输出字段
+
+`schema_version`(v0.5.2) · `review_id` · `review_summary` · `advisory_disclaimer` · `report_file_path` · `grading_basis` · `hard_error_summary` · `grade` · `conclusion` · `score_total` · `mode` · `link_type` · `data_quality` · `role_scores`(8) · `dimensions`(9，含 role_board_reviews/user_coverage) · `blockers` · `disputed_boards`(含 retained_p0_action_ids) · `issues`(带 action_id) · `action_items`(含 priority_basis/dispute_status) · `confirmation_package`(含 layers/blocking_p0_count) · `recheck_result` · `score_breakdown` · `optimization_suggest_top` · `forbidden_check_result` · `na_items` · `na_item_details` · `missing_fields`
+
+> v0.5 起**不再输出** `execution_contract`；`action.status` 仅 5 个人工决策态。
+
+## 边界
+
+1. 不调用平台接口、不抓取（抓取由 Agent/采集能力完成）；不做任何商品写操作，不执行灰度/回滚/派单；不校验利润、库存周转、物流时效真实达成。
+2. 不分析 CTR/CVR/曝光/转化率/实际退货率等后台经营指标，不做改后效果归因；评价/QA/买家秀/评分/销量仅作页面产品信息与用户反馈证据。
+3. 违禁词以 `category_info.forbidden_words` 与站点规则包为准，不自行加码；T/U 为规则比对/模拟视角，不伪造官方判定或真实评价。
+4. 不代替人工确认与执行；最终审批权在人工。人工可拒绝 P0 但须留痕，Skill 不自动撤销已核实 P0。
+5. 链接归属不影响评审；版权/商标等合规问题由 T 统一检查，不设竞品专属流程，也不提供侵权素材复制方案。
+
+## 文件索引
+
+| 文件 | 用途 |
+|---|---|
+| `prompt.md` | 完整规则：角色锚点、9×7 矩阵、硬错误定级、阻断与争议保留、建议单、决策包、只读复审、N/A、输出交付 |
+| `skill.json` | 入参出参 Schema、权重矩阵、`priority_rules`/`grade_policy`、决策状态枚举、风险与复审规则（机器读取） |
+| `templates/` | action_item / confirmation_package JSON 模板（含 priority_basis、blocking_p0_count） |
+| `rules/sites/us.json` | 美区通用规则（非法律意见，以平台最新规则为准）；GB/VN/PH/MY/SG/TH/ID 暂走通用规则 |
+| `examples/case_04_m2_yeoreo.md` | M2 真实链接样例（美区 YEOREO，统一产品信息诊断口径） |
+| `test_cases/` | v0.3 三档历史基线 + v05 契约用例（12 组，含硬错误定级/争议保留/高分不抵硬伤） |
