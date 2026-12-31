@@ -2,47 +2,86 @@
   "skill_name": "TikTok商品链接多角色评审",
   "version": "v0.5.3",
   "revision": "shop-service-metrics-boundary",
-  "description": "TikTok Shop商品链接产品信息多角色评审顾问(只读、只出建议，评审对象为商品页面的产品信息)。5类角色(O运营/A内容逻辑/T平台官方/D达人/U用户=U1冲动+U2理性+U3售后)对B1-B9九板块按板块内权重分别打分，支持M1预上架评审(复审清零建议)与M2已上架诊断(信息层面风险分级+可直接采用的建议单，由人工在TikTok后台处理)。V0.5.2起分数与定级分离：9×7权重矩阵与总分公式不变，score_total仅用于同档排序/板块短板/跨版本趋势；P0/P1/P2与grade由硬错误规则+证据决定(红线/关键事实矛盾/严重合规/关键交易信息错误=P0，一票否决、就高不就低)，已核实P0不因角色分差争议被自动撤销。V0.5.3起收紧店铺动态服务指标边界：响应率/发货率/聊天满意度/店铺好评率/纠纷率等动态服务绩效比率不进B9/B7评分、不生成建议、不作为定级依据，仅在与保修/退货/运费/时效等静态政策直接相关时作背景；店铺名称/主体/官方标识/粉丝数/星级/评价数/已售量仍作身份与社会证明客观记录。评审范围是页面产品信息：标题、属性、主图/详情、SKU规格版本、价格优惠展示、卖点文案、成分尺码、售后政策/运费时效、资质，以及页面展示的评价/QA/买家秀/评分/销量等用户反馈信息(用于判断信息是否充分、与实物是否一致)。本Skill不调用任何商品写接口、不修改商品/价格/SKU/图片/库存/券/运费、不执行灰度或回滚、不推进执行状态；不分析CTR/CVR/曝光/转化率/实际退货率等后台经营结果指标，不做改后效果观察与归因。无论链接归属self/competitor/unknown，分析深度、评分与建议单完全一致，link_type仅作溯源记录，不改变评审。仅输出分析结果、分数、结构化建议单action_items、人工决策建议包confirmation_package与只读复审recheck_result；完整报告落文件、对话只回摘要。任何实际修改由人工在TikTok后台完成。",
+  "description": "TikTok Shop商品链接产品信息多角色评审顾问(只读、只出建议，评审对象为商品页面的产品信息)。5类角色(O运营/A内容逻辑/T平台官方/D达人/U用户=U1冲动+U2理性+U3售后)对B1-B9九板块按板块内权重分别打分，支持M1预上架评审(复审清零建议)与M2已上架诊断(信息层面风险分级+可直接采用的建议单，由人工在TikTok后台处理)。V0.5.2起分数与定级分离：9×7权重矩阵与总分公式不变，score_total仅用于同档排序/板块短板/跨版本趋势；P0/P1/P2与grade由硬错误规则+证据决定(一票否决、就高、证据门)。V0.5.3起店铺动态服务比率不进B9/B7评分与建议。只读两阶段：M2仅给商品链接时可用内嵌只读取证模块scripts/capture/(vendor自tiktok-listing-capture)取证并生成skill_input.json；评审阶段不联网、不写操作、不修改商品、不分析CTR/CVR/退货率等后台经营指标。",
   "author": "Qemay ERP",
   "create_time": "2026-12-30",
-  "update_time": "2026-12-30",
-  "tags": ["tiktok", "tiktok-shop", "product-review", "content-audit", "multi-role", "action-items", "advisory-only", "read-only", "product-info", "human-decision", "hard-error-grading"],
-
+  "update_time": "2026-12-31",
+  "tags": [
+    "tiktok",
+    "tiktok-shop",
+    "product-review",
+    "content-audit",
+    "multi-role",
+    "action-items",
+    "advisory-only",
+    "read-only",
+    "product-info",
+    "human-decision",
+    "hard-error-grading",
+    "embedded-capture",
+    "m2-capture"
+  ],
   "input_schema": {
     "type": "object",
-    "description": "site_code与review_mode必填；url与listing_data至少提供一个。仅提供url时由Agent/抓取能力填充listing_data/media_list，Skill自身不调用平台接口、不做任何写操作，也不读取后台经营指标。",
-    "required": ["site_code", "review_mode"],
+    "description": "site_code与review_mode必填；url与listing_data至少提供一个。仅提供url时可由内嵌只读取证模块 scripts/capture/（vendor 自 tiktok-listing-capture）或外部采集能力生成 evidence/ 与 skill_input.json，再进入评审；评审阶段不联网、不做任何写操作，也不读取后台经营指标。",
+    "required": [
+      "site_code",
+      "review_mode"
+    ],
     "properties": {
       "site_code": {
         "type": "string",
-        "enum": ["US", "VN", "PH", "MY", "SG", "TH", "ID", "GB"],
+        "enum": [
+          "US",
+          "VN",
+          "PH",
+          "MY",
+          "SG",
+          "TH",
+          "ID",
+          "GB"
+        ],
         "description": "站点编码；美区=US，英区=GB，东南亚VN/PH/MY/SG/TH/ID。当前仅US有本地规则包rules/sites/us.json，其余站点按通用规则+category_info.forbidden_words执行"
       },
       "review_mode": {
         "type": "string",
-        "enum": ["M1", "M2"],
-        "default": "M1",
-        "description": "M1=上架前预评审(目标减少上架后修改，可多轮只读复审)；M2=已上架诊断(对页面产品信息做风险分级与建议；是否修改及如何执行由人工决定，本Skill不执行，也不做经营指标观察)"
+        "enum": [
+          "M1",
+          "M2"
+        ],
+        "default": "M2",
+        "description": "M1=上架前预评审（预上架草稿/上架表单）；M2=已上架信息诊断（线上 PDP 链接默认）。判定顺序：上游/调用方传入值优先 > 仅线上链接且未说明时 M2 > 预上架场景 M1；无法判断先询问用户。"
       },
       "url": {
         "type": "string",
-        "description": "商品链接，仅作溯源与抓取入口；Skill不内置抓取，抓取结果须填入listing_data/media_list"
+        "description": "商品链接，仅作溯源与取证入口；仅给 url 且无现成证据包时，M2 由内嵌 scripts/capture/ 取证生成 listing_data/media_list 与 skill_input.json"
       },
       "data_source": {
         "type": "string",
-        "enum": ["structured", "page_audit", "mixed"],
+        "enum": [
+          "structured",
+          "page_audit",
+          "mixed"
+        ],
         "default": "structured",
-        "description": "structured=业务系统/上架表单结构化数据；page_audit=仅线上页面抓取(无SPU基准，B8↔SPU子项标missing_data并降级)；mixed=两者都有"
+        "description": "structured=业务系统/上架表单结构化数据；page_audit=线上页面取证（内嵌 scripts/capture/ 或外部 tiktok-listing-capture；无SPU基准，B8↔SPU子项标missing_data并降级）；mixed=两者都有"
       },
       "link_type": {
         "type": "string",
-        "enum": ["self", "competitor", "unknown"],
+        "enum": [
+          "self",
+          "competitor",
+          "unknown"
+        ],
         "default": "unknown",
         "description": "仅作链接归属溯源记录，不影响评分、建议完整性、决策包分组与建议通道；无论self/competitor/unknown都输出完整产品信息诊断与建议单。新输出confirmation_package.package_type恒为standard，不再因competitor使用competitor_avoidance或强制internal_avoidance通道(相关枚举仅为兼容旧报告保留)"
       },
       "product_spu_info": {
-        "type": "object",
-        "description": "素材产品库SPU基准：spu_code/product_name/material/sizes/weight_g/colors/features/cost_price等；无SPU时B8↔SPU子项标missing_data，不阻塞"
+        "type": [
+          "object",
+          "string"
+        ],
+        "description": "素材产品库SPU基准：spu_code/product_name/material/sizes/weight_g/colors/features/cost_price等；无SPU时B8↔SPU子项标missing_data，不阻塞；线上/无基准时允许字符串 \"missing_data: ...\" 说明缺失原因（此时 B8↔SPU 降级为页面内一致性）"
       },
       "listing_data": {
         "type": "object",
@@ -58,7 +97,12 @@
       },
       "review_role": {
         "type": "string",
-        "enum": ["运营初审", "素材评审", "合规评审", "终审"],
+        "enum": [
+          "运营初审",
+          "素材评审",
+          "合规评审",
+          "终审"
+        ],
         "default": "运营初审",
         "description": "本次发起角色，仅影响问题排序与措辞侧重，不改变权重。『素材评审』为历史发起视角，统一按『运营初审(素材协调)』处理；旧值『采购核验』兼容映射为『运营初审(线下核验协调)』，均不报错"
       },
@@ -68,12 +112,32 @@
         "items": {
           "type": "object",
           "properties": {
-            "action_id": {"type": "string"},
-            "decision": {"type": "string", "enum": ["accept", "modify", "reject", "defer"]},
-            "edited_value": {"type": "string", "description": "modify时人工改后的建议值"},
-            "decided_by": {"type": "string"},
-            "decided_at": {"type": "string"},
-            "reason": {"type": "string", "description": "reject/defer必填原因；reject/降级P0时必须说明证据不成立或人工豁免理由"}
+            "action_id": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string",
+              "enum": [
+                "accept",
+                "modify",
+                "reject",
+                "defer"
+              ]
+            },
+            "edited_value": {
+              "type": "string",
+              "description": "modify时人工改后的建议值"
+            },
+            "decided_by": {
+              "type": "string"
+            },
+            "decided_at": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string",
+              "description": "reject/defer必填原因；reject/降级P0时必须说明证据不成立或人工豁免理由"
+            }
           }
         }
       },
@@ -81,70 +145,258 @@
         "type": "object",
         "description": "上一版评审(M1/M2只读复审)：review_id/score_total/grade/action_items[]；复审基于修改后重新提供的页面/表单产品信息，不依赖任何执行回写接口或经营指标",
         "properties": {
-          "review_id": {"type": "string"},
-          "score_total": {"type": "number"},
-          "grade": {"type": "string"},
-          "action_items": {"type": "array", "items": {"type": "object"}}
+          "review_id": {
+            "type": "string"
+          },
+          "score_total": {
+            "type": "number"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "action_items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       },
       "live_snapshot": {
         "type": "object",
         "description": "M2页面可见的线上产品信息快照(无则对应子项missing_data，不得编造)：captured_at/price/currency/sales(页面展示销量)/rating/review_count/reviews[]/qa[]/buyer_shows[]/stock(页面展示库存状态)/coupons。评价/QA/买家秀/评分/销量属于页面展示的用户反馈与社会证明信息，用于判断产品信息是否充分、与实物是否一致；本Skill不接收、不计算exposure/ctr/cvr/return_rate等后台经营指标，也不做转化与退货率分析。",
         "properties": {
-          "captured_at": {"type": "string"},
-          "price": {"type": "number"},
-          "currency": {"type": "string"},
-          "sales": {"type": ["number", "string"], "description": "页面展示的已售/销量数字，仅作页面信息记录，不做销量分析"},
-          "rating": {"type": "number", "description": "页面展示评分，仅作信任信息记录"},
-          "review_count": {"type": "integer"},
-          "reviews": {"type": "array", "items": {"type": "object"}, "description": "评价文本，用于提取产品信息缺失/不符的高频问题"},
-          "qa": {"type": "array", "items": {"type": "object"}},
-          "buyer_shows": {"type": "array", "items": {"type": "object"}},
-          "stock": {"type": ["integer", "string"], "description": "页面展示的库存状态，仅作SKU信息记录，不做库存周转分析"},
-          "coupons": {"type": "array", "items": {"type": "object"}}
+          "captured_at": {
+            "type": "string"
+          },
+          "price": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "页面展示价格；可为数字或带币种/格式的原始价格字符串；缺失用 missing_data 说明"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "sales": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "页面展示的已售/销量数字，仅作页面信息记录，不做销量分析"
+          },
+          "rating": {
+            "type": "number",
+            "description": "页面展示评分，仅作信任信息记录"
+          },
+          "review_count": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "页面展示评价数；可为整数或原始字符串；缺失用 missing_data 说明"
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "评价文本，用于提取产品信息缺失/不符的高频问题"
+          },
+          "qa": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "object"
+            },
+            "description": "页面可见问答数组；异步未加载时允许字符串 \"missing_data: ...\""
+          },
+          "buyer_shows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "stock": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "页面展示的库存状态，仅作SKU信息记录，不做库存周转分析"
+          },
+          "coupons": {
+            "type": [
+              "array",
+              "string"
+            ],
+            "items": {
+              "type": "object"
+            },
+            "description": "页面可见优惠券数组；未登录/未展开时允许字符串 \"missing_data: ...\""
+          }
         }
       }
     }
   },
-
   "output_schema": {
     "type": "object",
     "properties": {
-      "schema_version": {"type": "string", "description": "固定 v0.5.3（输出契约/包版本；本次仅收紧店铺动态服务指标边界，未改输出字段结构。硬错误定级规则版本 grading_basis 仍为 hard_error_rules_v052，未随包版本变化）"},
-      "review_id": {"type": "string", "description": "本次评审唯一ID，供只读复审关联"},
-      "review_summary": {"type": "string", "description": "一句话总结，先点最致命的1-2个产品信息硬错误(P0)与是否可进入下一步；完整内容以action_items与落盘报告为准"},
-      "advisory_disclaimer": {"type": "string", "description": "固定免责声明：本结果为页面产品信息质量/合规评分与建议，不构成平台下架决定；M2的REJECT不等于必须下架，是否修改或下架由人工决定；本Skill不执行任何商品修改。"},
-      "report_file_path": {"type": ["string", "null"], "description": "完整JSON报告落盘路径(由执行Agent写入输出目录)；对话仅回摘要，避免超长截断"},
-      "grading_basis": {"type": "string", "description": "固定 hard_error_rules_v052：grade与P0/P1/P2由硬错误规则+证据决定，score_total仅用于同档排序、板块短板与跨版本趋势，不决定定级、不用于一票否决之外的档位"},
+      "schema_version": {
+        "type": "string",
+        "description": "固定 v0.5.3（输出契约/包版本；本次仅收紧店铺动态服务指标边界，未改输出字段结构。硬错误定级规则版本 grading_basis 仍为 hard_error_rules_v052，未随包版本变化）"
+      },
+      "review_id": {
+        "type": "string",
+        "description": "本次评审唯一ID，供只读复审关联"
+      },
+      "review_summary": {
+        "type": "string",
+        "description": "一句话总结，先点最致命的1-2个产品信息硬错误(P0)与是否可进入下一步；完整内容以action_items与落盘报告为准"
+      },
+      "advisory_disclaimer": {
+        "type": "string",
+        "description": "固定免责声明：本结果为页面产品信息质量/合规评分与建议，不构成平台下架决定；M2的REJECT不等于必须下架，是否修改或下架由人工决定；本Skill不执行任何商品修改。"
+      },
+      "report_file_path": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "完整JSON报告落盘路径(由执行Agent写入输出目录)；对话仅回摘要，避免超长截断"
+      },
+      "grading_basis": {
+        "type": "string",
+        "description": "固定 hard_error_rules_v052：grade与P0/P1/P2由硬错误规则+证据决定，score_total仅用于同档排序、板块短板与跨版本趋势，不决定定级、不用于一票否决之外的档位"
+      },
       "hard_error_summary": {
         "type": "object",
         "description": "V0.5.2 硬错误定级汇总；blocking_p0_count为未被人工reject/仲裁否定的P0，是grade与M1门禁的硬依据",
         "properties": {
-          "grading_rule_version": {"type": "string", "description": "固定 hard_error_rules_v052（硬错误定级规则版本；Skill 包版本为 v0.5.3，V0.5.3 仅收紧店铺动态服务指标边界，未改 P0/P1/P2 规则与 grade 策略）"},
-          "p0_count": {"type": "integer", "description": "P0建议总数(含争议中保留的P0、含人工尚未决策的P0)"},
-          "p1_count": {"type": "integer"},
-          "p2_count": {"type": "integer"},
-          "blocking_p0_count": {"type": "integer", "description": "status不为rejected且未被人工仲裁否定的P0数；>0时grade=REJECT且M1不可上架"},
-          "red_line_count": {"type": "integer", "description": "P0中命中P0-RED-LINE的条数(含hard_reject)"},
-          "key_fact_conflict_count": {"type": "integer", "description": "P0中命中P0-FACT-CONFLICT的条数(含block_pass)"},
-          "score_band_reference": {"type": "string", "enum": ["PASS", "WARN", "REJECT"], "description": "仅按score_total阈值(≥80/60-79/<60)算出的分数参考档，不单独决定grade"},
-          "grade_score_band_mismatch": {"type": "boolean", "description": "规则grade与分数参考档不一致时为true，以硬错误规则为准，并在conclusion说明原因(典型：高分但存在P0，分数不能抵消硬伤)"},
-          "counting_note": {"type": "string"}
-        }
+          "grading_rule_version": {
+            "type": "string",
+            "description": "固定 hard_error_rules_v052（硬错误定级规则版本；Skill 包版本为 v0.5.3，V0.5.3 仅收紧店铺动态服务指标边界，未改 P0/P1/P2 规则与 grade 策略）"
+          },
+          "p0_count": {
+            "type": "integer",
+            "description": "P0建议总数(含争议中保留的P0、含人工尚未决策的P0)"
+          },
+          "p1_count": {
+            "type": "integer"
+          },
+          "p2_count": {
+            "type": "integer"
+          },
+          "blocking_p0_count": {
+            "type": "integer",
+            "description": "status不为rejected且未被人工仲裁否定的P0数；>0时grade=REJECT且M1不可上架"
+          },
+          "red_line_count": {
+            "type": "integer",
+            "description": "P0中命中P0-RED-LINE的条数(含hard_reject)"
+          },
+          "key_fact_conflict_count": {
+            "type": "integer",
+            "description": "P0中命中P0-FACT-CONFLICT的条数(含block_pass)"
+          },
+          "score_band_reference": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "WARN",
+              "REJECT"
+            ],
+            "description": "仅按score_total阈值(≥80/60-79/<60)算出的分数参考档，不单独决定grade"
+          },
+          "grade_score_band_mismatch": {
+            "type": "boolean",
+            "description": "规则grade与分数参考档不一致时为true，以硬错误规则为准，并在conclusion说明原因(典型：高分但存在P0，分数不能抵消硬伤)"
+          },
+          "counting_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "grading_rule_version",
+          "p0_count",
+          "p1_count",
+          "p2_count",
+          "blocking_p0_count",
+          "red_line_count",
+          "key_fact_conflict_count",
+          "score_band_reference",
+          "grade_score_band_mismatch"
+        ],
+        "additionalProperties": false
       },
-      "grade": {"type": "string", "enum": ["PASS", "WARN", "REJECT"], "description": "处置结论档，按grade_policy硬错误规则判定：存在blocking P0=REJECT；无P0有P1=WARN；P0/P1均为0(仅P2)=PASS。score_total仅作参考与排序；当分数带与规则档不一致时以规则档为准并置grade_score_band_mismatch=true"},
-      "conclusion": {"type": "string", "enum": ["可进入上架准备", "继续优化后再评", "存在风险需处理", "资料不足", "待人工确认"]},
-      "score_total": {"type": "number", "description": "0-100，板块加权；N/A整块按有效权重归一化。分数衡量页面产品信息质量与合规风险，不代表转化、销量或退货等经营结果；V0.5.2起仅用于排序/短板/趋势，不单独决定P0/P1/P2与grade"},
-      "mode": {"type": "string", "enum": ["M1", "M2"]},
-      "link_type": {"type": "string", "enum": ["self", "competitor", "unknown"], "description": "仅溯源记录，不影响任何评审结果"},
+      "grade": {
+        "type": "string",
+        "enum": [
+          "PASS",
+          "WARN",
+          "REJECT"
+        ],
+        "description": "处置结论档，按grade_policy硬错误规则判定：存在blocking P0=REJECT；无P0有P1=WARN；P0/P1均为0(仅P2)=PASS。score_total仅作参考与排序；当分数带与规则档不一致时以规则档为准并置grade_score_band_mismatch=true"
+      },
+      "conclusion": {
+        "type": "string",
+        "enum": [
+          "可进入上架准备",
+          "继续优化后再评",
+          "存在风险需处理",
+          "资料不足",
+          "待人工确认"
+        ]
+      },
+      "score_total": {
+        "type": "number",
+        "description": "0-100，板块加权；N/A整块按有效权重归一化。分数衡量页面产品信息质量与合规风险，不代表转化、销量或退货等经营结果；V0.5.2起仅用于排序/短板/趋势，不单独决定P0/P1/P2与grade"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "M1",
+          "M2"
+        ]
+      },
+      "link_type": {
+        "type": "string",
+        "enum": [
+          "self",
+          "competitor",
+          "unknown"
+        ],
+        "description": "仅溯源记录，不影响任何评审结果"
+      },
       "data_quality": {
         "type": "object",
         "properties": {
-          "data_source": {"type": "string"},
-          "has_spu_baseline": {"type": "boolean"},
-          "page_audit_degraded": {"type": "boolean", "description": "仅URL无SPU时true，B8↔SPU降级为页面内一致性"},
-          "missing_critical_inputs": {"type": "array", "items": {"type": "string"}}
-        }
+          "data_source": {
+            "type": "string"
+          },
+          "has_spu_baseline": {
+            "type": "boolean"
+          },
+          "page_audit_degraded": {
+            "type": "boolean",
+            "description": "仅URL无SPU时true，B8↔SPU降级为页面内一致性"
+          },
+          "missing_critical_inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "data_source",
+          "has_spu_baseline",
+          "page_audit_degraded",
+          "missing_critical_inputs"
+        ],
+        "additionalProperties": false
       },
       "role_scores": {
         "type": "array",
@@ -152,12 +404,42 @@
         "items": {
           "type": "object",
           "properties": {
-            "role_code": {"type": "string", "enum": ["O", "A", "T", "D", "U1", "U2", "U3", "U"]},
-            "role_name": {"type": "string"},
-            "effective_weight": {"type": "number", "description": "该角色有效参与权重(归一化后)，U为汇总角色不单独占权重"},
-            "score": {"type": "number"},
-            "focus_comment": {"type": "string"}
-          }
+            "role_code": {
+              "type": "string",
+              "enum": [
+                "O",
+                "A",
+                "T",
+                "D",
+                "U1",
+                "U2",
+                "U3",
+                "U"
+              ]
+            },
+            "role_name": {
+              "type": "string"
+            },
+            "effective_weight": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "该角色有效参与权重(归一化后)；U 为汇总角色不单独占权重，输出 null"
+            },
+            "score": {
+              "type": "number"
+            },
+            "focus_comment": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "role_code",
+            "role_name",
+            "score"
+          ],
+          "additionalProperties": false
         }
       },
       "dimensions": {
@@ -166,62 +448,244 @@
         "items": {
           "type": "object",
           "properties": {
-            "dim_code": {"type": "string", "enum": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9"]},
-            "dim_name": {"type": "string"},
-            "weight": {"type": "number"},
-            "owner_role": {"type": "string", "enum": ["O", "A", "T", "D", "U1", "U2", "U3"], "description": "板块主责打分/汇总角色"},
-            "dim_score": {"type": "number", "description": "0-10，板块内多角色加权"},
-            "weighted_score": {"type": "number"},
-            "board_status": {"type": "string", "enum": ["scored", "partial", "na"]},
-            "effective_weight": {"type": "number", "description": "整块N/A归一化后的板块权重"},
+            "dim_code": {
+              "type": "string",
+              "enum": [
+                "B1",
+                "B2",
+                "B3",
+                "B4",
+                "B5",
+                "B6",
+                "B7",
+                "B8",
+                "B9"
+              ]
+            },
+            "dim_name": {
+              "type": "string"
+            },
+            "weight": {
+              "type": "number"
+            },
+            "owner_role": {
+              "type": "string",
+              "enum": [
+                "O",
+                "A",
+                "T",
+                "D",
+                "U1",
+                "U2",
+                "U3"
+              ],
+              "description": "板块主责打分/汇总角色"
+            },
+            "dim_score": {
+              "type": "number",
+              "description": "0-10，板块内多角色加权"
+            },
+            "weighted_score": {
+              "type": "number"
+            },
+            "board_status": {
+              "type": "string",
+              "enum": [
+                "scored",
+                "partial",
+                "na"
+              ]
+            },
+            "effective_weight": {
+              "type": "number",
+              "description": "整块N/A归一化后的板块权重"
+            },
             "role_board_reviews": {
               "type": "array",
               "description": "7个角色在本板块的评分与发现(含权重为个位数的弱参与角色，不得缺角)",
               "items": {
                 "type": "object",
                 "properties": {
-                  "role_code": {"type": "string", "enum": ["O", "A", "T", "D", "U1", "U2", "U3"]},
-                  "weight": {"type": "number", "description": "板块内权重%"},
-                  "score": {"type": ["number", "null"], "description": "0-10；该角色在本板块子项全部N/A时为null并按归一化处理"},
-                  "weighted_score": {"type": ["number", "null"]},
-                  "review_type": {"type": "string", "enum": ["ai_role_review", "simulated", "rule_based", "real_feedback"], "description": "ai_role_review=O/A/D等AI扮演的专业评审角色；simulated=U组模拟用户；real_feedback=U组引用真实评价/QA/买家秀文本的相关子项；rule_based=T平台规则比对。同一角色不同子项可分别标注"},
-                  "findings": {"type": "array", "items": {"type": "object", "properties": {
-                    "item_code": {"type": "string"}, "severity": {"type": "string", "enum": ["高", "中", "低"]},
-                    "quote": {"type": "string"}, "evidence_refs": {"type": "array", "items": {"type": "string"}}
-                  }}},
-                  "blocker": {"type": "string", "enum": ["hard_reject", "block_pass", null]},
-                  "advisory": {"type": "boolean", "description": "弱权重角色仅提建议不进加权时true"}
-                }
+                  "role_code": {
+                    "type": "string",
+                    "enum": [
+                      "O",
+                      "A",
+                      "T",
+                      "D",
+                      "U1",
+                      "U2",
+                      "U3"
+                    ]
+                  },
+                  "weight": {
+                    "type": "number",
+                    "description": "板块内权重%"
+                  },
+                  "score": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "0-10；该角色在本板块子项全部N/A时为null并按归一化处理"
+                  },
+                  "weighted_score": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "review_type": {
+                    "type": "string",
+                    "enum": [
+                      "ai_role_review",
+                      "simulated",
+                      "rule_based",
+                      "real_feedback"
+                    ],
+                    "description": "ai_role_review=O/A/D等AI扮演的专业评审角色；simulated=U组模拟用户；real_feedback=U组引用真实评价/QA/买家秀文本的相关子项；rule_based=T平台规则比对。同一角色不同子项可分别标注"
+                  },
+                  "findings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "item_code": {
+                          "type": "string"
+                        },
+                        "severity": {
+                          "type": "string",
+                          "enum": [
+                            "高",
+                            "中",
+                            "低"
+                          ]
+                        },
+                        "quote": {
+                          "type": "string"
+                        },
+                        "evidence_refs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "blocker": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "hard_reject",
+                      "block_pass",
+                      null
+                    ]
+                  },
+                  "advisory": {
+                    "type": "boolean",
+                    "description": "弱权重角色仅提建议不进加权时true"
+                  }
+                },
+                "required": [
+                  "role_code",
+                  "weight",
+                  "score"
+                ],
+                "additionalProperties": false
               }
             },
             "user_coverage": {
               "type": "object",
               "description": "三类用户在本板块的核心产品信息需求是否被满足",
               "properties": {
-                "U1": {"$ref": "#/definitions/coverage"},
-                "U2": {"$ref": "#/definitions/coverage"},
-                "U3": {"$ref": "#/definitions/coverage"}
-              }
+                "U1": {
+                  "$ref": "#/definitions/coverage"
+                },
+                "U2": {
+                  "$ref": "#/definitions/coverage"
+                },
+                "U3": {
+                  "$ref": "#/definitions/coverage"
+                }
+              },
+              "required": [
+                "U1",
+                "U2",
+                "U3"
+              ],
+              "additionalProperties": false
             },
-            "disputed": {"type": "boolean"},
-            "dispute_note": {"type": "string"},
+            "disputed": {
+              "type": "boolean"
+            },
+            "dispute_note": {
+              "type": "string"
+            },
             "items": {
               "type": "array",
               "items": {
                 "type": "object",
                 "properties": {
-                  "item_code": {"type": "string"},
-                  "item_name": {"type": "string"},
-                  "status": {"type": "string", "enum": ["ok", "warning", "error", "na"]},
-                  "desc": {"type": "string"},
-                  "suggest": {"type": "string"},
-                  "owner_role": {"type": "string"},
-                  "target_user": {"type": "array", "items": {"type": "string", "enum": ["U1", "U2", "U3"]}},
-                  "action_id": {"type": ["string", "null"]}
+                  "item_code": {
+                    "type": "string"
+                  },
+                  "item_name": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "ok",
+                      "warning",
+                      "error",
+                      "na"
+                    ]
+                  },
+                  "desc": {
+                    "type": "string"
+                  },
+                  "suggest": {
+                    "type": "string"
+                  },
+                  "owner_role": {
+                    "type": "string"
+                  },
+                  "target_user": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "U1",
+                        "U2",
+                        "U3"
+                      ]
+                    }
+                  },
+                  "action_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
                 }
               }
             }
-          }
+          },
+          "required": [
+            "dim_code",
+            "dim_name",
+            "weight",
+            "owner_role",
+            "dim_score",
+            "board_status",
+            "role_board_reviews",
+            "user_coverage",
+            "items"
+          ],
+          "additionalProperties": false
         }
       },
       "blockers": {
@@ -230,16 +694,57 @@
         "items": {
           "type": "object",
           "properties": {
-            "blocker_id": {"type": "string"},
-            "board_code": {"type": "string"},
-            "role_code": {"type": "string"},
-            "type": {"type": "string", "enum": ["hard_reject", "block_pass"]},
-            "veto_effect": {"type": "string", "enum": ["reject", "block_m1_pass", "p0_fix_now"]},
-            "message": {"type": "string"},
-            "evidence_refs": {"type": "array", "items": {"type": "string"}},
-            "action_id": {"type": "string"},
-            "retained_in_dispute": {"type": "boolean", "description": "若该阻断关联P0处于分差争议，固定true：争议不自动撤销，待人工仲裁"}
-          }
+            "blocker_id": {
+              "type": "string"
+            },
+            "board_code": {
+              "type": "string"
+            },
+            "role_code": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "hard_reject",
+                "block_pass"
+              ]
+            },
+            "veto_effect": {
+              "type": "string",
+              "enum": [
+                "reject",
+                "block_m1_pass",
+                "p0_fix_now"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "action_id": {
+              "type": "string"
+            },
+            "retained_in_dispute": {
+              "type": "boolean",
+              "description": "若该阻断关联P0处于分差争议，固定true：争议不自动撤销，待人工仲裁"
+            }
+          },
+          "required": [
+            "blocker_id",
+            "board_code",
+            "role_code",
+            "type",
+            "veto_effect",
+            "message",
+            "action_id"
+          ],
+          "additionalProperties": false
         }
       },
       "disputed_boards": {
@@ -247,22 +752,108 @@
         "items": {
           "type": "object",
           "properties": {
-            "board_code": {"type": "string"},
-            "owner_role": {"type": "string"},
-            "owner_score": {"type": "number"},
-            "conflicting_roles": {"type": "array", "items": {"type": "object", "properties": {"role_code": {"type": "string"}, "score": {"type": "number"}, "weight": {"type": "number"}}}},
-            "gap": {"type": "number"},
-            "arbitration_status": {"type": "string", "enum": ["pending_human", "arbitrated"]},
-            "final_score": {"type": ["number", "null"]},
-            "score_provisional": {"type": "boolean", "description": "仲裁前该板块分数为临时值，最终以人工仲裁final_score为准；不影响已核实P0的保留与阻断计数"},
-            "retained_p0_action_ids": {"type": "array", "items": {"type": "string"}, "description": "分差争议期间仍保留的已核实P0建议ID；角色分差不自动撤销/降级这些P0"},
-            "p0_auto_revoked_by_score_gap": {"type": "boolean", "enum": [false], "description": "固定false：禁止仅凭角色分差撤销P0"},
-            "arbitration_result": {"type": "string", "enum": ["pending_human", "upheld", "rejected", "modified"], "description": "人工仲裁对争议及关联P0的结论；仅rejected/modified可改变P0状态或优先级，且必须填arbitration_reason"},
-            "arbitrator": {"type": ["string", "null"]},
-            "arbitrated_at": {"type": ["string", "null"]},
-            "arbitration_reason": {"type": ["string", "null"]},
-            "note": {"type": "string"}
-          }
+            "board_code": {
+              "type": "string"
+            },
+            "owner_role": {
+              "type": "string"
+            },
+            "owner_score": {
+              "type": "number"
+            },
+            "conflicting_roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "role_code": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": "number"
+                  },
+                  "weight": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "gap": {
+              "type": "number"
+            },
+            "arbitration_status": {
+              "type": "string",
+              "enum": [
+                "pending_human",
+                "arbitrated"
+              ]
+            },
+            "final_score": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "score_provisional": {
+              "type": "boolean",
+              "description": "仲裁前该板块分数为临时值，最终以人工仲裁final_score为准；不影响已核实P0的保留与阻断计数"
+            },
+            "retained_p0_action_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "分差争议期间仍保留的已核实P0建议ID；角色分差不自动撤销/降级这些P0"
+            },
+            "p0_auto_revoked_by_score_gap": {
+              "type": "boolean",
+              "enum": [
+                false
+              ],
+              "description": "固定false：禁止仅凭角色分差撤销P0"
+            },
+            "arbitration_result": {
+              "type": "string",
+              "enum": [
+                "pending_human",
+                "upheld",
+                "rejected",
+                "modified"
+              ],
+              "description": "人工仲裁对争议及关联P0的结论；仅rejected/modified可改变P0状态或优先级，且必须填arbitration_reason"
+            },
+            "arbitrator": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "arbitrated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "arbitration_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "board_code",
+            "owner_role",
+            "arbitration_status",
+            "score_provisional",
+            "retained_p0_action_ids",
+            "p0_auto_revoked_by_score_gap",
+            "arbitration_result"
+          ],
+          "additionalProperties": false
         }
       },
       "issues": {
@@ -271,129 +862,427 @@
         "items": {
           "type": "object",
           "properties": {
-            "board_code": {"type": "string"},
-            "sub_item": {"type": "string"},
-            "severity": {"type": "string", "enum": ["高", "中", "低"]},
-            "problem": {"type": "string"},
-            "fix": {"type": "string"},
-            "action_id": {"type": ["string", "null"]}
-          }
+            "board_code": {
+              "type": "string"
+            },
+            "sub_item": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "高",
+                "中",
+                "低"
+              ]
+            },
+            "problem": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            },
+            "action_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "board_code",
+            "sub_item",
+            "severity",
+            "problem",
+            "fix",
+            "action_id"
+          ],
+          "additionalProperties": false
         }
       },
       "action_items": {
         "type": "array",
         "description": "结构化建议单(核心，仅建议不执行)。同一问题被多角色发现只生成一条，source_roles记录全部来源。V0.5.2起priority按priority_rules硬错误规则与证据定级，并必填priority_basis。",
-        "items": {"$ref": "#/definitions/actionItem"}
+        "items": {
+          "$ref": "#/definitions/actionItem"
+        }
       },
       "confirmation_package": {
         "type": "object",
         "advisory_only": true,
         "description": "人工决策建议包，供人工确认页渲染；仅记录采纳决策，不触发任何修改或执行。硬错误(P0/P1)与优化项(P2)分层呈现。",
         "properties": {
-          "generated_at": {"type": "string"},
-          "package_type": {"type": "string", "enum": ["standard", "competitor_avoidance"], "description": "新输出恒为standard：无论链接归属都给完整决策包。competitor_avoidance仅为v0.5.0旧报告兼容保留，v0.5.1起不再因competitor自动使用"},
-          "grading_basis": {"type": "string", "description": "固定 hard_error_rules_v052"},
+          "generated_at": {
+            "type": "string"
+          },
+          "package_type": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "competitor_avoidance"
+            ],
+            "description": "新输出恒为standard：无论链接归属都给完整决策包。competitor_avoidance仅为v0.5.0旧报告兼容保留，v0.5.1起不再因competitor自动使用"
+          },
+          "grading_basis": {
+            "type": "string",
+            "description": "固定 hard_error_rules_v052"
+          },
           "layers": {
             "type": "object",
             "description": "按处理必要性分层(仅组织呈现；P0/P1/P2判定由priority_rules决定)",
             "properties": {
-              "must_fix": {"type": "array", "items": {"type": "string"}, "description": "必须处理的硬错误：P0/P1(违规红线、关键事实/成分/属性矛盾、影响准确与信任的可见缺陷、M2高影响修改)"},
-              "optimize": {"type": "array", "items": {"type": "string"}, "description": "建议优化项：P2完善/美化，不影响当前信息准确性，M2默认defer"}
-            }
+              "must_fix": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "必须处理的硬错误：P0/P1(违规红线、关键事实/成分/属性矛盾、影响准确与信任的可见缺陷、M2高影响修改)"
+              },
+              "optimize": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "建议优化项：P2完善/美化，不影响当前信息准确性，M2默认defer"
+              }
+            },
+            "required": [
+              "must_fix",
+              "optimize"
+            ],
+            "additionalProperties": false
           },
           "groups": {
             "type": "object",
             "properties": {
-              "fix_now": {"type": "array", "items": {"type": "string"}, "description": "P0/P1且低/中风险，建议优先处理；P0事实纠错优先"},
-              "test_first": {"type": "array", "items": {"type": "string"}, "description": "高风险信息修改(如标题/主图/类目/SKU结构)，建议逐条人工确认、单变量修改"},
-              "need_asset_or_offline": {"type": "array", "items": {"type": "string"}, "description": "需做图/检测/称重/凭证/跨部门协调"},
-              "defer": {"type": "array", "items": {"type": "string"}, "description": "M2下不影响信息准确性的完善项，建议暂缓"}
-            }
+              "fix_now": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "P0/P1且低/中风险，建议优先处理；P0事实纠错优先"
+              },
+              "test_first": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "高风险信息修改(如标题/主图/类目/SKU结构)，建议逐条人工确认、单变量修改"
+              },
+              "need_asset_or_offline": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "需做图/检测/称重/凭证/跨部门协调"
+              },
+              "defer": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "M2下不影响信息准确性的完善项，建议暂缓"
+              }
+            },
+            "required": [
+              "fix_now",
+              "test_first",
+              "need_asset_or_offline",
+              "defer"
+            ],
+            "additionalProperties": false
           },
-          "confirm_options": {"type": "array", "items": {"type": "string"}, "default": ["accept", "modify", "reject", "defer"]},
+          "confirm_options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "accept",
+              "modify",
+              "reject",
+              "defer"
+            ]
+          },
           "default_selection_policy": {
             "type": "object",
             "properties": {
-              "preselect_low_risk": {"type": "boolean", "default": false, "description": "仅控制确认页默认勾选，不触发任何修改/执行；本Skill不执行商品变更"},
-              "rules_version": {"type": "string"},
-              "note": {"type": "string"}
+              "preselect_low_risk": {
+                "type": "boolean",
+                "default": false,
+                "description": "仅控制确认页默认勾选，不触发任何修改/执行；本Skill不执行商品变更"
+              },
+              "rules_version": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
             }
           },
           "summary": {
             "type": "object",
             "properties": {
-              "total": {"type": "integer"},
-              "must_fix_count": {"type": "integer", "description": "P0+P1条数(硬错误/必须处理)"},
-              "optimize_count": {"type": "integer", "description": "P2条数(建议优化)"},
-              "blocking_p0_count": {"type": "integer", "description": "未被人工reject/仲裁否定的P0数；>0时grade=REJECT、M1不可上架"},
-              "by_priority": {"type": "object"},
-              "by_risk": {"type": "object"},
-              "pending_confirmation": {"type": "integer"}
-            }
+              "total": {
+                "type": "integer"
+              },
+              "must_fix_count": {
+                "type": "integer",
+                "description": "P0+P1条数(硬错误/必须处理)"
+              },
+              "optimize_count": {
+                "type": "integer",
+                "description": "P2条数(建议优化)"
+              },
+              "blocking_p0_count": {
+                "type": "integer",
+                "description": "未被人工reject/仲裁否定的P0数；>0时grade=REJECT、M1不可上架"
+              },
+              "by_priority": {
+                "type": "object"
+              },
+              "by_risk": {
+                "type": "object"
+              },
+              "pending_confirmation": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "total",
+              "must_fix_count",
+              "optimize_count",
+              "blocking_p0_count"
+            ],
+            "additionalProperties": false
           }
-        }
+        },
+        "required": [
+          "generated_at",
+          "package_type",
+          "grading_basis",
+          "layers",
+          "groups",
+          "confirm_options",
+          "summary"
+        ],
+        "additionalProperties": false
       },
       "recheck_result": {
-        "type": ["object", "null"],
+        "type": [
+          "object",
+          "null"
+        ],
         "description": "存在previous_review或manual_decisions时生成；只读信息复审：基于人工改完后重新提供的页面/表单产品信息，逐条核对建议单是否resolved，不调用写接口、不推进执行状态、不做CTR/CVR/退货率等经营指标对比。",
         "properties": {
-          "recheck_type": {"type": "string", "enum": ["M1_review_after_fix", "M2_review_after_manual_fix"]},
-          "previous_review_id": {"type": "string"},
-          "current_review_id": {"type": "string"},
-          "action_status_summary": {"type": "object"},
-          "actions": {"type": "array", "items": {"type": "object"}},
-          "score_before": {"type": "number"},
-          "score_after": {"type": ["number", "null"]},
-          "grade_before": {"type": "string"},
-          "grade_after": {"type": ["string", "null"]},
-          "m1_gate": {"type": "object", "properties": {"p0_open": {"type": "integer"}, "p1_open": {"type": "integer"}, "blocking_p0_open": {"type": "integer"}, "can_list": {"type": "boolean"}, "score_reference": {"type": ["number", "null"], "description": "分数仅参考，不再作为80分硬阈值；P0/P1清零且无红线/未解决block即满足硬门，分数过低时给软预警"}, "reason": {"type": "string"}}},
+          "recheck_type": {
+            "type": "string",
+            "enum": [
+              "M1_review_after_fix",
+              "M2_review_after_manual_fix"
+            ]
+          },
+          "previous_review_id": {
+            "type": "string"
+          },
+          "current_review_id": {
+            "type": "string"
+          },
+          "action_status_summary": {
+            "type": "object"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "score_before": {
+            "type": "number"
+          },
+          "score_after": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "grade_before": {
+            "type": "string"
+          },
+          "grade_after": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "m1_gate": {
+            "type": "object",
+            "properties": {
+              "p0_open": {
+                "type": "integer"
+              },
+              "p1_open": {
+                "type": "integer"
+              },
+              "blocking_p0_open": {
+                "type": "integer"
+              },
+              "can_list": {
+                "type": "boolean"
+              },
+              "score_reference": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "分数仅参考，不再作为80分硬阈值；P0/P1清零且无红线/未解决block即满足硬门，分数过低时给软预警"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "p0_open",
+              "p1_open",
+              "blocking_p0_open",
+              "can_list"
+            ],
+            "additionalProperties": false
+          },
           "info_check": {
             "type": "object",
             "description": "M2只读信息复核小结",
             "properties": {
-              "checked_at": {"type": "string"},
-              "data_source": {"type": "string"},
-              "summary": {"type": "string"},
-              "note": {"type": "string", "description": "仅核对页面产品信息是否改对/改全/前后一致；不评估CTR/CVR/退货率等经营结果，不输出keep/rollback效果建议"}
-            }
+              "checked_at": {
+                "type": "string"
+              },
+              "data_source": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string",
+                "description": "仅核对页面产品信息是否改对/改全/前后一致；不评估CTR/CVR/退货率等经营结果，不输出keep/rollback效果建议"
+              }
+            },
+            "required": [
+              "checked_at",
+              "data_source",
+              "summary"
+            ],
+            "additionalProperties": false
           }
-        }
+        },
+        "required": [
+          "recheck_type",
+          "actions"
+        ],
+        "additionalProperties": false
       },
       "score_breakdown": {
         "type": "object",
         "description": "可对账明细：板块加权、板块内角色加权、角色派生分、有效权重覆盖率与N/A归一化过程；V0.5.2起分数只用于排序/短板/趋势",
         "properties": {
-          "board_weighted": {"type": "array", "items": {"type": "object"}},
-          "role_derived": {"type": "array", "items": {"type": "object"}},
-          "effective_board_weight_coverage": {"type": "number"},
-          "normalization": {"type": "string"}
-        }
+          "board_weighted": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "role_derived": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "effective_board_weight_coverage": {
+            "type": "number"
+          },
+          "normalization": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "board_weighted",
+          "role_derived"
+        ],
+        "additionalProperties": false
       },
       "optimization_suggest_top": {
         "type": "array",
         "description": "前端摘要，由action_items派生，按优先级排序；先P0/P1硬错误后P2优化项；M1【上架后建设】项放末尾",
-        "items": {"type": "string"}
+        "items": {
+          "type": "string"
+        }
       },
       "forbidden_check_result": {
         "type": "object",
         "properties": {
-          "has_forbidden": {"type": "boolean"},
-          "words": {"type": "array", "items": {"type": "string"}},
-          "locations": {"type": "array", "items": {"type": "string"}}
-        }
+          "has_forbidden": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "has_forbidden",
+          "words",
+          "locations"
+        ],
+        "additionalProperties": false
       },
-      "na_items": {"type": "array", "items": {"type": "string"}, "description": "兼容旧前端的N/A字符串数组"},
+      "na_items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "兼容旧前端的N/A字符串数组"
+      },
       "na_item_details": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
-            "item_code": {"type": "string"},
-            "board_code": {"type": "string"},
-            "na_reason": {"type": "string", "enum": ["mode_na", "missing_data", "not_applicable", "unsupported_channel"]},
-            "weight_removed": {"type": "number"},
-            "build_suggestion": {"type": "string"}
-          }
+            "item_code": {
+              "type": "string"
+            },
+            "board_code": {
+              "type": "string"
+            },
+            "na_reason": {
+              "type": "string",
+              "enum": [
+                "mode_na",
+                "missing_data",
+                "not_applicable",
+                "unsupported_channel"
+              ]
+            },
+            "weight_removed": {
+              "type": "number"
+            },
+            "build_suggestion": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "item_code",
+            "board_code",
+            "na_reason"
+          ],
+          "additionalProperties": false
         }
       },
       "missing_fields": {
@@ -401,101 +1290,475 @@
         "items": {
           "type": "object",
           "properties": {
-            "field": {"type": "string"},
-            "board_code": {"type": "string"},
-            "reason": {"type": "string"},
-            "impact": {"type": "string"},
-            "suggested_source": {"type": "string"}
-          }
+            "field": {
+              "type": "string"
+            },
+            "board_code": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "suggested_source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "field",
+            "reason"
+          ],
+          "additionalProperties": false
         }
       }
-    }
+    },
+    "required": [
+      "schema_version",
+      "review_id",
+      "review_summary",
+      "advisory_disclaimer",
+      "report_file_path",
+      "grading_basis",
+      "hard_error_summary",
+      "grade",
+      "conclusion",
+      "score_total",
+      "mode",
+      "link_type",
+      "data_quality",
+      "role_scores",
+      "dimensions",
+      "blockers",
+      "disputed_boards",
+      "issues",
+      "action_items",
+      "confirmation_package",
+      "recheck_result",
+      "score_breakdown",
+      "optimization_suggest_top",
+      "forbidden_check_result",
+      "na_items",
+      "na_item_details",
+      "missing_fields"
+    ],
+    "additionalProperties": false
   },
-
   "definitions": {
     "coverage": {
       "type": "object",
       "properties": {
-        "covered": {"type": "boolean"},
-        "evidence": {"type": "string"},
-        "missing": {"type": ["string", "null"]},
-        "action_id": {"type": ["string", "null"]}
-      }
+        "covered": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "missing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "action_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "covered",
+        "evidence",
+        "missing",
+        "action_id"
+      ],
+      "additionalProperties": false
     },
     "actionItem": {
       "type": "object",
-      "required": ["action_id", "board_code", "item_code", "priority", "priority_basis", "dispute_status", "review_owner_role", "recommended_owner", "field_location", "current_value", "suggested_value", "change_type", "recommended_channel", "m2_risk", "requires_human_confirmation", "acceptance_criteria", "evidence", "status", "target_user", "source_roles"],
+      "required": [
+        "action_id",
+        "board_code",
+        "item_code",
+        "priority",
+        "priority_basis",
+        "dispute_status",
+        "review_owner_role",
+        "recommended_owner",
+        "field_location",
+        "current_value",
+        "suggested_value",
+        "change_type",
+        "recommended_channel",
+        "m2_risk",
+        "requires_human_confirmation",
+        "acceptance_criteria",
+        "evidence",
+        "status",
+        "target_user",
+        "source_roles"
+      ],
       "properties": {
-        "action_id": {"type": "string", "description": "建议单稳定ID ACT-001，用于复审与人工决策关联"},
-        "board_code": {"type": "string"},
-        "item_code": {"type": "string"},
-        "title": {"type": "string"},
-        "source_roles": {"type": "array", "items": {"type": "string", "enum": ["O", "A", "T", "D", "U1", "U2", "U3"]}, "description": "发现该问题的全部角色，多角色同源只建一条"},
-        "target_user": {"type": "array", "items": {"type": "string", "enum": ["U1", "U2", "U3"]}, "description": "该建议主要服务哪类用户"},
-        "priority": {"type": "string", "enum": ["P0", "P1", "P2"], "description": "V0.5.2起按scoring_config.priority_rules硬错误类型+证据定级(就高不就低、一票否决、证据门)，不由总分或角色分直接决定；P0必须有priority_basis.evidence_verified=true"},
+        "action_id": {
+          "type": "string",
+          "description": "建议单稳定ID ACT-001，用于复审与人工决策关联"
+        },
+        "board_code": {
+          "type": "string"
+        },
+        "item_code": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "source_roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "O",
+              "A",
+              "T",
+              "D",
+              "U1",
+              "U2",
+              "U3"
+            ]
+          },
+          "description": "发现该问题的全部角色，多角色同源只建一条"
+        },
+        "target_user": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "U1",
+              "U2",
+              "U3"
+            ]
+          },
+          "description": "该建议主要服务哪类用户"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "P0",
+            "P1",
+            "P2"
+          ],
+          "description": "V0.5.2起按scoring_config.priority_rules硬错误类型+证据定级(就高不就低、一票否决、证据门)，不由总分或角色分直接决定；P0必须有priority_basis.evidence_verified=true"
+        },
         "priority_basis": {
           "type": "object",
           "description": "V0.5.2 定级依据，新输出必填；说明命中哪条硬错误规则、是否硬错误、证据是否核实",
           "properties": {
-            "rule_id": {"type": "string", "description": "P0-RED-LINE/P0-FACT-CONFLICT/P0-CLAIM-UNSUPPORTED/P0-TRADE-INFO/P0-COMPLIANCE-QUALIFICATION/P1-INFO-GAP/P1-COMMON-FEEDBACK/P1-NONCRITICAL-INCONSISTENCY/P1-ASSET-QUALITY/P1-HIGH-IMPACT-EDIT/P2-COPY-VISUAL"},
-            "rule_name": {"type": "string"},
-            "hard_error": {"type": "boolean", "description": "是否为P0硬错误类"},
-            "evidence_verified": {"type": "boolean", "description": "P0必须true：有页面硬证据(属性/标题/详情/图OCR/快照)或明确法规命中；false的疑似项最高P1并转offline_verify"},
-            "matched_evidence_refs": {"type": "array", "items": {"type": "string"}, "description": "支撑定级的证据引用(字段名/截图/评价原文/URL)"}
-          }
+            "rule_id": {
+              "type": "string",
+              "description": "P0-RED-LINE/P0-FACT-CONFLICT/P0-CLAIM-UNSUPPORTED/P0-TRADE-INFO/P0-COMPLIANCE-QUALIFICATION/P1-INFO-GAP/P1-COMMON-FEEDBACK/P1-NONCRITICAL-INCONSISTENCY/P1-ASSET-QUALITY/P1-HIGH-IMPACT-EDIT/P2-COPY-VISUAL"
+            },
+            "rule_name": {
+              "type": "string"
+            },
+            "hard_error": {
+              "type": "boolean",
+              "description": "是否为P0硬错误类"
+            },
+            "evidence_verified": {
+              "type": "boolean",
+              "description": "P0必须true：有页面硬证据(属性/标题/详情/图OCR/快照)或明确法规命中；false的疑似项最高P1并转offline_verify"
+            },
+            "matched_evidence_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "支撑定级的证据引用(字段名/截图/评价原文/URL)"
+            }
+          },
+          "required": [
+            "rule_id",
+            "rule_name",
+            "hard_error",
+            "evidence_verified",
+            "matched_evidence_refs"
+          ],
+          "additionalProperties": false
         },
-        "dispute_status": {"type": "string", "enum": ["none", "disputed_retained", "arbitrated_upheld", "arbitrated_rejected", "arbitrated_modified"], "description": "V0.5.2 争议状态：disputed_retained=角色分差争议中但已核实P0保留、不自动降级；仅人工仲裁rejected/modified可改变"},
-        "review_owner_role": {"type": "string", "enum": ["O", "A", "T", "D", "U1", "U2", "U3"]},
-        "recommended_owner": {"type": "string", "enum": ["运营", "运营文案", "合规", "客服", "素材制作", "运营协调线下核验"], "description": "建议由哪个岗位处理；仅建议，不派单、不执行。不设采购评审角色，线下凭证由运营协调"},
+        "dispute_status": {
+          "type": "string",
+          "enum": [
+            "none",
+            "disputed_retained",
+            "arbitrated_upheld",
+            "arbitrated_rejected",
+            "arbitrated_modified"
+          ],
+          "description": "V0.5.2 争议状态：disputed_retained=角色分差争议中但已核实P0保留、不自动降级；仅人工仲裁rejected/modified可改变"
+        },
+        "review_owner_role": {
+          "type": "string",
+          "enum": [
+            "O",
+            "A",
+            "T",
+            "D",
+            "U1",
+            "U2",
+            "U3"
+          ]
+        },
+        "recommended_owner": {
+          "type": "string",
+          "enum": [
+            "运营",
+            "运营文案",
+            "合规",
+            "客服",
+            "素材制作",
+            "运营协调线下核验"
+          ],
+          "description": "建议由哪个岗位处理；仅建议，不派单、不执行。不设采购评审角色，线下凭证由运营协调"
+        },
         "field_location": {
           "type": "object",
           "properties": {
-            "surface": {"type": "string", "description": "backend_attribute/listing_title/listing_description/main_image/detail_image/sku/price/shipping/after_sales等"},
-            "path": {"type": "string"},
-            "slot": {"type": "string"},
-            "tiktok_field": {"type": ["string", "null"], "description": "建议修改位置对应的TikTok字段名，仅作人工定位参考；本Skill不调用该字段写接口"}
+            "surface": {
+              "type": "string",
+              "description": "backend_attribute/listing_title/listing_description/main_image/detail_image/sku/price/shipping/after_sales等"
+            },
+            "path": {
+              "type": "string"
+            },
+            "slot": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tiktok_field": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "建议修改位置对应的TikTok字段名，仅作人工定位参考；本Skill不调用该字段写接口"
+            }
           }
         },
-        "current_value": {"type": "string"},
-        "suggested_value": {"type": "string", "description": "可直接粘贴的建议值/成稿，不是方向描述；是否采用由人工决定"},
-        "suggested_variants": {"type": "array", "items": {"type": "object"}, "description": "建议的A/B版本，如标题两版，供人工选择"},
-        "change_type": {"type": "string", "enum": ["copy", "attribute", "image", "video", "sku", "category", "price", "shipping", "after_sales", "asset_production", "offline_verify", "other"]},
-        "recommended_channel": {"type": "string", "enum": ["tiktok_backend_manual", "asset_production", "offline_verify", "external_system", "internal_avoidance"], "description": "建议的处理方式(仅建议)：人工在TikTok后台处理/需制作素材/需线下核验/外部系统处理。internal_avoidance为v0.5.0历史值(原竞品避坑)，v0.5.1起不再按链接归属强制使用；仅当某条建议确为我方内部借鉴时可由人工选用。本Skill不提供自动同步通道"},
+        "current_value": {
+          "type": "string"
+        },
+        "suggested_value": {
+          "type": "string",
+          "description": "可直接粘贴的建议值/成稿，不是方向描述；是否采用由人工决定"
+        },
+        "suggested_variants": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "建议的A/B版本，如标题两版，供人工选择"
+        },
+        "change_type": {
+          "type": "string",
+          "enum": [
+            "copy",
+            "attribute",
+            "image",
+            "video",
+            "sku",
+            "category",
+            "price",
+            "shipping",
+            "after_sales",
+            "asset_production",
+            "offline_verify",
+            "other"
+          ]
+        },
+        "recommended_channel": {
+          "type": "string",
+          "enum": [
+            "tiktok_backend_manual",
+            "asset_production",
+            "offline_verify",
+            "external_system",
+            "internal_avoidance"
+          ],
+          "description": "建议的处理方式(仅建议)：人工在TikTok后台处理/需制作素材/需线下核验/外部系统处理。internal_avoidance为v0.5.0历史值(原竞品避坑)，v0.5.1起不再按链接归属强制使用；仅当某条建议确为我方内部借鉴时可由人工选用。本Skill不提供自动同步通道"
+        },
         "m2_risk": {
           "type": "object",
           "properties": {
-            "level": {"type": "string", "enum": ["low", "medium", "high"]},
-            "reasons": {"type": "array", "items": {"type": "string"}},
-            "platform_review_expected": {"type": "boolean", "description": "该信息修改是否可能触发平台审核，仅作合规提示"},
-            "risk_note": {"type": "string", "description": "信息修改风险与人工操作建议：高风险项建议单变量修改、留存改前值、明确审核驳回时的人工处理方式；不是Skill下发的执行/回滚指令，也不涉及CTR/CVR/退货率等经营指标观察"}
+            "level": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "platform_review_expected": {
+              "type": "boolean",
+              "description": "该信息修改是否可能触发平台审核，仅作合规提示"
+            },
+            "risk_note": {
+              "type": "string",
+              "description": "信息修改风险与人工操作建议：高风险项建议单变量修改、留存改前值、明确审核驳回时的人工处理方式；不是Skill下发的执行/回滚指令，也不涉及CTR/CVR/退货率等经营指标观察"
+            }
+          },
+          "required": [
+            "level",
+            "risk_note"
+          ],
+          "additionalProperties": false
+        },
+        "requires_human_confirmation": {
+          "type": "boolean",
+          "description": "true=必须人工确认后由人工在TikTok后台处理；本Skill自身不执行"
+        },
+        "default_decision": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "modify",
+            "reject",
+            "defer"
+          ]
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "owner": {
+                "type": "string"
+              }
+            }
           }
         },
-        "requires_human_confirmation": {"type": "boolean", "description": "true=必须人工确认后由人工在TikTok后台处理；本Skill自身不执行"},
-        "default_decision": {"type": "string", "enum": ["accept", "modify", "reject", "defer"]},
-        "depends_on": {"type": "array", "items": {"type": "object", "properties": {"type": {"type": "string"}, "description": {"type": "string"}, "owner": {"type": "string"}}}},
-        "acceptance_criteria": {"type": "array", "items": {"type": "string"}},
-        "evidence": {"type": "array", "items": {"type": "object", "properties": {"type": {"type": "string", "enum": ["screenshot", "url", "ocr", "review_quote", "field_snapshot", "image"]}, "ref": {"type": "string"}, "note": {"type": "string"}}}},
-        "status": {"type": "string", "enum": ["pending_confirmation", "accepted", "modified", "rejected", "deferred"], "description": "仅记录人工决策状态，不代表商品已被修改或执行完成；实际修改由人工在TikTok后台完成。人工reject/降级P0须在confirmation.reason写明依据"},
-        "confirmation": {"type": "object", "description": "人工决策记录(decision/edited_value/decided_by/decided_at/reason)"},
-        "idempotency_key": {"type": "string", "description": "建议单稳定标识，默认等于action_id，用于复审与人工决策关联"},
-        "created_at": {"type": "string"},
-        "updated_at": {"type": "string"}
-      }
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "screenshot",
+                  "url",
+                  "ocr",
+                  "review_quote",
+                  "field_snapshot",
+                  "image"
+                ]
+              },
+              "ref": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_confirmation",
+            "accepted",
+            "modified",
+            "rejected",
+            "deferred"
+          ],
+          "description": "仅记录人工决策状态，不代表商品已被修改或执行完成；实际修改由人工在TikTok后台完成。人工reject/降级P0须在confirmation.reason写明依据"
+        },
+        "confirmation": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "人工决策记录(decision/edited_value/decided_by/decided_at/reason)；尚未决策时为 null"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "description": "建议单稳定标识，默认等于action_id，用于复审与人工决策关联"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     }
   },
-
   "scoring_config": {
-    "score_scale": {"item": "0-10", "board": "0-10", "role": "0-100", "total": "0-100"},
-    "grade_threshold": {"PASS": 80, "WARN": 60, "REJECT": 0, "_role": "v0.5.2起仅作score_band_reference分数参考带，不再单独决定grade；grade由grade_policy硬错误规则判定。分数带与规则档不一致时以规则档为准并置grade_score_band_mismatch=true"},
+    "score_scale": {
+      "item": "0-10",
+      "board": "0-10",
+      "role": "0-100",
+      "total": "0-100"
+    },
+    "grade_threshold": {
+      "PASS": 80,
+      "WARN": 60,
+      "REJECT": 0,
+      "_role": "v0.5.2起仅作score_band_reference分数参考带，不再单独决定grade；grade由grade_policy硬错误规则判定。分数带与规则档不一致时以规则档为准并置grade_score_band_mismatch=true"
+    },
     "grade_policy": {
       "grading_basis": "hard_error_rules_v052",
       "score_role": "sorting_and_trend_only",
-      "score_usage": ["同优先级内排序", "板块短板定位", "跨版本分数趋势对比"],
-      "score_not_used_for": ["P0/P1/P2定级", "grade一票否决之外的档位决定", "M1硬放行阈值(硬门只看P0/P1清零与红线)"],
+      "score_usage": [
+        "同优先级内排序",
+        "板块短板定位",
+        "跨版本分数趋势对比"
+      ],
+      "score_not_used_for": [
+        "P0/P1/P2定级",
+        "grade一票否决之外的档位决定",
+        "M1硬放行阈值(硬门只看P0/P1清零与红线)"
+      ],
       "grade_by_hard_errors": [
-        {"grade": "REJECT", "when": "存在blocking_p0_count>0：未被人工reject/仲裁否定的P0(含hard_reject红线、block_pass关键事实矛盾、无依据绝对化/功效宣称、关键交易/履约信息错误、严重合规/侵权/资质缺失)", "m1": "can_list=false，不得进入上架准备", "m2": "页面产品信息质量/合规不达标，需人工整改；REJECT是信息结论，不等于平台下架"},
-        {"grade": "WARN", "when": "blocking_p0_count=0，但存在P1(重要信息缺失/不准确、共性体验问题、需素材或线下核验、M2高影响修改)", "m1": "P1未清零(无人工waived)时can_list=false", "m2": "建议按风险与优先级整改，顺序由人工决定"},
-        {"grade": "PASS", "when": "P0=0且P1=0(仅P2优化项或无建议)，且无未解决hard_reject/block_pass", "m1": "满足P0/P1清零硬门可进入上架准备；若score_total<60(分数带REJECT)则置grade_score_band_mismatch=true并给软预警，conclusion可降为继续优化后再评，最终由人工终审", "m2": "无阻断性产品信息问题"}
+        {
+          "grade": "REJECT",
+          "when": "存在blocking_p0_count>0：未被人工reject/仲裁否定的P0(含hard_reject红线、block_pass关键事实矛盾、无依据绝对化/功效宣称、关键交易/履约信息错误、严重合规/侵权/资质缺失)",
+          "m1": "can_list=false，不得进入上架准备",
+          "m2": "页面产品信息质量/合规不达标，需人工整改；REJECT是信息结论，不等于平台下架"
+        },
+        {
+          "grade": "WARN",
+          "when": "blocking_p0_count=0，但存在P1(重要信息缺失/不准确、共性体验问题、需素材或线下核验、M2高影响修改)",
+          "m1": "P1未清零(无人工waived)时can_list=false",
+          "m2": "建议按风险与优先级整改，顺序由人工决定"
+        },
+        {
+          "grade": "PASS",
+          "when": "P0=0且P1=0(仅P2优化项或无建议)，且无未解决hard_reject/block_pass",
+          "m1": "满足P0/P1清零硬门可进入上架准备；若score_total<60(分数带REJECT)则置grade_score_band_mismatch=true并给软预警，conclusion可降为继续优化后再评，最终由人工终审",
+          "m2": "无阻断性产品信息问题"
+        }
       ],
       "m1_score_soft_warning": "P0/P1清零后若score_total<60，不自动阻断，但必须在conclusion与摘要提示『硬错误已清零，加权质量分仍偏低，建议处理P2与板块短板后再上架』，由人工决定是否放行",
       "priority_and_score_separation": "priority由priority_rules的硬错误类型+证据决定，与总分脱钩：高分不得抵消P0/红线(高分但有关键矛盾仍REJECT)；低分也不得把证据不足的疑似问题自动升为P0(证据门)。",
@@ -503,31 +1766,177 @@
       "counting": "p0/p1/p2_count按action_items建议态统计(含争议保留、尚未人工决策的P0)；blocking_p0_count=status≠rejected且未被人工仲裁否定的P0；被人工reject的P0保留在action_items与审计中但不计入blocking。"
     },
     "hard_block": "forbidden_check_result.has_forbidden=true 或T判定hard_reject严重违规时无条件REJECT，不受分数影响，不得降级WARN；仅为评审结论，不代表Skill采取处置动作",
-    "role_codes": ["O", "A", "T", "D", "U1", "U2", "U3"],
-    "role_group": {"U": "U=(U1+U2+U3)/3", "role_scores_output": ["O", "A", "T", "D", "U1", "U2", "U3", "U"]},
+    "role_codes": [
+      "O",
+      "A",
+      "T",
+      "D",
+      "U1",
+      "U2",
+      "U3"
+    ],
+    "role_group": {
+      "U": "U=(U1+U2+U3)/3",
+      "role_scores_output": [
+        "O",
+        "A",
+        "T",
+        "D",
+        "U1",
+        "U2",
+        "U3",
+        "U"
+      ]
+    },
     "legacy_role_weights_note": "v0.3的O25/A15/T20/D15/U25全局权重在v0.4+不再用于合成总分，仅作角色说明与缺省；总分由板块权重×板块内角色权重派生，保证可对账。",
     "board_weights": {
-      "B1": {"name": "主图", "weight": 16},
-      "B2": {"name": "详情图", "weight": 10},
-      "B3": {"name": "标题", "weight": 14},
-      "B4": {"name": "价格与优惠", "weight": 10},
-      "B5": {"name": "卖点/详情文案", "weight": 12},
-      "B6": {"name": "SKU/规格", "weight": 9},
-      "B7": {"name": "信任信息", "weight": 11},
-      "B8": {"name": "商品信息一致性", "weight": 10},
-      "B9": {"name": "履约与售后", "weight": 8}
+      "B1": {
+        "name": "主图",
+        "weight": 16
+      },
+      "B2": {
+        "name": "详情图",
+        "weight": 10
+      },
+      "B3": {
+        "name": "标题",
+        "weight": 14
+      },
+      "B4": {
+        "name": "价格与优惠",
+        "weight": 10
+      },
+      "B5": {
+        "name": "卖点/详情文案",
+        "weight": 12
+      },
+      "B6": {
+        "name": "SKU/规格",
+        "weight": 9
+      },
+      "B7": {
+        "name": "信任信息",
+        "weight": 11
+      },
+      "B8": {
+        "name": "商品信息一致性",
+        "weight": 10
+      },
+      "B9": {
+        "name": "履约与售后",
+        "weight": 8
+      }
     },
     "board_weights_total": 100,
     "board_role_weights": {
-      "B1": {"owner": "O", "weights": {"O": 30, "A": 10, "T": 20, "D": 12, "U1": 14, "U2": 8, "U3": 6}},
-      "B2": {"owner": "O", "weights": {"O": 22, "A": 18, "T": 12, "D": 8, "U1": 8, "U2": 16, "U3": 16}},
-      "B3": {"owner": "O", "weights": {"O": 36, "A": 12, "T": 22, "D": 8, "U1": 8, "U2": 9, "U3": 5}},
-      "B4": {"owner": "O", "weights": {"O": 36, "A": 4, "T": 12, "D": 4, "U1": 14, "U2": 20, "U3": 10}},
-      "B5": {"owner": "A", "weights": {"O": 10, "A": 30, "T": 22, "D": 12, "U1": 8, "U2": 11, "U3": 7}},
-      "B6": {"owner": "O", "weights": {"O": 35, "A": 15, "T": 5, "D": 8, "U1": 6, "U2": 17, "U3": 14}},
-      "B7": {"owner": "U3", "weights": {"O": 5, "A": 12, "T": 24, "D": 3, "U1": 8, "U2": 20, "U3": 28}},
-      "B8": {"owner": "A", "weights": {"O": 18, "A": 34, "T": 14, "D": 4, "U1": 4, "U2": 14, "U3": 12}},
-      "B9": {"owner": "U3", "weights": {"O": 28, "A": 4, "T": 14, "D": 2, "U1": 4, "U2": 14, "U3": 34}}
+      "B1": {
+        "owner": "O",
+        "weights": {
+          "O": 30,
+          "A": 10,
+          "T": 20,
+          "D": 12,
+          "U1": 14,
+          "U2": 8,
+          "U3": 6
+        }
+      },
+      "B2": {
+        "owner": "O",
+        "weights": {
+          "O": 22,
+          "A": 18,
+          "T": 12,
+          "D": 8,
+          "U1": 8,
+          "U2": 16,
+          "U3": 16
+        }
+      },
+      "B3": {
+        "owner": "O",
+        "weights": {
+          "O": 36,
+          "A": 12,
+          "T": 22,
+          "D": 8,
+          "U1": 8,
+          "U2": 9,
+          "U3": 5
+        }
+      },
+      "B4": {
+        "owner": "O",
+        "weights": {
+          "O": 36,
+          "A": 4,
+          "T": 12,
+          "D": 4,
+          "U1": 14,
+          "U2": 20,
+          "U3": 10
+        }
+      },
+      "B5": {
+        "owner": "A",
+        "weights": {
+          "O": 10,
+          "A": 30,
+          "T": 22,
+          "D": 12,
+          "U1": 8,
+          "U2": 11,
+          "U3": 7
+        }
+      },
+      "B6": {
+        "owner": "O",
+        "weights": {
+          "O": 35,
+          "A": 15,
+          "T": 5,
+          "D": 8,
+          "U1": 6,
+          "U2": 17,
+          "U3": 14
+        }
+      },
+      "B7": {
+        "owner": "U3",
+        "weights": {
+          "O": 5,
+          "A": 12,
+          "T": 24,
+          "D": 3,
+          "U1": 8,
+          "U2": 20,
+          "U3": 28
+        }
+      },
+      "B8": {
+        "owner": "A",
+        "weights": {
+          "O": 18,
+          "A": 34,
+          "T": 14,
+          "D": 4,
+          "U1": 4,
+          "U2": 14,
+          "U3": 12
+        }
+      },
+      "B9": {
+        "owner": "U3",
+        "weights": {
+          "O": 28,
+          "A": 4,
+          "T": 14,
+          "D": 2,
+          "U1": 4,
+          "U2": 14,
+          "U3": 34
+        }
+      }
     },
     "board_role_weights_total_check": "每个板块7个角色权重合计必须=100；U1/U2/U3在全部9板块均>0，差异只在权重与检查锚点",
     "board_score_formula": "s_b = Σ_r (w_{b,r} × score_{b,r}) / Σ_r w_{b,r}，r∈{O,A,T,D,U1,U2,U3}；角色在该板块子项全N/A时其权重置0并归一化",
@@ -537,18 +1946,78 @@
     "scope_boundary": "本Skill只评审商品页面产品信息(含页面展示的评价/QA/买家秀/评分/销量等用户反馈文本与社会证明)；不接收、不计算CTR/CVR/曝光/转化率/实际退货率/退款率等后台经营结果指标，不做销量/转化/退货归因，不做改后指标观察与效果回滚建议。定性风险提示(如信息缺失可能导致买错)可以保留，但不得引用或预测具体经营指标。店铺前台动态服务绩效比率(响应率/客服回复率、准时发货率/发货率、聊天满意度、店铺好评率/好评百分比、纠纷率、迟发率、退款率/退货率等)同样不属产品信息评审对象：不进入B9/B7评分、不生成action_items或改进建议、不作为P0/P1/P2与grade依据，仅在与保修/退货/运费/时效等静态政策直接相关时作为该静态政策action的背景证据客观引用，且不替代静态政策本身的完整性/一致性判断；店铺名称、主体、官方店标识、所在地、粉丝数、店铺星级、评价数、页面已售量仍属页面身份与社会证明，按B7-5/B7-1客观记录，不做服务绩效或经营归因。",
     "shop_service_metrics_boundary": {
       "rule_version": "v0.5.3",
-      "applies_to_boards": ["B9", "B7"],
+      "applies_to_boards": [
+        "B9",
+        "B7"
+      ],
       "exclude_from_scoring": true,
       "excluded_dynamic_metrics": [
-        {"key": "shop_response_rate", "aliases_cn": ["店铺响应率", "客服回复率", "客服响应率"]},
-        {"key": "ship_on_time_rate", "aliases_cn": ["准时发货率", "发货率", "揽收及时率"]},
-        {"key": "chat_satisfaction", "aliases_cn": ["聊天满意度", "IM满意度", "客服满意度评分"]},
-        {"key": "shop_positive_review_rate", "aliases_cn": ["店铺好评率", "好评百分比", "positive rate"]},
-        {"key": "dispute_rate", "aliases_cn": ["纠纷率", "纠纷介入率", "平台介入率"]},
-        {"key": "late_shipment_rate", "aliases_cn": ["迟发率", "延迟发货率"]},
-        {"key": "order_defect_rate", "aliases_cn": ["品退率", "订单缺陷率"]},
-        {"key": "refund_rate", "aliases_cn": ["退款率"]},
-        {"key": "return_rate", "aliases_cn": ["退货率(后台经营指标，另见scope_boundary)"]}
+        {
+          "key": "shop_response_rate",
+          "aliases_cn": [
+            "店铺响应率",
+            "客服回复率",
+            "客服响应率"
+          ]
+        },
+        {
+          "key": "ship_on_time_rate",
+          "aliases_cn": [
+            "准时发货率",
+            "发货率",
+            "揽收及时率"
+          ]
+        },
+        {
+          "key": "chat_satisfaction",
+          "aliases_cn": [
+            "聊天满意度",
+            "IM满意度",
+            "客服满意度评分"
+          ]
+        },
+        {
+          "key": "shop_positive_review_rate",
+          "aliases_cn": [
+            "店铺好评率",
+            "好评百分比",
+            "positive rate"
+          ]
+        },
+        {
+          "key": "dispute_rate",
+          "aliases_cn": [
+            "纠纷率",
+            "纠纷介入率",
+            "平台介入率"
+          ]
+        },
+        {
+          "key": "late_shipment_rate",
+          "aliases_cn": [
+            "迟发率",
+            "延迟发货率"
+          ]
+        },
+        {
+          "key": "order_defect_rate",
+          "aliases_cn": [
+            "品退率",
+            "订单缺陷率"
+          ]
+        },
+        {
+          "key": "refund_rate",
+          "aliases_cn": [
+            "退款率"
+          ]
+        },
+        {
+          "key": "return_rate",
+          "aliases_cn": [
+            "退货率(后台经营指标，另见scope_boundary)"
+          ]
+        }
       ],
       "do_not": [
         "不进入B9(履约与售后)任何子项与B7-5(店铺信息)的评分，不影响板块分/总分/角色分",
@@ -586,16 +2055,67 @@
       "note": "优先级由规则+证据决定，与score_total脱钩；就高不就低、一票否决、同源合并取最高；每条填priority_basis。"
     },
     "priority_rules": {
-      "principle": ["就高不就低：一条问题命中多档取最高", "一票否决：红线/关键事实矛盾/严重合规即P0，不受总分影响", "证据门：P0必须有页面硬证据或明确法规命中，疑似无证据最高P1并offline_verify", "同源合并：多角色发现同一根因只建一条，取最高优先级并保留source_roles", "条数影响整体处置：blocking_p0_count决定REJECT与M1硬门，P1数量影响WARN与整改排序，总分仅同档排序"],
+      "principle": [
+        "就高不就低：一条问题命中多档取最高",
+        "一票否决：红线/关键事实矛盾/严重合规即P0，不受总分影响",
+        "证据门：P0必须有页面硬证据或明确法规命中，疑似无证据最高P1并offline_verify",
+        "同源合并：多角色发现同一根因只建一条，取最高优先级并保留source_roles",
+        "条数影响整体处置：blocking_p0_count决定REJECT与M1硬门，P1数量影响WARN与整改排序，总分仅同档排序"
+      ],
       "P0": {
         "hard_error": true,
         "label": "阻断/必须立即纠正",
         "rule_ids": [
-          {"id": "P0-RED-LINE", "when": "T命中forbidden_words或有证据的严重违规：医疗/治疗/根治功效、违禁品、严重侵权/盗图、平台禁售、严重诱导站外等", "examples": ["100%瘦身/根治/治疗", "侵权品牌词或盗用图片", "违禁品/医疗宣称"]},
-          {"id": "P0-FACT-CONFLICT", "when": "页面内(标题↔属性↔详情↔主图/详情图OCR↔AI简介/FAQ↔SKU)或与SPU基准的关键规格事实自相矛盾，且有硬证据，直接影响购买决策", "examples": ["领型One Shoulder vs 标题/实物Off-Shoulder", "衣长Crop vs Full length", "版型Regular vs Slim Fit", "图案Solid vs 波点/豹纹SKU", "面料类型Elastane vs 成分73%Nylon/27%Spandex、AI FAQ残留旧75/25", "核心SKU版本(胸垫/厚度)在标题属性与SKU选择/详情间冲突"]},
-          {"id": "P0-CLAIM-UNSUPPORTED", "when": "无凭证的绝对化/性能/功效宣称，可能误导购买或构成违规；有检测/成分依据的降级为P1补证", "examples": ["No see through(不透)", "can be worn without a bra(可不用内衣)", "moisture wicking(吸湿排汗)等需检测依据而页面无支撑", "100%/永久/最等绝对化用语"]},
-          {"id": "P0-TRADE-INFO", "when": "关键交易/履约信息错误或缺失，会导致错发、价格/运费损失或履约纠纷", "examples": ["价格/折扣/券错误或虚标", "尺码表缺失或明显错误致错码", "运费/时效/退换政策矛盾或缺失", "SKU规格/库存/版本关键错误"]},
-          {"id": "P0-COMPLIANCE-QUALIFICATION", "when": "缺少法定资质、成分标签、安全警示或类目准入材料(按站点规则)", "examples": ["纺织成分/洗护标签缺失", "贴身衣物或儿童用品安全警示缺失", "需资质类目无资质"]}
+          {
+            "id": "P0-RED-LINE",
+            "when": "T命中forbidden_words或有证据的严重违规：医疗/治疗/根治功效、违禁品、严重侵权/盗图、平台禁售、严重诱导站外等",
+            "examples": [
+              "100%瘦身/根治/治疗",
+              "侵权品牌词或盗用图片",
+              "违禁品/医疗宣称"
+            ]
+          },
+          {
+            "id": "P0-FACT-CONFLICT",
+            "when": "页面内(标题↔属性↔详情↔主图/详情图OCR↔AI简介/FAQ↔SKU)或与SPU基准的关键规格事实自相矛盾，且有硬证据，直接影响购买决策",
+            "examples": [
+              "领型One Shoulder vs 标题/实物Off-Shoulder",
+              "衣长Crop vs Full length",
+              "版型Regular vs Slim Fit",
+              "图案Solid vs 波点/豹纹SKU",
+              "面料类型Elastane vs 成分73%Nylon/27%Spandex、AI FAQ残留旧75/25",
+              "核心SKU版本(胸垫/厚度)在标题属性与SKU选择/详情间冲突"
+            ]
+          },
+          {
+            "id": "P0-CLAIM-UNSUPPORTED",
+            "when": "无凭证的绝对化/性能/功效宣称，可能误导购买或构成违规；有检测/成分依据的降级为P1补证",
+            "examples": [
+              "No see through(不透)",
+              "can be worn without a bra(可不用内衣)",
+              "moisture wicking(吸湿排汗)等需检测依据而页面无支撑",
+              "100%/永久/最等绝对化用语"
+            ]
+          },
+          {
+            "id": "P0-TRADE-INFO",
+            "when": "关键交易/履约信息错误或缺失，会导致错发、价格/运费损失或履约纠纷",
+            "examples": [
+              "价格/折扣/券错误或虚标",
+              "尺码表缺失或明显错误致错码",
+              "运费/时效/退换政策矛盾或缺失",
+              "SKU规格/库存/版本关键错误"
+            ]
+          },
+          {
+            "id": "P0-COMPLIANCE-QUALIFICATION",
+            "when": "缺少法定资质、成分标签、安全警示或类目准入材料(按站点规则)",
+            "examples": [
+              "纺织成分/洗护标签缺失",
+              "贴身衣物或儿童用品安全警示缺失",
+              "需资质类目无资质"
+            ]
+          }
         ],
         "effect": "grade=REJECT(除非人工reject/仲裁否定)；M1 can_list=false；M2默认fix_now；与score_total无关，高分不得抵消"
       },
@@ -603,11 +2123,43 @@
         "hard_error": false,
         "label": "应改：影响信息准确性、信任、转化理解或带来退货/客服风险",
         "rule_ids": [
-          {"id": "P1-INFO-GAP", "when": "重要但非错误的信息缺失：胸垫/厚薄/透度/尺码建议/面料手感/洗护/模特身材参数/发货时效等未说明", "examples": ["5个With Pads胸垫SKU存在但详情未说明差异(若同时与无胸垫宣称冲突则升P0-FACT-CONFLICT/CLAIM)"]},
-          {"id": "P1-COMMON-FEEDBACK", "when": "评价/QA/买家秀集中暴露的共性问题未在详情/FAQ回应(仅作页面反馈证据，不做退货率统计)", "examples": ["差评反馈粉色透、需配nipple covers", "疑似二手/品控疑虑未回应"]},
-          {"id": "P1-NONCRITICAL-INCONSISTENCY", "when": "非核心信息不一致、歧义、句子截断、旧文案残留但不直接改变核心规格或不构成虚假", "examples": ["尺码句被截断Please Refer To The Size Chart To Choos", "系列名H1与浏览器title/AI简介不一致(非核心规格)"]},
-          {"id": "P1-ASSET-QUALITY", "when": "主图/详情/视频信息不足、首图过度信息图化、缺关键角度/细节/尺码图", "examples": ["首图为信息图而非实物、缺背面/面料特写"]},
-          {"id": "P1-HIGH-IMPACT-EDIT", "when": "M2高影响信息修改(标题/主图/类目/SKU结构/价格/运费)需谨慎逐条确认，按m2_risk分级", "examples": ["改标题/主图/类目/SKU结构"]}
+          {
+            "id": "P1-INFO-GAP",
+            "when": "重要但非错误的信息缺失：胸垫/厚薄/透度/尺码建议/面料手感/洗护/模特身材参数/发货时效等未说明",
+            "examples": [
+              "5个With Pads胸垫SKU存在但详情未说明差异(若同时与无胸垫宣称冲突则升P0-FACT-CONFLICT/CLAIM)"
+            ]
+          },
+          {
+            "id": "P1-COMMON-FEEDBACK",
+            "when": "评价/QA/买家秀集中暴露的共性问题未在详情/FAQ回应(仅作页面反馈证据，不做退货率统计)",
+            "examples": [
+              "差评反馈粉色透、需配nipple covers",
+              "疑似二手/品控疑虑未回应"
+            ]
+          },
+          {
+            "id": "P1-NONCRITICAL-INCONSISTENCY",
+            "when": "非核心信息不一致、歧义、句子截断、旧文案残留但不直接改变核心规格或不构成虚假",
+            "examples": [
+              "尺码句被截断Please Refer To The Size Chart To Choos",
+              "系列名H1与浏览器title/AI简介不一致(非核心规格)"
+            ]
+          },
+          {
+            "id": "P1-ASSET-QUALITY",
+            "when": "主图/详情/视频信息不足、首图过度信息图化、缺关键角度/细节/尺码图",
+            "examples": [
+              "首图为信息图而非实物、缺背面/面料特写"
+            ]
+          },
+          {
+            "id": "P1-HIGH-IMPACT-EDIT",
+            "when": "M2高影响信息修改(标题/主图/类目/SKU结构/价格/运费)需谨慎逐条确认，按m2_risk分级",
+            "examples": [
+              "改标题/主图/类目/SKU结构"
+            ]
+          }
         ],
         "effect": "M1 P1未清零(无人工waived)can_list=false；M2建议整改并按m2_risk安排顺序与人工确认"
       },
@@ -615,7 +2167,15 @@
         "hard_error": false,
         "label": "优化/完善：不影响当前信息准确性",
         "rule_ids": [
-          {"id": "P2-COPY-VISUAL", "when": "文案润色、排版、视觉美观、关键词/SEO、非关键模块丰富度、措辞统一、图片排序优化", "examples": ["卖点排序与可读性", "详情模块视觉节奏", "关键词覆盖"]}
+          {
+            "id": "P2-COPY-VISUAL",
+            "when": "文案润色、排版、视觉美观、关键词/SEO、非关键模块丰富度、措辞统一、图片排序优化",
+            "examples": [
+              "卖点排序与可读性",
+              "详情模块视觉节奏",
+              "关键词覆盖"
+            ]
+          }
         ],
         "effect": "M2默认defer；M1可在硬错误清零后处理"
       },
@@ -628,23 +2188,34 @@
       "high": "主图/视频、标题、类目、价格、SKU结构、库存、优惠券、运费模板等信息修改可能影响在售链接或触发审核；建议逐条人工确认、单变量修改并留存改前值；是否修改/改回由人工决定，本Skill不执行、不做指标观察",
       "risk_note": "建议在m2_risk.risk_note写明单变量、改前值留存与审核驳回时的人工处理方式；均为建议而非执行指令；不使用CTR/CVR/退货率等经营指标"
     },
-    "decision_states": ["pending_confirmation", "accepted", "modified", "rejected", "deferred"],
+    "decision_states": [
+      "pending_confirmation",
+      "accepted",
+      "modified",
+      "rejected",
+      "deferred"
+    ],
     "decision_states_note": "仅记录人工对建议单的决策，不代表商品已修改；queued/executing/succeeded/verified/closed等执行态不属于本Skill，本Skill不输出、不推进",
-    "recommended_channels": ["tiktok_backend_manual", "asset_production", "offline_verify", "external_system", "internal_avoidance"],
+    "recommended_channels": [
+      "tiktok_backend_manual",
+      "asset_production",
+      "offline_verify",
+      "external_system",
+      "internal_avoidance"
+    ],
     "recommended_channels_note": "recommended_channel仅表示建议由谁/在哪处理；internal_avoidance为v0.5.0竞品避坑历史值，v0.5.1起不按链接归属强制使用；本Skill不提供自动同步/执行通道",
     "m1_recheck_gate": "存在previous_review时输出recheck_result；硬门=P0未清零或P1未清零(除非人工waived并记录原因)或存在未解决hard_reject/block_pass，则m1_gate.can_list=false，conclusion不得为可进入上架准备。V0.5.2起score_total≥80不再是硬阈值，分数仅记录为score_reference；P0/P1清零后若score_total<60给软预警(建议继续优化P2/短板)，由人工终审。复审为只读信息核对，不执行修改",
     "m2_info_recheck": "人工改完并重新提供页面产品信息后做只读核对：逐条判定resolved/still_open/regressed/waived；不做CTR/CVR/退货率等指标前后对比，不输出keep/rollback效果结论；M2分数仅用于同档排序，不触发任何执行；缺数据时标missing_data，不得编造",
     "user_coverage_rule": "每个板块必须输出U1/U2/U3的covered/evidence/missing；covered=false生成对应action并填target_user；评价/QA/买家秀等真实用户反馈文本可用于校准simulated_user评分(real_feedback)，但仅作产品信息充分性证据，不做经营指标分析",
     "presentation_layers": "confirmation_package.layers把P0/P1归入must_fix、P2归入optimize，仅用于呈现分层，不改变priority_rules定级与评分；报告摘要与对话回复先列must_fix硬错误，再列optimize优化项，并固定附advisory_disclaimer(REJECT≠平台下架、本Skill不执行修改)"
   },
-
   "runtime_config": {
     "temperature": 0.1,
     "max_tokens": 16000,
     "response_format": "json_object",
     "enable_m1_discount_check": false,
     "b_section_title": "商品信息一致性",
-    "default_mode": "M1",
+    "default_mode": "M2",
     "default_site": "US",
     "simulation_label_required": true,
     "no_platform_api_call": true,
@@ -659,8 +2230,16 @@
     "execution_performed_by": "human_in_tiktok_backend",
     "grading_basis": "hard_error_rules_v052",
     "rules_version": "v0.5.3",
-    "score_usage": ["within_priority_ranking", "board_weakness", "cross_version_trend"],
-    "score_not_used_for": ["priority_assignment", "grade_veto_except_redline", "m1_hard_gate"],
+    "score_usage": [
+      "within_priority_ranking",
+      "board_weakness",
+      "cross_version_trend"
+    ],
+    "score_not_used_for": [
+      "priority_assignment",
+      "grade_veto_except_redline",
+      "m1_hard_gate"
+    ],
     "disputed_does_not_revoke_verified_p0": true,
     "priority_evidence_gate": true,
     "full_report_delivery": "file",
@@ -668,6 +2247,37 @@
     "report_file_name_pattern": "{review_id}.json",
     "chat_delivery": "summary_only",
     "summary_max_chars": 2500,
-    "summary_fields": ["grade", "score_total", "score_band_reference", "grade_score_band_mismatch", "conclusion", "advisory_disclaimer", "hard_error_summary", "blockers", "must_fix_actions(P0/P1)", "top_optimize(P2)", "report_file_path"]
-  }
+    "summary_fields": [
+      "grade",
+      "score_total",
+      "score_band_reference",
+      "grade_score_band_mismatch",
+      "conclusion",
+      "advisory_disclaimer",
+      "hard_error_summary",
+      "blockers",
+      "must_fix_actions(P0/P1)",
+      "top_optimize(P2)",
+      "report_file_path"
+    ],
+    "mode_resolution": "上游/调用方传入的 review_mode 优先（如 tiktok-listing-capture 的 skill_input.json）；仅提供线上 PDP 链接且未说明模式时按 M2；明确为预上架草稿/上架表单时按 M1；无法判断时先询问用户一次，不得默认 M1 把评价/优惠/运费判为 mode_na。",
+    "embedded_capture": {
+      "enabled": true,
+      "vendor_of": "tiktok-listing-capture",
+      "module_dir": "scripts/capture",
+      "vendor_manifest": "scripts/capture/VENDOR.json",
+      "entry": "scripts/capture/pipeline.py",
+      "supported_modes": [
+        "M2"
+      ],
+      "trigger": "only_when_url_only_and_no_evidence_package",
+      "read_only": true,
+      "requires_human_verification_once": true,
+      "input_validator": "scripts/validate_input.py",
+      "workflow_reference": "references/m2_capture_workflow.md",
+      "boundary": "取证阶段仅只读导航/滚动/展开只读控件/截图/下载图片，使用独立 profile；评审阶段不联网、不写操作；OCR 回填后禁止重跑 build_skill_input.py/pipeline.py"
+    },
+    "engineering_revision": "deterministic-validation-schema-hardening+embedded-m2-capture-20261231"
+  },
+  "engineering_revision": "deterministic-validation-schema-hardening+embedded-m2-capture-20261231"
 }

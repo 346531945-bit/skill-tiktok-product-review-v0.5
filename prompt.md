@@ -47,7 +47,7 @@
 
 ### 2.1 模式
 
-| | M1 上架前预评审（默认） | M2 已上架诊断 |
+| | M1 上架前预评审（预上架草稿/上架表单） | M2 已上架诊断（线上 PDP 链接默认） |
 |---|---|---|
 | 目标 | 打磨稳定、减少上架后修改 | 谨慎优化、只改明确的信息错误/缺失/不一致 |
 | 依据 | SPU 基准 + 拟上架表单 + 素材 | 线上页面信息 + 评价/QA/买家秀文本 + 页面展示的评分/销量等 |
@@ -56,11 +56,13 @@
 | 复审 | 改完只读复审，P0/P1 清零 | 人工改完并重新提供页面数据后做信息核对（不做指标观察） |
 
 > M1/M2 都只评审产品信息；区别在数据是否存在（上架前客观没有评价/优惠/运费）与缺失口径，而不是经营指标。
+>
+> **模式判定顺序（工程加固）**：① 上游证据包或调用方已给出 `review_mode`（如 `tiktok-listing-capture` 的 `skill_input.json`）→ 原样使用，不自行改写；② 仅给出线上商品链接（`shop.tiktok.com/.../pdp/...`）且未说明模式 → 按 **M2**；③ 明确为预上架草稿、上架表单或上架前打磨 → 按 **M1**；④ 仍无法判断 → 先询问用户一次，仍无法确认时按 M2 并在摘要注明假设。**不得默认 M1**，否则会把线上链接的评价/优惠/运费误判为 `mode_na`。
 
 ### 2.2 数据来源与降级（data_source）
 
 - `structured`：上架表单/结构化数据，正常评审。
-- `page_audit`：**只有 URL**。Skill 自身不抓取平台接口；由 Agent/浏览器或采集能力抓取后，把结果填入 `listing_data/media_list`，并把 `data_source=page_audit`。
+- `page_audit`：**只有 URL**。已有证据包（上游 `tiktok-listing-capture` 或本 Skill 内嵌 `scripts/capture/` 历史产出）时直接取用；无证据包时先调用内嵌只读取证模块（vendor 自 `tiktok-listing-capture`）生成 `evidence/` 与 `skill_input.json`：`scripts/capture/pipeline.py attach "<url>" --mode M2 --root "<workspace>"` → `scripts/capture/make_ocr_sheets.py` 视觉判读回填 `media_list[].ocr_text`（回填后禁止重跑 `pipeline.py`/`build_skill_input.py`）→ `scripts/validate_input.py` 校验通过后进入评审；等效地把结果填入 `listing_data/media_list` 并置 `data_source=page_audit`。评审阶段不抓取、不联网；无浏览器/网络时改由外部采集能力提供证据包，不得基于 PoW 挑战页评审。
   - 无 SPU 基准时，`B8-1/B8-2/B8-4` 等"↔SPU"子项标 `missing_data`（na_reason=missing_data），**不阻塞**，B8 降级为"页面内一致性"（标题↔属性↔详情↔图片↔AI 摘要是否互相矛盾）。
   - 页面未展示的字段标【缺少该字段，无法核验】，不得编造。
 - `mixed`：部分结构化数据 + 部分线上抓取，按实际来源分别标注。
@@ -373,6 +375,8 @@ pending_confirmation
 ## 十三、输出强制要求
 
 1. 严格按 `skill.json` 的 `output_schema` 输出单个 JSON 对象（`response_format=json_object`），禁止 JSON 外自由文本作为正式报告；**完整 JSON 由执行 Agent 写入 `reviews/{review_id}.json`（`full_report_delivery=file`，`report_file_path` 回传路径），对话只回摘要（`chat_delivery=summary_only`，默认≤2500 字）**，避免超长截断。摘要顺序：grade/总分/分数参考带与是否不一致 → 结论 → `advisory_disclaimer` → `hard_error_summary` 与 blockers、P0/P1 硬错误（含定位、规则号与建议值）→ Top P2 优化 → 报告文件路径。
+   - **评审前输入校验**：执行 `python "<skill>/scripts/validate_input.py" "<evidence_dir>/skill_input.json" --evidence-dir "<evidence_dir>"`（返回码 0 才进入评审；M2 仅 URL 时先完成内嵌取证与 OCR 回填）。
+   - **交付前确定性校验**：写盘后执行 `python "<skill>/scripts/validate_report.py" "reviews/{review_id}.json"`（返回码 0 才可交付；失败按 `[ERROR]` 修复后重出）；分数有疑义时用 `python "<skill>/scripts/score_calc.py" "reviews/{review_id}.json"` 复算板块分/总分/角色分；禁止交付未通过校验的 JSON。
 2. `dimensions` 必须含 B1–B9 九条；每条含 `owner_role`、`role_board_reviews`（7 角色）、`user_coverage`（U1/U2/U3）、`items`。
 3. `role_scores` 固定 8 条 O/A/T/D/U1/U2/U3/U。
 4. `action_items` 每条字段齐全（含 `priority_basis`、`dispute_status`）；`issues` 每条回填 `action_id`；`optimization_suggest_top` 由 action_items 派生、按优先级排序（先 P0/P1 后 P2），第一条是"不改就上不了/退货风险最高"的硬伤；M1【上架后建设】项放末尾。
@@ -393,7 +397,7 @@ pending_confirmation
 
 ## 十四、边界约束
 
-1. 不调用 TikTok Shop 实时接口、不抓取平台（抓取由 Agent/采集能力完成）；仅基于传入数据比对。
+1. 只读两阶段：**取证阶段**由内嵌只读模块 `scripts/capture/`（vendor 自 `tiktok-listing-capture`，独立 profile，仅导航/滚动/展开只读控件/截图/下载图片）或外部采集能力执行；**评审阶段**仅基于传入数据与证据包比对，不调用 TikTok Shop 实时接口、不联网。两阶段均不做任何写操作与商品修改（见第 2 条）。
 2. **不做任何写操作**：不修改商品、价格、库存、SKU、图片、优惠券、运费，不执行灰度/回滚/派单；实际变更由人工在 TikTok 后台完成。
 3. 不校验库存周转、财务利润、物流时效真实达成；B4-3 仅判"拟售价低于成本"类硬伤，不算毛利；不分析 CTR/CVR/退货率等经营结果。店铺响应率/发货率/聊天满意度/店铺好评率等**动态服务绩效比率**同样不评分、不建建议（B9 只评时效/退换保修/客服入口与响应承诺/运费等静态政策，例外见第四节与第十三节第 16 条）。
 4. 不编造违规证据；违规词以 `category_info.forbidden_words` 与站点规则包为准；无硬证据的疑似问题走 `offline_verify`，不升 P0。

@@ -1,7 +1,7 @@
 # Case 04 · M2 已上架信息诊断样例（美区 YEOREO 露肩上衣）
 
 > 数据抓取于 2026-12-30，来源：TikTok Shop 美区商品页（商品 ID `1732068087703311321`，店铺 YEOREO Shop）。
-> 本文件是 **V0.5.2 教学样例（只读建议版）**：问题、证据、建议单来自真实页面核验；**本 Skill 只给分析、分数和建议，不修改该商品，也不执行灰度/回滚，不分析 CTR/CVR/退货率等经营指标。**
+> 本文件是 **V0.5.2 定级复核、按 V0.5.3 口径引用的教学样例（只读建议版）**：问题、证据、建议单来自真实页面核验；**本 Skill 只给分析、分数和建议，不修改该商品，也不执行灰度/回滚，不分析 CTR/CVR/退货率等经营指标。**（V0.5.3 仅收紧店铺动态服务指标边界，本样例的评分、定级与字段口径不变；其 B9 判读以静态售后政策为限。）
 > 评分说明：V0.4 实跑（2026-12-30，`reviews/yeoreo_v04_review_20261230.json`）按 9×7 矩阵得 **57.75 / REJECT**（当时 P0×4、P1×6、P2×1，B8 触发 block_pass，O/A 分差触发 disputed）。**V0.5/V0.5.1/V0.5.2 评分权重与公式未变，分数仍为 57.75（允许 ±0.01 精度差）**。
 > **V0.5.2 定级复核（沿用同一批已抓证据，未重抓页面）**：按"硬错误规则 + 证据"重新定级为 **P0×5、P1×6、P2×0，blocking_p0_count=5，grade 仍为 REJECT**（分数带也是 REJECT，`grade_score_band_mismatch=false`）。变化：**ACT-008 图案/SKU 矛盾 P1→P0（`P0-FACT-CONFLICT`）**；**ACT-010 尺码句截断 P2→P1（`P1-NONCRITICAL-INCONSISTENCY`）**。详见第 7 节。
 > 归属说明：链接归属（self/competitor/unknown）**仅作溯源记录，不影响分析深度、评分与建议单**。本样例对该页面的产品信息做完整诊断，下表"当前值 → 建议值"是可直接采用的改法示范；是否采用、由谁在后台修改由人工决定。商标/版权等问题由 T 角色按统一合规规则检查，不设"竞品专属流程"。
@@ -29,7 +29,7 @@
 | B8 一致性 | 严重 | 领型、衣长、版型、图案、装饰、面料类型、成分、系列名等多处自相矛盾（见 ACT-001~008） |
 | B9 履约售后 | 中 | 30 天免费退货、包邮；页面无具体发货时效与运费模板细节（`missing_data`） |
 
-## 3. action_items（同源合并后精选；字段以 v0.5.2 schema 为准）
+## 3. action_items（同源合并后精选；字段以 v0.5.3 schema 为准）
 
 > 每条建议含 `priority_basis{rule_id,rule_name,hard_error,evidence_verified,matched_evidence_refs}` 与 `dispute_status`。下表"建议通道"按问题性质给出（人工后台修改 / 需制作素材 / 需线下核验），仅为建议岗位与处理方式，不代表本 Skill 执行；`status` 初始为 `pending_confirmation`，人工决策后仅记录 accepted/modified/rejected/deferred。`internal_avoidance` 是 v0.5.0 的历史通道值，v0.5.1 起不再按链接归属强制使用。
 

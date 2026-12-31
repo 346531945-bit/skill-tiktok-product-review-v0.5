@@ -1,5 +1,5 @@
 {
-  "_template": "action_item 建议单结构模板（示例取自 YEOREO 美区 M2 评审，仅演示字段；本Skill只给建议，不执行任何商品修改）。V0.5.2 起 priority 由 priority_rules 硬错误规则+证据决定，必填 priority_basis 与 dispute_status。",
+  "_template": "action_item 建议单结构模板（示例取自 YEOREO 美区 M2 评审，仅演示字段；本Skill只给建议，不执行任何商品修改）。V0.5.2 起 priority 由 priority_rules 硬错误规则+证据决定，必填 priority_basis 与 dispute_status。以下划线开头的 _template 是注释键，不属于 schema，组装报告时必须删除；confirmation 未决策时为 null（schema 允许 object/null）。",
   "action_id": "ACT-001",
   "board_code": "B8",
   "item_code": "B8-2",

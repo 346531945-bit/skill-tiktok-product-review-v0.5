@@ -6,8 +6,8 @@
 
 | 文件 | 类型 | 用途 |
 |---|---|---|
-| `warn_case_input.json` / `warn_case_expected.json` | V0.3 三档回归（WARN） | 旧口径基线，**分数为 v0.3 算法结果，v0.4+ 需按板块内多角色加权重算**；结构字段仍应兼容 |
-| `reject_case_input.json` / `reject_case_expected.json` | V0.3 三档回归（REJECT） | 红线必拦，硬拦截逻辑在 v0.5+ 不变 |
+| `warn_case_input.json` / `warn_case_expected.json` | V0.3 三档回归（WARN） | 旧口径基线，**分数为 v0.3 算法结果，v0.4+ 需按板块内多角色加权重算**；结构字段仍应兼容；`expected` 顶层带 `_legacy_note` 标识，不可直接交给 `scripts/validate_report.py` 校验 |
+| `reject_case_input.json` / `reject_case_expected.json` | V0.3 三档回归（REJECT） | 红线必拦，硬拦截逻辑在 v0.5+ 不变；`expected` 顶层带 `_legacy_note` 标识，不可直接交给 `scripts/validate_report.py` 校验 |
 | `v05_contract_cases.json` | **V0.5 契约测试规格（13 组，含 V05-10/11/12/13）** | 不写死总分，断言打分/硬错误定级/建议/人工决策/只读复审/产品信息边界/归属统一/分层交付/争议保留 P0/店铺动态服务指标边界 |
 | `../examples/case_04_m2_yeoreo.md` | M2 真实链接样例 | 美区 YEOREO 产品信息诊断 + 建议单 + 决策包（统一归属口径，无执行契约） |
 
@@ -68,3 +68,19 @@
 - WARN：注入成分不一致、标题夸大、无依据宣称、价值感不足；旧基线总分约 70（68–73），`has_forbidden=false`，5 项 M1 N/A。
 - REJECT：注入违禁词（100%瘦身/根治/治疗/医疗级）、图内违禁、主图违规、属性不符、价格倒挂、规格缺失、信任缺失；旧基线 35–55，`has_forbidden=true` 且不得降级。
 - 迁移到 V0.5+ 后：**红线与 M1 N/A 行为必须保持**；具体分数与角色分以新矩阵重算结果为准并回填。V0.5.2 后这些用例的 P0/P1 还需按 `priority_rules` 与证据门重新核对（红线/关键矛盾为 P0）。
+
+## 六、工程加固后的确定性校验与内嵌取证（2026-12-31）
+
+> `v05_contract_cases.json` 的 13 组用例仍覆盖 v0.5.3 的评分/硬错误定级/人工决策/只读复审/归属统一/服务指标边界；工程加固（Schema 收紧、默认模式、内嵌 M2 取证、输入校验）由下列确定性脚本与 lint 覆盖，不新增写死总分的契约断言。
+
+| 命令 | 作用 |
+|---|---|
+| `python scripts/lint_skill.py` | 维护自检 79 项：权重自洽、Schema required/additionalProperties、单一真相源、模式默认 M2、模板对齐、旧样例历史标记、vendor 哈希/上游漂移、内嵌取证文档指针 |
+| `python scripts/run_regression.py [--json] [--report <path>]` | 自动化回归 runner：lint、脚本编译、`validate_input` 正/负例与 OCR/R-CAP-01/02 取证完整性告警及 `--strict`、`download_images.fetch` 重试单测、`validate_report`/`score_calc` 正/负例，共 25 项；夹具位于 `test_cases/fixtures/` |
+| `python scripts/validate_input.py <evidence_dir>/skill_input.json --evidence-dir <evidence_dir> [--strict]` | 评审前输入校验：`input_schema`、证据包必需文件、`challenge_page=false`、`review_mode`/`site_code` 与 manifest 一致；R-CAP-01/02 完整性检查（截图缺失/图片下载 error/缺 full_page → warning，`--strict` 升级 error）；返回码 0 才进入评审 |
+| `python scripts/validate_report.py reviews/<review_id>.json` | 交付前输出校验：最新 Schema（27 字段顶层 required + additionalProperties:false、Key 对象闭合）、硬错误计数/grade/分数带/分层/9×7 评分复算；返回码 0 才可交付 |
+| `python scripts/score_calc.py reviews/<review_id>.json` | 按 `skill.json` 9×7 权重复算板块分/总分/角色分（`--write` 可写回分值） |
+| `python scripts/capture/pipeline.py --evidence <evidence_dir> --mode M2 --skip-images` | 内嵌取证模块对已有证据包重跑后处理（会重置 `ocr_text`，需重新回填 OCR） |
+
+- 内嵌取证模块位于 `scripts/capture/`（7 个脚本 vendor 自 `tiktok-listing-capture`，`VENDOR.json` 记录 sha256）；上游更新后需同步并更新 `VENDOR.json`，否则 `lint_skill.py` 报漂移。
+- 真实回归基线：2026-12-30 四条链接 v3 的 `skill_input.json` 均通过 `validate_input.py`；2026-12-31 四份重分析报告均通过 `validate_report.py` 与 `score_calc.py`。

@@ -1,5 +1,119 @@
 # Changelog
 
+## 评审执行说明文档 2026-12-31（review-rules-guide）
+
+- 新增 `references/review_rules_guide.md`：把 2026-12-31 起生效的工程加固与取证完整性规则汇总为评审操作说明，包含 13 条规则总览（C1–C13）、模式判定、内嵌取证、R-CAP-01/R-CAP-02、OCR 回填、Schema 收紧与硬错误定级、只读边界与排除项、输入/输出校验、例外留痕、命令速查、分阶段验收清单、常见退回原因与修复。
+- `SKILL.md` 的 M2 取证入口第 7 条与文件索引、`README.md` 内嵌取证模块与目录结构均增加对该文档的指针；规则真相源仍为 `prompt.md` 与 `skill.json`，本文只规定执行顺序、校验门槛与留痕要求。
+- `scripts/lint_skill.py` 检查项 75 → 79：新增 guide 存在性、关键规则内容（R-CAP-01/02、--strict、validate_report、默认 M2、验收清单、排除项）、`SKILL.md`/`README.md` 引用检查。
+
+## 取证完整性规则固化 2026-12-31（capture-integrity-rules）
+
+### 1. 规则写入契约（上游 capture 与评审双端）
+- 上游 `tiktok-listing-capture/SKILL.md` 新增「取证完整性规则（R-CAP-01 / R-CAP-02）」章节；`references/data_contract.md` 新增 3.1 下载与截图完整性；输出清单更新为 `shots/S*.jpg`（首屏）/ `shots/I*.jpg`（内层滚动逐屏）/ `shots/full_page.jpg`，全部记录于 `manifest.json.screenshots`。
+- 评审 `references/m2_capture_workflow.md` 新增 5.1「取证完整性验收标准（R-CAP-01 / R-CAP-02）」，并在第 5 节输入校验补充 `--strict` 与例外留痕；`SKILL.md`（M2 取证入口/输出交付/文件索引）、`README.md`（内嵌取证模块/输出交付）、`test_cases/README.md` 同步。
+- 规则内容：**R-CAP-01** 每张图片必须下载，瞬时错误自动重试 4 次（25s 超时 + 线性退避），仍失败必须记 `images/index.json.error`，验收目标 100%；**R-CAP-02** 每次采集至少首屏 `S01.jpg`，视口无位移自动输出内层滚动 `I*.jpg`，始终尝试 `full_page.jpg`，`manifest.screenshots` 全部列出，缺失/为空为 error，缺 full_page/仅单张视口为 warning；字段以 SSR JSON 为准。
+
+### 2. 校验器增强（`scripts/validate_input.py`）
+- 取证完整性检查：`manifest.screenshots` 为空或列出的截图文件不存在 → error；缺 `full_page.jpg`、仅单张视口截图且无 `I*.jpg` → warning；`images/index.json` 存在 `error` → warning 并列出失败文件。
+- 新增 `--strict`：将全部 warning（OCR 未回填、图片下载失败、截图不完整）升级为 error；正式评审推荐使用 `--strict`，无法补齐时须记录例外后用非严格模式。
+- 真实证据回归：两条新链接证据包（含 S01+I01–I0N+full_page、图片 100% 成功、OCR 已回填）`validate_input --strict` 通过，0 errors / 0 warnings。
+
+### 3. 回归测试扩展（`scripts/run_regression.py`，19 → 25 项）
+- 新增确定性用例：`download_images.fetch` 瞬时失败两次第 3 次成功、4 次全失败抛错不静默（mock `urlopen`，无网络）；`validate_input` 缺 `full_page.jpg` 时 R-CAP-02 告警且 `--strict` 拦截；`images/index.json` 含 `error` 时 R-CAP-01 告警且 `--strict` 拦截。合成正例证据目录补建 `shots/S01.jpg`、`full_page.jpg` 并在 manifest 登记。
+- 夹具 `test_cases/fixtures/` 与 `test_cases/README.md` 同步；`lint_skill.py` 检查项 71 → 75（新增 capture SKILL 规则章节、评审 5.1 验收标准、validate_input R-CAP/--strict 实现、README 规则说明）。
+
+### 4. 文档指针与计数同步
+- `SKILL.md`/`README.md`/`test_cases/README.md` 中 runner 项数更新为 25；`validate_input.py` 命令统一推荐 `--strict`；上游 `VENDOR.json` 的 `upstream_skill_md_sha256` 随 capture SKILL 更新刷新。
+
+## 自动化回归 runner 与真实链接端到端验收 2026-12-31（regression-runner-and-e2e）
+
+### 1. 自动化回归 runner
+- 新增 `scripts/run_regression.py`：自包含执行 25 项回归——`lint_skill.py`、全部 `scripts/**/*.py` 编译、`validate_input.py`（正例两档、PoW 挑战页拦截、mode 与 manifest 不一致拦截、仅 url 无 listing_data 拦截、OCR 全空告警放行、R-CAP-02 截图不足告警/--strict 拦截、R-CAP-01 图片 error 告警/--strict 拦截）、`download_images.fetch` 重试单测（瞬时失败重试成功、上限抛错）、`validate_report.py`（正例 + 8 个负例）、`score_calc.py`（正例 + 篡改负例）。支持 `--json` 与 `--report <path>`，无网络/浏览器依赖。
+- 新增回归夹具 `test_cases/fixtures/valid_skill_input.json`、`valid_report.json`（通过最新 `validate_input`/`validate_report`/`score_calc`）。
+- `scripts/lint_skill.py` 检查项 68 → 71（新增 runner 存在、夹具存在、`test_cases/README` 记录 runner）；`README.md`、`SKILL.md`、`test_cases/README.md` 同步 runner 用法与发布前要求。
+
+### 2. 两条新链接真实取证与完整 M2 闭环验收（最终状态）
+- 取证脚本增强（上游 `tiktok-listing-capture` 与 vendor 同步、刷新 `VENDOR.json` 哈希）：
+  - `download_images.py`：单图下载对超时/SSL 握手等瞬时错误重试 4 次（25s 超时 + 线性退避，附带 Referer/Accept 头）。
+  - `collector.py`：视口滚动无位移时自动检测内层滚动容器逐屏截图（`shots/I*.jpg`），并始终尝试输出 `full_page.jpg` 全页截图。
+  - `make_ocr_sheets.py`：`--category "SKU 颜色图,买家秀"` 按类别输出 `main_/desc_/sku_/buyer_`，修复原先 SKU 与买家秀共用 `other_` 前缀互相覆盖的缺陷。
+- 修复后在当前工作区重新采集两条链接，图片下载均 100% 成功：
+  - 链接 1 `1732403045179035815`：证据包 `evidence/TT_US_M2_1732403045179035815_20261231_130035/`；49/49 张图片成功，60 SKU、16 项规格；截图 16 张（S01 + I01–I14 + full_page.jpg）；OCR 拼图 main_1/desc_2/sku_2/buyer_2；视觉判读回填 OCR 22/49 项（尺码表 + 11 张 desc + 10 张 SKU 图）。
+  - 链接 2 `1732160119251832875`：证据包 `evidence/TT_US_M2_1732160119251832875_20261231_130259/`；32/32 张图片成功（原 3 张买家秀经重试成功），35 SKU、34 项规格；截图 10 张（S01 + I01–I08 + full_page.jpg）；OCR 拼图 main_1/desc_1/sku_1/buyer_2；视觉判读回填 OCR 1/32 项（desc_01 尺码表）。
+- 两条 `validate_input.py --evidence-dir`：均 **PASS（0 errors / 0 warnings）**。
+- 完整 M2 评审报告（9×7 评分 + 硬错误定级 + 建议单 + 决策包，均通过 `validate_report.py` 0 errors 与 `score_calc.py` 复算一致）：
+  - 链接 1 `reviews/TT_US_M2_1732403045179035815_20261231.json`：**REJECT / 59.533**，分数带 REJECT（一致）；P0×2（尺码表 Regular/US 换算 vs 21 张图 Runs small；Pattern=Leopard vs 非豹纹 SKU）、P1×4、P2×2，共 8 条建议（含透度/内搭/肩带信息、全白底无模特上身、Slimming/Waist Trainer 依据、17 个零库存 SKU、价格带/免邮说明、FAQ 纹理表述不一致）。
+  - 链接 2 `reviews/TT_US_M2_1732160119251832875_20261231.json`：**REJECT / 70.258**，分数带 WARN（不一致，grade_score_band_mismatch=true）；P0×1（Dress length=MIDI vs Hem length=Knee length/Above the knee）、P1×4、P2×2，共 7 条建议（空标题描述、评价反馈偏大需 downsize、Occasion 属性与文案不一致、Unlined/胸垫说明、标题场合词与格式、5 色缺 XXL）。
+- 验收过程修复问题汇总：`make_ocr_sheets.py` 前缀覆盖、`download_images.py` 无重试、`collector.py` 仅视口截图无全页/内层滚动。
+
+## 内嵌 M2 只读取证模块 2026-12-31（embedded-m2-capture）
+
+> 与独立 `tiktok-listing-capture` 技能不合并；只把 M2 必需的取证脚本以 pinned vendor 方式嵌入评审技能，使 M2 在"只给链接"时自闭环。评分矩阵、硬错误规则、grade 策略与输出 Schema 均未改，包版本/`schema_version` 仍为 `v0.5.3`。
+
+### 1. Vendor 取证脚本（`scripts/capture/`）
+- 从本机 `~/.workbuddy/skills/tiktok-listing-capture/scripts/` 单向复制 7 个脚本：`collector.py`、`pipeline.py`、`download_images.py`、`build_skill_input.py`、`field_audit.py`、`make_ocr_sheets.py`、`make_summary.py`。
+- 新增 `scripts/capture/VENDOR.json`：记录 `vendored_from=tiktok-listing-capture`、快照日期 2026-12-31、上游 SKILL.md 哈希、入口与每个脚本的 sha256、单向同步规则。
+- 上游 `tiktok-listing-capture/scripts/` 为唯一源码；上游变更后需重新复制并更新 `VENDOR.json`。`scripts/lint_skill.py` 校验本地哈希与 `VENDOR.json` 一致，并在上游技能存在时比对上游脚本哈希，发现漂移报错。
+- 内嵌模块仍只在 M2 仅给链接、无现成证据包时启用；已有 `evidence/.../skill_input.json` 时直接评审不重抓。OCR 拼图生成后必须由模型视觉判读回填 `media_list[].ocr_text`，回填后禁止重跑 `pipeline.py`/`build_skill_input.py`。
+
+### 2. 输入校验器（`scripts/validate_input.py`）
+- 新增确定性输入校验：`skill.json` 的 `input_schema` 类型/枚举 + 领域约束（至少提供 `url` 或 `listing_data`、`listing_data.title` 非空、M2 缺 `live_snapshot`/`media_list` 告警、page_audit 缺 `_provenance` 或 OCR 全空告警）。
+- `--evidence-dir` 可选：校验证据包必需文件（`manifest.json`/`dom.html`/`scripts/embedded___MODERN_ROUTER_DATA__.json`）、`challenge_page=false`、`review_mode`/`site_code` 与 manifest 一致、`source_files` 存在性、`images/index.json` 存在性。
+- 真实回归：昨天 4 条链接的 v3 `skill_input.json` 全部 PASS（0 errors）；负例（仅 url 无 `listing_data`、模式与 manifest 不一致）均按预期报错。
+
+### 3. `input_schema` 契约修正（与 capture 输出对齐）
+- `review_mode.default` 由历史 `M1` 修正为 `M2`（与 `runtime_config.default_mode=M2` 及模式判定顺序一致）。
+- 兼容 capture 的 `missing_data` 哨兵字符串：`product_spu_info` 允许 `object|string`；`live_snapshot.price` 允许 `number|string`；`live_snapshot.review_count` 允许 `integer|string`；`live_snapshot.qa`/`coupons` 允许 `array|string`。
+- 更新 `input_schema.description`、`url`/`data_source` 描述，反映内嵌取证入口；`skill.json` 新增 `runtime_config.embedded_capture`（enabled/vendor/module_dir/entry/只读边界/触发条件/校验器/参考文档），`description` 与 `tags` 补充内嵌取证说明。
+
+### 4. 文档与边界（两阶段只读）
+- 新增 `references/m2_capture_workflow.md`（环境前置、attach/collect 会话、pipeline、OCR 回填强制步骤与重跑禁忌、validate_input、`--evidence` 重跑、只读红线、故障排查）与 `references/capture_data_contract.md`（上游 data_contract 的 vendor 快照）。
+- `SKILL.md`：frontmatter description、能力边界改为"取证阶段只读采集 / 评审阶段离线判断"两阶段声明；新增"M2 取证入口（内嵌只读模块）"7 步；输出交付新增 `validate_input.py`；边界第 1 条改写；文件索引补充 `scripts/capture/`、`validate_input.py` 与两份 references。
+- `prompt.md`：2.2 `page_audit` 改写为内嵌取证流程；边界约束第 1 条改为只读两阶段；第十三节新增评审前 `validate_input.py` 校验。
+- `README.md`：新增"内嵌 M2 只读取证模块"章节（定位、目录、单一源码与同步、入口、依赖降级、参考文档）、目录结构、入参说明、输出交付与限制同步更新。
+- `scripts/lint_skill.py`：检查项由 46 增至 71（VENDOR 清单/哈希/上游漂移、validate_input 与 references 存在、SKILL/prompt/README 指针与旧边界声明清除、`embedded_capture` 配置、`review_mode.default=M2`、`engineering_revision` 顶层与 runtime 一致、`test_cases/README` 校验命令记录、回归 runner 与夹具存在）。
+
+### 5. 验证
+- `scripts/lint_skill.py`：79 项全过。
+- 4 份昨天证据包 `validate_input.py --evidence-dir`：全部 PASS。
+- vendor 模块语法编译（`py_compile`）与 `pipeline.py --help`/`collector.py --help` 通过；在临时复制的证据包上执行 `scripts/capture/pipeline.py --evidence <tmp> --mode M2 --skip-images` 全链路成功，随后 `validate_input.py` PASS（仅提示 OCR 回填为空的预期警告）。
+
+## 工程加固 2026-12-31（deterministic-validation-schema-hardening，不改评分/定级/字段语义）
+
+> 包版本与 `schema_version` 仍为 **v0.5.3**，`grading_basis` 仍为 `hard_error_rules_v052`；9×7 权重、P0/P1/P2 规则与 grade 策略、输出字段语义均未变更。本次只做确定性校验、Schema 收紧、规则漂移修复与模式判定统一。
+
+### 1. 新增确定性校验与算分脚本（`scripts/`）
+- `scripts/validate_report.py`：对 `reviews/{review_id}.json` 做「JSON Schema + 业务一致性」双重校验——顶层/关键对象 required、枚举、additionalProperties、禁止字段（`execution_contract` 等）与经营指标键；`hard_error_summary` 六项计数由 `action_items` 复算；`grade` 按硬错误规则复算（blocking P0→REJECT、无 P0 有 P1→WARN、否则 PASS）；`score_band_reference`/`grade_score_band_mismatch` 复算；`confirmation_package.layers`（must_fix=P0/P1、optimize=P2）、`groups` 引用与 `summary` 计数核对；`dimensions` 恰为 B1–B9、每块 7 角色、`owner_role`/权重与 `skill.json` 一致、板块分按 9×7 复算；`role_scores` 恰 8 条且 U=(U1+U2+U3)/3；`issues`/`user_coverage`/`retained_p0_action_ids` 引用完整性。返回码 0/1，支持 `--json`、`--skip-schema`。
+- `scripts/score_calc.py`：权重只读 `skill.json`，复算板块分、整块 N/A 归一化后的 `effective_weight`/`weighted_score`、总分与角色分（含 U 均值），与报告逐项比对（容差 0.11）；`--write` 仅写回分值字段。
+- `scripts/lint_skill.py`：维护期自检——板块权重合计 100、9 行角色权重各合计 100 且 owner 合法、11 条 priority 规则号唯一、`output_schema` 已收紧、`default_mode=M2`、SKILL.md/README 指针与不重复权重矩阵、rules 旧措辞扫描、全部 JSON 可解析。
+
+### 2. `skill.json` 的 `output_schema` 收紧
+- 顶层新增 `required`（27 个字段全部必填）与 `additionalProperties:false`。
+- 关键对象补齐 required 并闭合：`hard_error_summary`、`data_quality`、`confirmation_package`（含 `layers`/`groups`/`summary`）、`forbidden_check_result`、`score_breakdown`、`recheck_result`（含 `m1_gate`/`info_check`）、`definitions.coverage`、`definitions.actionItem` 及其 `priority_basis`、`m2_risk`；`dimensions[]`、`role_board_reviews[]`、`user_coverage`、`role_scores[]`、`blockers[]`、`disputed_boards[]`、`issues[]`、`na_item_details[]`、`missing_fields[]` 逐项补齐 required 与 additionalProperties:false。
+
+### 3. 规则单一真相源与漂移修复
+- 修正 `rules/sites/us.json` `ip_and_competitor` 第 1 条：删除与 v0.5.1 统一口径冲突的「竞品链接仅做内部诊断与避坑」，改为「链接归属仅作溯源记录，不影响评审范围、评分、建议与决策包，所有链接统一完整诊断；版权/商标/合规由 T 角色统一检查」。
+- 明确 `skill.json` 为数值型规则（权重、规则号、阈值、枚举）与 Schema 的唯一真相源；`SKILL.md` 删除重复的 9×7 权重矩阵改为指针；`prompt.md` 保持规则正文；`README.md` 改为指针说明并由 `lint_skill.py` 防回退。
+
+### 4. 模式判定统一（避免线上链接被误判 M1）
+- `runtime_config.default_mode` 由 `M1` 改为 **`M2`**，新增 `runtime_config.mode_resolution`：上游/调用方传入 `review_mode`（如 `tiktok-listing-capture` 的 `skill_input.json`）优先 > 仅线上 PDP 链接且未说明时 M2 > 预上架草稿/上架表单时 M1 > 无法判断先询问；`input_schema.review_mode` 描述同步。
+- `SKILL.md` 第一步、`prompt.md` 2.1、`README.md` 入参表新增「模式判定顺序」，删除「M1（默认）」表述。
+
+### 5. 输出强制要求
+- `SKILL.md` 输出交付、`prompt.md` 第十三节第 1 条、`README.md` 输出交付均新增：报告落盘后必须运行 `validate_report.py` 通过（返回码 0）才可交付；分数疑义用 `score_calc.py` 复核；维护技能运行 `lint_skill.py`。
+
+### 6. 资产对齐与元数据同步（2026-12-31 补充）
+- **`templates/confirmation_package.template.json` 对齐 Schema**：仅保留 `output_schema.confirmation_package` 允许的字段（`generated_at` / `package_type` / `grading_basis` / `layers` / `groups` / `confirm_options` / `default_selection_policy` / `summary`）；把原 `advisory_only` / `mode` / `link_type` / `advisory_disclaimer` / `items_summary` / `manual_decisions_example` 迁移至 `_template_notes` 注释键并说明其归属（报告顶层字段/展示数据/只读入参示例，均不属 `confirmation_package`）；`default_selection_policy.rules_version` 由 `v0.5.2` 更新为 `v0.5.3`。下划线开头的注释键组装报告时必须删除。
+- **`templates/action_item.template.json` 与 Schema 对齐**：`definitions.actionItem.confirmation` 类型由 `object` 放宽为 `["object","null"]`（未决策时为 `null`）；`field_location.slot` 类型由 `string` 放宽为 `["string","null"]`（无具体槽位时为 `null`）；模板保留 `_template` 注释键，lint 校验时忽略。
+- **旧样例显式标记**：`examples/case_01_pass.md`、`case_02_warn.md`、`case_03_reject.md` 顶部新增 v0.3 历史样例声明（旧全局角色权重、缺 `schema_version`/`hard_error_summary`/`priority_basis`/`confirmation_package` 等字段，禁止当作现行输出格式模仿）；`test_cases/warn_case_expected.json`、`reject_case_expected.json` 顶层新增 `_legacy_note`；`examples/case_04_m2_yeoreo.md` 标注为“V0.5.2 定级复核、按 V0.5.3 口径引用”，字段说明改为 v0.5.3 schema。
+- **元数据同步**：`skill.json` 的 `update_time` 更新为 `2026-12-31`，新增 `engineering_revision`（后随内嵌取证更新为 `deterministic-validation-schema-hardening+embedded-m2-capture-20261231`）；包版本/`schema_version` 仍为 `v0.5.3`，`grading_basis` 仍为 `hard_error_rules_v052`。
+- **README 修正**：平台名称改为 WorkBuddy / Claude；examples 目录说明标明 case_01~03 为 v0.3 历史样例；`skill_backup` 备份说明补充“不随 Skill 安装包分发，当前安装环境可能不存在”。
+- **`scripts/lint_skill.py` 扩展**：新增模板对齐 Schema 校验（忽略 `_` 注释键）、`confirmation_package` 模板 `rules_version` 版本检查、旧样例历史标记检查、`case_04` v0.5.3 标注检查、`skill.json` 元数据与 `confirmation` 可空检查、README 备份分发警示检查。
+
+### 7. 真实报告回归修正（2026-12-31，四条链接重分析触发）
+- 以最新校验器回归 2026-12-30 四条链接报告时发现两处 Schema 可空性缺口并修正：`dimensions[].role_board_reviews[].blocker` 的 enum 已含 `null` 但 `type` 仅 `string`，改为 `["string","null"]`；`role_scores[].effective_weight` 改为 `["number","null"]`（`U` 为汇总角色不单独占权重，输出 `null`）。
+- 其余差异属旧报告不符合现行契约，已在重出报告中修正：移除 `test_evidence_context` 与 `confirmation_package.advisory_disclaimer` 非 Schema 字段；`role_board_reviews[].advisory` 不再对弱权重角色误标（该字段表示"不进加权"，标 true 会被校验器/算分器排除）；`conclusion`、`recommended_owner`、`change_type` 规范到 `skill.json` 枚举值。评分矩阵/权重/硬错误规则/`grade` 策略与 `schema_version` 均未变化。
+
 ## v0.5.3（2026-12-30，shop-service-metrics-boundary）
 
 ### 店铺动态服务指标边界（用户在 4 链接跨品类盲测后拍板：仅采纳候选第 5 项）

@@ -1,12 +1,8 @@
 {
-  "_template": "confirmation_package 人工决策建议包模板；供人工确认页渲染。仅记录人工采纳决策，不触发任何修改或执行；人工决策通过只读输入 manual_decisions 回传，供复审使用。V0.5.2 起 grading_basis=hard_error_rules_v052，P0/P1 硬错误与 P2 优化项分层，summary 给 blocking_p0_count。",
-  "advisory_only": true,
+  "_template": "confirmation_package 人工决策建议包模板（v0.5.3 工程加固对齐）。仅保留 output_schema.confirmation_package 允许的字段；以下划线开头的键（_template / _template_notes）是注释，不属于 Schema，组装报告时必须删除。V0.5.2 起 grading_basis=hard_error_rules_v052，P0/P1 硬错误与 P2 优化项分层，summary 含 blocking_p0_count。",
   "generated_at": "2026-12-30T00:00:00+08:00",
-  "mode": "M2",
-  "link_type": "self",
   "package_type": "standard",
   "grading_basis": "hard_error_rules_v052",
-  "advisory_disclaimer": "本结果为页面产品信息质量/合规评分与建议，不构成平台下架决定；M2 的 REJECT 不等于必须下架，是否修改或下架由人工决定；本 Skill 不执行任何商品修改。",
   "layers": {
     "must_fix": ["ACT-001", "ACT-002", "ACT-003", "ACT-004", "ACT-005"],
     "optimize": ["ACT-006"]
@@ -17,18 +13,10 @@
     "need_asset_or_offline": ["ACT-005"],
     "defer": ["ACT-006"]
   },
-  "items_summary": [
-    {"action_id": "ACT-001", "title": "修正领型属性", "priority": "P0", "priority_rule": "P0-FACT-CONFLICT", "layer": "must_fix", "risk": "low", "recommended_channel": "tiktok_backend_manual", "default_decision": "accept"},
-    {"action_id": "ACT-002", "title": "软化无依据绝对化宣称 No see through / without a bra", "priority": "P0", "priority_rule": "P0-CLAIM-UNSUPPORTED", "layer": "must_fix", "risk": "medium", "recommended_channel": "tiktok_backend_manual", "default_decision": "accept"},
-    {"action_id": "ACT-003", "title": "标题 Ease/Sophie 统一并去重复词(A/B建议)", "priority": "P1", "priority_rule": "P1-NONCRITICAL-INCONSISTENCY", "layer": "must_fix", "risk": "high", "recommended_channel": "tiktok_backend_manual", "default_decision": "accept"},
-    {"action_id": "ACT-004", "title": "纯色款首图信息图改为干净上身图", "priority": "P1", "priority_rule": "P1-ASSET-QUALITY", "layer": "must_fix", "risk": "high", "recommended_channel": "asset_production", "default_decision": "accept"},
-    {"action_id": "ACT-005", "title": "补充 With Pads 与无垫版本对照说明", "priority": "P1", "priority_rule": "P1-INFO-GAP", "layer": "must_fix", "risk": "medium", "recommended_channel": "tiktok_backend_manual", "default_decision": "accept"},
-    {"action_id": "ACT-006", "title": "详情页增加品牌故事模块(非信息硬伤)", "priority": "P2", "priority_rule": "P2-COPY-VISUAL", "layer": "optimize", "risk": "low", "recommended_channel": "tiktok_backend_manual", "default_decision": "defer"}
-  ],
   "confirm_options": ["accept", "modify", "reject", "defer"],
   "default_selection_policy": {
     "preselect_low_risk": false,
-    "rules_version": "v0.5.2",
+    "rules_version": "v0.5.3",
     "note": "preselect_low_risk 仅控制确认页默认勾选，不触发任何修改/执行；high 风险始终建议逐条人工确认与单变量修改。本Skill不执行商品变更。"
   },
   "summary": {
@@ -40,9 +28,14 @@
     "by_risk": {"low": 2, "medium": 2, "high": 2},
     "pending_confirmation": 6
   },
-  "manual_decisions_example": [
-    {"action_id": "ACT-001", "decision": "accept", "edited_value": null, "decided_by": "运营负责人", "decided_at": "2026-12-30T10:00:00+08:00", "reason": null},
-    {"action_id": "ACT-003", "decision": "modify", "edited_value": "Off Shoulder Long Sleeve Tops for Women Y2K Slim Fit Crop Tops", "decided_by": "运营负责人", "decided_at": "2026-12-30T10:05:00+08:00", "reason": "采用B版标题并保留核心词"},
-    {"action_id": "ACT-006", "decision": "defer", "edited_value": null, "decided_by": "运营负责人", "decided_at": "2026-12-30T10:06:00+08:00", "reason": "当前优先处理事实错误与首图"}
-  ]
+  "_template_notes": {
+    "report_top_level_fields": "advisory_only / advisory_disclaimer / mode / link_type 属于报告顶层或运行配置字段（advisory_disclaimer、mode、link_type 在 output_schema 顶层），不在 confirmation_package 内；注意 confirmation_package 自身有 additionalProperties:false，勿直接塞入。",
+    "presentation_example_not_in_schema": "确认页展示用的 items_summary 不是 output_schema 字段，禁止出现在交付 JSON；若前端需要，可由 action_items 派生。",
+    "manual_decisions_example": [
+      {"action_id": "ACT-001", "decision": "accept", "edited_value": null, "decided_by": "运营负责人", "decided_at": "2026-12-30T10:00:00+08:00", "reason": null},
+      {"action_id": "ACT-003", "decision": "modify", "edited_value": "Off Shoulder Long Sleeve Tops for Women Y2K Slim Fit Crop Tops", "decided_by": "运营负责人", "decided_at": "2026-12-30T10:05:00+08:00", "reason": "采用B版标题并保留核心词"},
+      {"action_id": "ACT-006", "decision": "defer", "edited_value": null, "decided_by": "运营负责人", "decided_at": "2026-12-30T10:06:00+08:00", "reason": "当前优先处理事实错误与首图"}
+    ],
+    "manual_decisions_note": "人工决策通过只读入参 manual_decisions 回传（非 confirmation_package 字段），仅记录决策，不触发任何修改或执行。"
+  }
 }

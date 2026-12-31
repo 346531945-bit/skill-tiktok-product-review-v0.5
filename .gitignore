@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行产物（评审报告 / 证据包 / 日志不应随技能仓库提交）
+reviews/
+evidence/
+*.log
+
+# 本地安装元数据（WorkBuddy 安装时生成，不随仓库分发）
+_user_meta.json
+
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

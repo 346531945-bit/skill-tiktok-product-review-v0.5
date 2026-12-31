@@ -1,0 +1,66 @@
+{
+  "site_code": "US",
+  "review_mode": "M2",
+  "url": "https://shop.tiktok.com/us/pdp/sample-product/1729477155387511551",
+  "data_source": "page_audit",
+  "link_type": "unknown",
+  "listing_data": {
+    "title": "Sample Product Title",
+    "detail_copy": "Sample detail copy",
+    "attributes": {
+      "Material": "Cotton"
+    },
+    "price": {
+      "real_price": "$9.99",
+      "min": "9.99",
+      "max": "9.99",
+      "currency": "USD"
+    },
+    "sku_list": [
+      {
+        "sku_id": "1",
+        "attributes": {
+          "Color": "Black"
+        },
+        "price": "9.99",
+        "stock": 10,
+        "status": 1
+      }
+    ],
+    "reviews": [],
+    "buyer_shows": []
+  },
+  "media_list": [
+    {
+      "slot": "main_or_detail",
+      "index": 0,
+      "url": "https://example.com/a.webp",
+      "local_file": "images/main_01.webp",
+      "json_path": "product_info.images[0]",
+      "ocr_text": "Size chart: S M L",
+      "ocr_source": "visual_read:ocr_sheets/main_1.jpg"
+    }
+  ],
+  "live_snapshot": {
+    "captured_at": "2026-12-31T12:00:00",
+    "price": 9.99,
+    "currency": "USD",
+    "sales": 100,
+    "rating": 4.5,
+    "review_count": 10,
+    "reviews": [],
+    "qa": [],
+    "buyer_shows": [],
+    "stock": 10,
+    "coupons": []
+  },
+  "_provenance": {
+    "listing_data": {
+      "title": "base.product_info.title"
+    }
+  },
+  "source_files": {
+    "dom_html": "dom.html",
+    "router_json": "scripts/embedded___MODERN_ROUTER_DATA__.json"
+  }
+}

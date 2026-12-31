@@ -1,3 +1,5 @@
+> **历史样例声明（v0.3 口径）**：本文件早于 v0.4 的 9×7 多角色板块矩阵与 v0.5.2 硬错误定级，`role_scores` 使用旧全局权重、缺少 `schema_version` / `grading_basis` / `hard_error_summary` / `priority_basis` / `dispute_status` / `confirmation_package` / `role_board_reviews` / `user_coverage`，**仅作历史回归与结构演进参考，禁止作为当前输出格式模仿**，也无法通过 `scripts/validate_report.py`。当前格式契约以 `skill.json` 的 `output_schema` 为准，现行样例见 `case_04_m2_yeoreo.md`。
+
 【样例2：WARN 警告】
 模式：M1 上架前预评审
 入参摘要：

@@ -1,0 +1,1012 @@
+{
+  "schema_version": "v0.5.3",
+  "review_id": "REG-001",
+  "review_summary": "回归样例报告",
+  "advisory_disclaimer": "REJECT 为页面信息质量/合规结论，不等于平台下架；本Skill不执行修改。",
+  "report_file_path": "reviews/REG-001.json",
+  "grading_basis": "hard_error_rules_v052",
+  "hard_error_summary": {
+    "grading_rule_version": "hard_error_rules_v052",
+    "p0_count": 1,
+    "p1_count": 1,
+    "p2_count": 1,
+    "blocking_p0_count": 1,
+    "red_line_count": 1,
+    "key_fact_conflict_count": 0,
+    "score_band_reference": "PASS",
+    "grade_score_band_mismatch": true,
+    "counting_note": "按 action_items 建议态统计"
+  },
+  "grade": "REJECT",
+  "conclusion": "存在风险需处理",
+  "score_total": 80.0,
+  "mode": "M2",
+  "link_type": "unknown",
+  "data_quality": {
+    "data_source": "page_audit",
+    "has_spu_baseline": false,
+    "page_audit_degraded": true,
+    "missing_critical_inputs": []
+  },
+  "role_scores": [
+    {
+      "role_code": "O",
+      "role_name": "O",
+      "score": 80.0,
+      "effective_weight": 100,
+      "focus_comment": "ok"
+    },
+    {
+      "role_code": "A",
+      "role_name": "A",
+      "score": 80.0,
+      "effective_weight": 100,
+      "focus_comment": "ok"
+    },
+    {
+      "role_code": "T",
+      "role_name": "T",
+      "score": 80.0,
+      "effective_weight": 100,
+      "focus_comment": "ok"
+    },
+    {
+      "role_code": "D",
+      "role_name": "D",
+      "score": 80.0,
+      "effective_weight": 100,
+      "focus_comment": "ok"
+    },
+    {
+      "role_code": "U1",
+      "role_name": "U1",
+      "score": 80.0,
+      "effective_weight": 100,
+      "focus_comment": "ok"
+    },
+    {
+      "role_code": "U2",
+      "role_name": "U2",
+      "score": 80.0,
+      "effective_weight": 100,
+      "focus_comment": "ok"
+    },
+    {
+      "role_code": "U3",
+      "role_name": "U3",
+      "score": 80.0,
+      "effective_weight": 100,
+      "focus_comment": "ok"
+    },
+    {
+      "role_code": "U",
+      "role_name": "U",
+      "score": 80.0,
+      "effective_weight": null,
+      "focus_comment": "ok"
+    }
+  ],
+  "dimensions": [
+    {
+      "dim_code": "B1",
+      "dim_name": "主图",
+      "weight": 16,
+      "owner_role": "O",
+      "dim_score": 8.0,
+      "weighted_score": 12.8,
+      "board_status": "scored",
+      "effective_weight": 16,
+      "role_board_reviews": [
+        {
+          "role_code": "O",
+          "weight": 30,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "A",
+          "weight": 10,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "T",
+          "weight": 20,
+          "score": 8,
+          "review_type": "rule_based"
+        },
+        {
+          "role_code": "D",
+          "weight": 12,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "U1",
+          "weight": 14,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U2",
+          "weight": 8,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U3",
+          "weight": 6,
+          "score": 8,
+          "review_type": "simulated"
+        }
+      ],
+      "user_coverage": {
+        "U1": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U2": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U3": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        }
+      },
+      "disputed": false,
+      "items": []
+    },
+    {
+      "dim_code": "B2",
+      "dim_name": "详情图",
+      "weight": 10,
+      "owner_role": "O",
+      "dim_score": 8.0,
+      "weighted_score": 8.0,
+      "board_status": "scored",
+      "effective_weight": 10,
+      "role_board_reviews": [
+        {
+          "role_code": "O",
+          "weight": 22,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "A",
+          "weight": 18,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "T",
+          "weight": 12,
+          "score": 8,
+          "review_type": "rule_based"
+        },
+        {
+          "role_code": "D",
+          "weight": 8,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "U1",
+          "weight": 8,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U2",
+          "weight": 16,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U3",
+          "weight": 16,
+          "score": 8,
+          "review_type": "simulated"
+        }
+      ],
+      "user_coverage": {
+        "U1": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U2": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U3": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        }
+      },
+      "disputed": false,
+      "items": []
+    },
+    {
+      "dim_code": "B3",
+      "dim_name": "标题",
+      "weight": 14,
+      "owner_role": "O",
+      "dim_score": 8.0,
+      "weighted_score": 11.2,
+      "board_status": "scored",
+      "effective_weight": 14,
+      "role_board_reviews": [
+        {
+          "role_code": "O",
+          "weight": 36,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "A",
+          "weight": 12,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "T",
+          "weight": 22,
+          "score": 8,
+          "review_type": "rule_based"
+        },
+        {
+          "role_code": "D",
+          "weight": 8,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "U1",
+          "weight": 8,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U2",
+          "weight": 9,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U3",
+          "weight": 5,
+          "score": 8,
+          "review_type": "simulated"
+        }
+      ],
+      "user_coverage": {
+        "U1": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U2": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U3": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        }
+      },
+      "disputed": false,
+      "items": []
+    },
+    {
+      "dim_code": "B4",
+      "dim_name": "价格与优惠",
+      "weight": 10,
+      "owner_role": "O",
+      "dim_score": 8.0,
+      "weighted_score": 8.0,
+      "board_status": "scored",
+      "effective_weight": 10,
+      "role_board_reviews": [
+        {
+          "role_code": "O",
+          "weight": 36,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "A",
+          "weight": 4,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "T",
+          "weight": 12,
+          "score": 8,
+          "review_type": "rule_based"
+        },
+        {
+          "role_code": "D",
+          "weight": 4,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "U1",
+          "weight": 14,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U2",
+          "weight": 20,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U3",
+          "weight": 10,
+          "score": 8,
+          "review_type": "simulated"
+        }
+      ],
+      "user_coverage": {
+        "U1": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U2": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U3": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        }
+      },
+      "disputed": false,
+      "items": []
+    },
+    {
+      "dim_code": "B5",
+      "dim_name": "卖点/详情文案",
+      "weight": 12,
+      "owner_role": "A",
+      "dim_score": 8.0,
+      "weighted_score": 9.6,
+      "board_status": "scored",
+      "effective_weight": 12,
+      "role_board_reviews": [
+        {
+          "role_code": "O",
+          "weight": 10,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "A",
+          "weight": 30,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "T",
+          "weight": 22,
+          "score": 8,
+          "review_type": "rule_based"
+        },
+        {
+          "role_code": "D",
+          "weight": 12,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "U1",
+          "weight": 8,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U2",
+          "weight": 11,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U3",
+          "weight": 7,
+          "score": 8,
+          "review_type": "simulated"
+        }
+      ],
+      "user_coverage": {
+        "U1": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U2": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U3": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        }
+      },
+      "disputed": false,
+      "items": []
+    },
+    {
+      "dim_code": "B6",
+      "dim_name": "SKU/规格",
+      "weight": 9,
+      "owner_role": "O",
+      "dim_score": 8.0,
+      "weighted_score": 7.2,
+      "board_status": "scored",
+      "effective_weight": 9,
+      "role_board_reviews": [
+        {
+          "role_code": "O",
+          "weight": 35,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "A",
+          "weight": 15,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "T",
+          "weight": 5,
+          "score": 8,
+          "review_type": "rule_based"
+        },
+        {
+          "role_code": "D",
+          "weight": 8,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "U1",
+          "weight": 6,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U2",
+          "weight": 17,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U3",
+          "weight": 14,
+          "score": 8,
+          "review_type": "simulated"
+        }
+      ],
+      "user_coverage": {
+        "U1": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U2": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U3": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        }
+      },
+      "disputed": false,
+      "items": []
+    },
+    {
+      "dim_code": "B7",
+      "dim_name": "信任信息",
+      "weight": 11,
+      "owner_role": "U3",
+      "dim_score": 8.0,
+      "weighted_score": 8.8,
+      "board_status": "scored",
+      "effective_weight": 11,
+      "role_board_reviews": [
+        {
+          "role_code": "O",
+          "weight": 5,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "A",
+          "weight": 12,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "T",
+          "weight": 24,
+          "score": 8,
+          "review_type": "rule_based"
+        },
+        {
+          "role_code": "D",
+          "weight": 3,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "U1",
+          "weight": 8,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U2",
+          "weight": 20,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U3",
+          "weight": 28,
+          "score": 8,
+          "review_type": "simulated"
+        }
+      ],
+      "user_coverage": {
+        "U1": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U2": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U3": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        }
+      },
+      "disputed": false,
+      "items": []
+    },
+    {
+      "dim_code": "B8",
+      "dim_name": "商品信息一致性",
+      "weight": 10,
+      "owner_role": "A",
+      "dim_score": 8.0,
+      "weighted_score": 8.0,
+      "board_status": "scored",
+      "effective_weight": 10,
+      "role_board_reviews": [
+        {
+          "role_code": "O",
+          "weight": 18,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "A",
+          "weight": 34,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "T",
+          "weight": 14,
+          "score": 8,
+          "review_type": "rule_based"
+        },
+        {
+          "role_code": "D",
+          "weight": 4,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "U1",
+          "weight": 4,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U2",
+          "weight": 14,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U3",
+          "weight": 12,
+          "score": 8,
+          "review_type": "simulated"
+        }
+      ],
+      "user_coverage": {
+        "U1": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U2": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U3": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        }
+      },
+      "disputed": false,
+      "items": []
+    },
+    {
+      "dim_code": "B9",
+      "dim_name": "履约与售后",
+      "weight": 8,
+      "owner_role": "U3",
+      "dim_score": 8.0,
+      "weighted_score": 6.4,
+      "board_status": "scored",
+      "effective_weight": 8,
+      "role_board_reviews": [
+        {
+          "role_code": "O",
+          "weight": 28,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "A",
+          "weight": 4,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "T",
+          "weight": 14,
+          "score": 8,
+          "review_type": "rule_based"
+        },
+        {
+          "role_code": "D",
+          "weight": 2,
+          "score": 8,
+          "review_type": "ai_role_review"
+        },
+        {
+          "role_code": "U1",
+          "weight": 4,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U2",
+          "weight": 14,
+          "score": 8,
+          "review_type": "simulated"
+        },
+        {
+          "role_code": "U3",
+          "weight": 34,
+          "score": 8,
+          "review_type": "simulated"
+        }
+      ],
+      "user_coverage": {
+        "U1": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U2": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        },
+        "U3": {
+          "covered": true,
+          "evidence": "ok",
+          "missing": null,
+          "action_id": null
+        }
+      },
+      "disputed": false,
+      "items": []
+    }
+  ],
+  "blockers": [
+    {
+      "blocker_id": "BLK-ACT-001",
+      "board_code": "B3",
+      "role_code": "O",
+      "type": "hard_reject",
+      "veto_effect": "reject",
+      "message": "红线",
+      "evidence_refs": [
+        "ev-1"
+      ],
+      "action_id": "ACT-001",
+      "retained_in_dispute": false
+    }
+  ],
+  "disputed_boards": [],
+  "issues": [
+    {
+      "board_code": "B3",
+      "sub_item": "B3-1",
+      "severity": "高",
+      "problem": "p",
+      "fix": "f",
+      "action_id": "ACT-001"
+    }
+  ],
+  "action_items": [
+    {
+      "action_id": "ACT-001",
+      "board_code": "B3",
+      "item_code": "B3-1",
+      "title": "示例问题 ACT-001",
+      "source_roles": [
+        "O"
+      ],
+      "target_user": [
+        "U1"
+      ],
+      "priority": "P0",
+      "priority_basis": {
+        "rule_id": "P0-RED-LINE",
+        "rule_name": "P0-RED-LINE",
+        "hard_error": true,
+        "evidence_verified": true,
+        "matched_evidence_refs": [
+          "ev-1"
+        ]
+      },
+      "dispute_status": "none",
+      "review_owner_role": "O",
+      "recommended_owner": "运营",
+      "field_location": {
+        "surface": "listing_title"
+      },
+      "current_value": "a",
+      "suggested_value": "b",
+      "change_type": "copy",
+      "recommended_channel": "tiktok_backend_manual",
+      "m2_risk": {
+        "level": "medium",
+        "risk_note": "单变量人工修改"
+      },
+      "requires_human_confirmation": true,
+      "acceptance_criteria": [
+        "ok"
+      ],
+      "evidence": [
+        {
+          "type": "field_snapshot",
+          "ref": "ev-1",
+          "note": "n"
+        }
+      ],
+      "status": "pending_confirmation",
+      "idempotency_key": "ACT-001"
+    },
+    {
+      "action_id": "ACT-002",
+      "board_code": "B5",
+      "item_code": "B5-1",
+      "title": "示例问题 ACT-002",
+      "source_roles": [
+        "O"
+      ],
+      "target_user": [
+        "U1"
+      ],
+      "priority": "P1",
+      "priority_basis": {
+        "rule_id": "P1-INFO-GAP",
+        "rule_name": "P1-INFO-GAP",
+        "hard_error": false,
+        "evidence_verified": true,
+        "matched_evidence_refs": [
+          "ev-1"
+        ]
+      },
+      "dispute_status": "none",
+      "review_owner_role": "A",
+      "recommended_owner": "运营",
+      "field_location": {
+        "surface": "listing_title"
+      },
+      "current_value": "a",
+      "suggested_value": "b",
+      "change_type": "copy",
+      "recommended_channel": "tiktok_backend_manual",
+      "m2_risk": {
+        "level": "medium",
+        "risk_note": "单变量人工修改"
+      },
+      "requires_human_confirmation": true,
+      "acceptance_criteria": [
+        "ok"
+      ],
+      "evidence": [
+        {
+          "type": "field_snapshot",
+          "ref": "ev-1",
+          "note": "n"
+        }
+      ],
+      "status": "deferred",
+      "idempotency_key": "ACT-002"
+    },
+    {
+      "action_id": "ACT-003",
+      "board_code": "B2",
+      "item_code": "B2-1",
+      "title": "示例问题 ACT-003",
+      "source_roles": [
+        "O"
+      ],
+      "target_user": [
+        "U1"
+      ],
+      "priority": "P2",
+      "priority_basis": {
+        "rule_id": "P2-COPY-VISUAL",
+        "rule_name": "P2-COPY-VISUAL",
+        "hard_error": false,
+        "evidence_verified": true,
+        "matched_evidence_refs": [
+          "ev-1"
+        ]
+      },
+      "dispute_status": "none",
+      "review_owner_role": "O",
+      "recommended_owner": "运营",
+      "field_location": {
+        "surface": "listing_title"
+      },
+      "current_value": "a",
+      "suggested_value": "b",
+      "change_type": "copy",
+      "recommended_channel": "tiktok_backend_manual",
+      "m2_risk": {
+        "level": "medium",
+        "risk_note": "单变量人工修改"
+      },
+      "requires_human_confirmation": true,
+      "acceptance_criteria": [
+        "ok"
+      ],
+      "evidence": [
+        {
+          "type": "field_snapshot",
+          "ref": "ev-1",
+          "note": "n"
+        }
+      ],
+      "status": "pending_confirmation",
+      "idempotency_key": "ACT-003"
+    }
+  ],
+  "confirmation_package": {
+    "generated_at": "2026-12-31T12:00:00",
+    "package_type": "standard",
+    "grading_basis": "hard_error_rules_v052",
+    "layers": {
+      "must_fix": [
+        "ACT-001",
+        "ACT-002"
+      ],
+      "optimize": [
+        "ACT-003"
+      ]
+    },
+    "groups": {
+      "fix_now": [
+        "ACT-001",
+        "ACT-002"
+      ],
+      "test_first": [],
+      "need_asset_or_offline": [],
+      "defer": [
+        "ACT-003"
+      ]
+    },
+    "confirm_options": [
+      "accept",
+      "modify",
+      "reject",
+      "defer"
+    ],
+    "default_selection_policy": {
+      "preselect_low_risk": false
+    },
+    "summary": {
+      "total": 3,
+      "must_fix_count": 2,
+      "optimize_count": 1,
+      "blocking_p0_count": 1
+    }
+  },
+  "recheck_result": null,
+  "score_breakdown": {
+    "board_weighted": [],
+    "role_derived": [],
+    "effective_board_weight_coverage": 100,
+    "normalization": "none"
+  },
+  "optimization_suggest_top": [
+    "[P0][ACT-001] 示例问题"
+  ],
+  "forbidden_check_result": {
+    "has_forbidden": true,
+    "words": [
+      "cure"
+    ],
+    "locations": [
+      "title"
+    ]
+  },
+  "na_items": [],
+  "na_item_details": [],
+  "missing_fields": []
+}

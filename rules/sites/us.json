@@ -30,7 +30,7 @@
       "动态服务比率仅在与具体保修/退货/运费/时效政策直接相关时作为背景参考；静态政策缺失按信息缺失处理，关键政策自相矛盾或与平台规则冲突按交易/履约信息错误处理，不因动态比率好看而豁免。"
     ],
     "ip_and_competitor": [
-      "不得使用他人商标、专利、盗图、达人肖像或竞品独有素材；竞品链接仅做内部诊断与避坑，不复制其文案/图片。",
+      "不得使用他人商标、专利、盗图、达人肖像或竞品独有素材；链接归属（self/competitor/unknown）仅作溯源记录，不影响评审范围、评分、建议与决策包，所有链接统一完整诊断；不复制他人文案/图片，版权/商标等合规问题由 T 角色统一检查。",
       "品牌词(如 YEOREO、Sophie、Ease 等)仅在确有授权或属于描述性合理使用时出现，避免侵权与误导。"
     ]
   },
@@ -39,7 +39,14 @@
     "sports_top": "运动上衣的 moisture wicking、breathable、compression 等功能词需有依据；不得做医疗/减肥功效暗示。"
   },
   "forbidden_words_fallback": [
-    "cure", "treat", "heal", "medical grade", "100% guaranteed", "best in the world", "miracle", "weight loss guaranteed"
+    "cure",
+    "treat",
+    "heal",
+    "medical grade",
+    "100% guaranteed",
+    "best in the world",
+    "miracle",
+    "weight loss guaranteed"
   ],
   "forbidden_words_note": "以上仅为通用高风险词提示，最终违禁词以 category_info.forbidden_words 与 TikTok Shop 最新违禁词表为准；未提供时不得自行加码为强制 REJECT。"
 }

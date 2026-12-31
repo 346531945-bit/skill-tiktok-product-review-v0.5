@@ -2,9 +2,9 @@
 
 面向 TikTok Shop 美区/东南亚站点的多角色结构化**产品信息评审**：多角色按板块打分 → 硬错误规则定级 → 结构化建议单 → 人工决策建议包 → 只读复审。
 
-**本 Skill 只给分析结果、分数和建议，不修改商品、不执行任何写操作、不做经营指标分析。** 实际修改由人工在 TikTok 后台完成。
+**本 Skill 只给分析结果、分数和建议，不修改商品、不执行任何写操作、不做经营指标分析。** 实际修改由人工在 TikTok 后台完成。**M2 仅给商品链接时**，可使用内嵌只读取证模块（`scripts/capture/`，vendor 自 `tiktok-listing-capture`）在独立 Chrome/profile 中取证并生成 `skill_input.json`，取证完成后进入离线评审阶段；两阶段均不写商品。
 
-**同一套规则，两处可用**：业务系统读 `skill.json` + `prompt.md`；豆包工作 / Claude 等 Agent Skills 平台读 `SKILL.md` 入口并按需加载 `prompt.md`。规则正文只有 `prompt.md` 一份，权重唯一真相源是 `skill.json` 的 `scoring_config`。
+**同一套规则，两处可用**：业务系统读 `skill.json` + `prompt.md`；WorkBuddy / Claude 等 Agent Skills 平台读 `SKILL.md` 入口并按需加载 `prompt.md`。规则正文只有 `prompt.md` 一份，数值型规则（权重矩阵、规则号清单、阈值、枚举）与 Input/Output Schema 的唯一真相源是 `skill.json`（`scoring_config` / `input_schema` / `output_schema` / `runtime_config`）；`SKILL.md` 与本 README 仅为入口与说明，冲突时以 `skill.json` 与 `prompt.md` 为准，不重复维护数值矩阵。
 
 ## 评审对象与边界
 
@@ -12,8 +12,19 @@
 - **页面反馈信息保留**：评价、QA、买家秀、评分、页面展示销量等，作为判断"产品信息是否充分、与实物是否一致"的证据（如差评集中反馈透色/尺码/胸垫）；只做定性归纳，不做转化归因。
 - **不做经营结果分析**：不接收、不计算 CTR、CVR、曝光、转化率、实际退货率/退款率等后台经营指标，不做改后指标观察、效果对比或 keep/rollback 建议。
 - **店铺动态服务指标不评（V0.5.3）**：响应率/发货率/聊天满意度/店铺好评率/纠纷率等动态服务绩效比率不进 B9/B7 评分、不生成建议、不定级；B9 只评时效/退换保修/客服入口与响应承诺/运费等静态政策，缺失或矛盾照常 P1/P0；仅在与保修/退货/运费直接相关时作背景。店铺名称/主体/官方标识/粉丝/星级/评价数/已售量仍作身份与社会证明记录。
-- **不执行修改**：无写接口、无执行契约、无灰度/回滚、无执行状态机；`action.status` 仅记录人工决策（采纳/改后采纳/拒绝/暂缓），不代表商品已改。
 - **链接归属不影响评审（V0.5.1）**：`self/competitor/unknown` 仅作溯源记录，所有链接统一输出完整诊断、建议单与 `standard` 决策包；不再有"竞品只出避坑"的特殊分支。版权/侵权由 T 角色统一合规检查。
+- **不执行修改**：无写接口、无执行契约、无灰度/回滚、无执行状态机；`action.status` 仅记录人工决策（采纳/改后采纳/拒绝/暂缓），不代表商品已改。
+- **只读两阶段（内嵌取证）**：仅 M2 且只给 URL、无现成证据包时启用 `scripts/capture/`；只允许导航、滚动、展开只读控件、截图、下载图片与读取响应，使用独立 profile；评审阶段只读证据与 `skill_input.json`，不联网、不写操作。
+
+## 内嵌 M2 只读取证模块（vendor 自 tiktok-listing-capture）
+
+- **定位**：`tiktok-listing-capture` 仍是独立的上游技能，可服务批量采集、运营优化、竞品素材等场景；本 Skill 仅把 M2 所需的 7 个取证脚本以 vendor 方式固定复制到 `scripts/capture/`，让评审技能在"只有链接"时自闭环。
+- **目录**：`scripts/capture/` 含 `collector.py`、`pipeline.py`、`download_images.py`、`build_skill_input.py`、`field_audit.py`、`make_ocr_sheets.py`、`make_summary.py` 与 `VENDOR.json`（上游来源、快照日期、每个脚本 sha256）。
+- **单一源码与同步**：`tiktok-listing-capture/scripts/` 是唯一源码，`scripts/capture/` 只做单向 vendor；上游更新后重新复制 7 个脚本并更新 `VENDOR.json`。`scripts/lint_skill.py` 会校验本地哈希与 `VENDOR.json` 一致，并在上游技能存在时比对上游脚本，发现漂移直接报错。
+- **入口**：M2 仅给链接且无 `evidence/.../skill_input.json` 时，按 `SKILL.md` 的"M2 取证入口"执行 `scripts/capture/pipeline.py attach "<url>" --mode M2 --root "<workspace>"` → `make_ocr_sheets.py` 视觉判读回填 `media_list[].ocr_text` → `scripts/validate_input.py --evidence-dir --strict`。已有证据包时直接评审不重采。
+- **取证完整性规则 R-CAP-01/02**：图片下载自动重试 4 次、失败必须在 `images/index.json` 记录 `error`；截图必须有首屏 `S01`、视口无位移时自动输出内层滚动 `I*.jpg`，并始终尝试 `full_page.jpg`；`manifest.screenshots` 记录全部截图。`validate_input.py` 对截图/下载失败给出告警，`--strict` 升级为错误；详细验收口径见 `references/m2_capture_workflow.md` 5.1。
+- **依赖与降级**：内嵌取证需要 Python 3.10+、`playwright`、`Pillow`、本机 Chrome 与可用网络出口；M1/结构化评审不需要浏览器。缺环境或遇到 PoW 挑战页时停止，改由外部采集后传入证据包。
+- **详细文档**：`references/m2_capture_workflow.md`（流程、OCR 回填、重跑禁忌、故障排查）、`references/capture_data_contract.md`（字段来源与缺失项口径，vendor 快照）与 `references/review_rules_guide.md`（评审执行说明：模式判定、取证完整性、OCR 回填、输出校验、只读边界、验收清单）。
 
 ## V0.5.3 要点：店铺动态服务指标边界（评分与定级规则不变）
 
@@ -47,7 +58,7 @@
 ## V0.5 要点
 
 - **5 类角色**：O 运营、A 内容逻辑、T 平台官方、D 达人、U 用户（U1 冲动 / U2 理性 / U3 售后）。不设素材评审、不设采购角色；D 是达人不是设计师，B1/B2 主责为 O。
-- **角色×板块打分**：7 个角色对 B1–B9 每个板块评分，板块分由 `board_role_weights`（每行合计 100）加权；外层板块权重 16/10/14/10/12/9/11/10/8 不变。U1/U2/U3 全板块参与。
+- **角色×板块打分**：7 个角色对 B1–B9 每个板块评分，板块分由 `board_role_weights`（每行合计 100）加权；外层板块权重以 `skill.json` 的 `scoring_config.board_weights` 为准（合计 100）。U1/U2/U3 全板块参与。
 - **双模式**：M1 预上架（复审 P0/P1 清零才放行）；M2 已上架信息诊断（信息层面风险分级 + 建议单，是否修改由人工决定，不做指标观察）。
 - **建议产物**：`action_items`、`confirmation_package`、`recheck_result`（M1 清零门 / M2 只读信息核对 `info_check`）。
 - **阻断分级**：T 红线 `hard_reject` 一票否决；A 关键事实矛盾 `block_pass`；角色分差过大 `disputed` 人工仲裁（V0.5.2 起不撤 P0）。
@@ -66,8 +77,11 @@ tiktok-product-review/
 ├── CHANGELOG.md
 ├── templates/        action_item / confirmation_package 模板（含 priority_basis、blocking_p0_count；执行契约模板已移除）
 ├── rules/sites/      us.json 站点规则包（其余站点暂走通用规则）
-├── examples/         case_01~03 三档样例 + case_04 M2 美区 YEOREO 真实样例
-└── test_cases/       v0.3 三档用例（历史基线）+ v05_contract_cases.json（13 组契约测试，含 V05-13 店铺服务指标边界）
+├── examples/         case_01~03（v0.3 历史样例，禁止模仿输出格式）+ case_04 M2 美区 YEOREO 真实样例（v0.5.3 口径）
+├── test_cases/       v0.3 三档用例（历史基线）+ v05_contract_cases.json（13 组契约测试）+ fixtures/（回归夹具）
+├── scripts/          确定性工程脚本：validate_input.py（输入校验）/ validate_report.py（报告校验）/ score_calc.py（分数复算）/ lint_skill.py（规则与 vendor 自检）/ run_regression.py（自动化回归 runner）
+│   └── capture/      内嵌 M2 只读取证模块：7 个脚本（vendor 自 tiktok-listing-capture）+ VENDOR.json 哈希清单
+└── references/       m2_capture_workflow.md（M2 取证流程）/ capture_data_contract.md（取证数据契约快照）/ review_rules_guide.md（评审执行说明与验收清单）
 ```
 
 ## 入参（关键字段）
@@ -75,9 +89,9 @@ tiktok-product-review/
 | 参数 | 必填 | 说明 |
 |---|---|---|
 | `site_code` | 是 | US/GB/VN/PH/MY/SG/TH/ID（当前仅 US 有本地规则包） |
-| `review_mode` | 是 | M1 / M2 |
-| `url` 与 `listing_data` | 至少一个 | 仅 URL 时由 Agent/抓取能力抓取后填入结构化数据 |
-| `data_source` | 否 | structured / page_audit / mixed |
+| `review_mode` | 是 | M1=上架前预评审（预上架草稿/上架表单）；M2=已上架信息诊断（线上 PDP 链接默认）。判定顺序：上游/调用方传入值（如 `tiktok-listing-capture` 的 `skill_input.json`）优先 > 仅线上链接且未说明时 M2 > 预上架场景 M1；无法判断先询问用户，不得默认 M1 |
+| `url` 与 `listing_data` | 至少一个 | 仅 URL 且无证据包时，M2 由内嵌 `scripts/capture/` 取证（或外部 `tiktok-listing-capture` 证据包）填入结构化数据并生成 `skill_input.json` |
+| `data_source` | 否 | structured / page_audit（内嵌或外部取证）/ mixed |
 | `link_type` | 否 | self / competitor / unknown，**仅溯源记录，不影响评审**（默认 unknown） |
 | `product_spu_info` / `media_list` / `category_info` | 否（视数据） | SPU 基准、素材、类目与违禁词；缺失走 missing_data 降级 |
 | `manual_decisions` | 否 | **只读**人工决策记录（accept/modify/reject/defer + edited_value/reason），供复审与统计；reject/降级 P0 须填 reason，不触发执行 |
@@ -134,6 +148,7 @@ Skill **不调用平台写接口、不代替人工确认、不执行灰度或回
 ## 输出交付（防截断）
 
 - 完整 JSON 写入 `reviews/{review_id}.json`（`runtime_config.full_report_delivery=file`），`report_file_path` 回传。
+- 评审前必须执行 `python scripts/validate_input.py <evidence_dir>/skill_input.json --evidence-dir <evidence_dir> --strict`（正式评审建议；返回码 0 才进入评审）；写盘后必须执行 `python scripts/validate_report.py reviews/{review_id}.json`（返回码 0 才可交付）；分数疑义用 `python scripts/score_calc.py reviews/{review_id}.json` 复算（`--write` 写回分值）；维护技能时执行 `python scripts/lint_skill.py`（含 vendor 哈希/漂移检查）；发布前执行 `python scripts/run_regression.py`（25 项自包含回归，返回码 0 才可发布）。**未通过校验的报告不得作为正式输出**。
 - 对话/前端摘要 `chat_delivery=summary_only`（默认 ≤2500 字）：总分/档位/分数参考带与不一致标记、结论、`advisory_disclaimer`、`hard_error_summary` 与阻断/P0/P1、Top P2、报告路径。
 
 ## 与 V0.5.1 的迁移（V0.5.2）
@@ -168,7 +183,7 @@ Skill **不调用平台写接口、不代替人工确认、不执行灰度或回
 - 保留 `issues`、`optimization_suggest_top`、`na_items`、`dimensions[].items`、`role_scores` 等旧字段，旧前端可忽略新增字段。
 - V0.3 三档用例的 `score_total` 是旧"两套权重"口径，**仅作历史基线**；需按新矩阵实跑校准并回填，不得为凑旧分改权重。
 - 旧 `review_role=采购核验` 自动映射为"运营初审（线下核验协调）"；`素材评审` 映射为"运营初审（素材协调）"。
-- 备份：V0.5.2 整包在项目目录 `skill_backup/tiktok-product-review-v0.5.2-before-v0.5.3`；V0.5.1 整包在 `skill_backup/tiktok-product-review-v0.5.1-before-v0.5.2`；更早 V0.5.0/V0.4.0/V0.3 备份同目录。
+- 备份：V0.5.2 整包在原始项目目录 `skill_backup/tiktok-product-review-v0.5.2-before-v0.5.3`；V0.5.1 整包在 `skill_backup/tiktok-product-review-v0.5.1-before-v0.5.2`；更早 V0.5.0/V0.4.0/V0.3 备份同目录。**备份目录不随本 Skill 安装包分发，当前安装环境可能不存在，仅作来源说明。**
 
 ## 限制
 
@@ -177,3 +192,4 @@ Skill **不调用平台写接口、不代替人工确认、不执行灰度或回
 - 链接归属不影响评审；版权/商标等合规问题由 T 统一检查，不提供侵权素材复制方案。
 - 站点规则包当前仅 US 落地；GB 与东南亚 6 站暂按通用规则执行，后续按需补包。
 - 硬错误定级依赖页面证据质量；仅 URL 抓取/无 SPU 时，涉及实物一致性的疑似项可能只能定 P1 + `offline_verify`，需人工或线下核验后再升级。
+- 内嵌 M2 取证依赖本机 Chrome/playwright/Pillow 与可用网络出口；取证脚本是 `tiktok-listing-capture` 的 vendor 快照，上游页面适配更新后需按 `scripts/capture/VENDOR.json` 同步，否则 `lint_skill.py` 报漂移；OCR 文本必须由模型视觉判读回填，脚本只生成拼图不自动识别文字。
