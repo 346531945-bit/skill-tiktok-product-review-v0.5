@@ -12,20 +12,20 @@
       "sha256": "9272b40e28f306273473920900de845ea30ce7e6f862b5295bb17ff8106e8872"
     },
     "collector.py": {
-      "bytes": 18681,
-      "sha256": "48780a428b42516a74b8017cccd78f9dd2c617912227ae5075619e9240069ab6"
+      "bytes": 18287,
+      "sha256": "50f88e0a0d4533de5016f430862767c4b3e5c5759e60c33e6818d6d6655a27b0"
     },
     "download_images.py": {
-      "bytes": 6022,
-      "sha256": "a6aeed255b7275101604a86c3f440056cf56d9b6d0b593369c6b7d50df6cc662"
+      "bytes": 5893,
+      "sha256": "7ce62e887043d0ee0d0ebfe18575979e4f5e55f17165b73c43363edc92ab6110"
     },
     "field_audit.py": {
       "bytes": 7515,
       "sha256": "d6c3b06df9eeddd3316a9b9322872ab99a3578b998f73b0bfa63ac59e9a8ddd0"
     },
     "make_ocr_sheets.py": {
-      "bytes": 2004,
-      "sha256": "2d20616e531b4749e1ebf62270bdf6497e3e6c3deec8d25d1bab88de177635fd"
+      "bytes": 1959,
+      "sha256": "6735463fdbdf969623d56bcebdc5f25cc7a79425eaeab27df2cae4cfb673d2c1"
     },
     "make_summary.py": {
       "bytes": 5815,
@@ -37,5 +37,5 @@
     }
   },
   "last_synced": "2026-12-31",
-  "sync_notes": "2026-12-31: 修复 make_ocr_sheets.py 在 --category 'SKU 颜色图,买家秀' 时前缀均为 other 导致相互覆盖的问题（上游与 vendor 同步）。 2026-12-31: download_images.py 增加瞬时错误重试(4次/退避25s超时)；collector.py 支持内部滚动容器逐屏截图(I*.jpg)并始终追加 full_page.jpg 全页截图。"
+  "sync_notes": "2026-12-31: 修复 make_ocr_sheets.py 在 --category 'SKU 颜色图,买家秀' 时前缀均为 other 导致相互覆盖的问题（上游与 vendor 同步）。 2026-12-31: download_images.py 增加瞬时错误重试(4次/退避25s超时)；collector.py 支持内部滚动容器逐屏截图(I*.jpg)并始终追加 full_page.jpg 全页截图。 2026-12-31: 上游与 vendor 脚本统一为 LF 行尾，并刷新 VENDOR.json 哈希（与 .gitattributes 的 eol=lf 保持一致）。"
 }
